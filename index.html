@@ -3,431 +3,1125 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ShiftPay Pro — Смени, Заплати & Прогнози</title>
-  <meta name="theme-color" content="#0b1120" />
+  <meta name="theme-color" content="#070d19" />
+  <title>ShiftPay Pro — Family Market, Shifts &amp; Finance AI</title>
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="icon.svg" />
-  <link rel="apple-touch-icon" href="icon.svg" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/svg+xml" href="icon-192.svg" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg:#070d19; --card:rgba(17,25,45,0.84); --card-solid:#11192d;
+      --border:rgba(148,163,184,0.16); --text:#f1f5f9; --muted:#94a3b8;
+      --primary:#38bdf8; --green:#10b981; --green-bg:rgba(16,185,129,0.15);
+      --red:#f43f5e; --red-bg:rgba(244,63,94,0.15);
+      --amber:#f59e0b; --amber-bg:rgba(245,158,11,0.15);
+      --radius:16px;
+    }
+    * { box-sizing:border-box; }
+    body {
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+      background:
+        radial-gradient(900px 420px at 12% -8%, rgba(56,189,248,0.16), transparent 60%),
+        radial-gradient(800px 380px at 90% 0%, rgba(168,85,247,0.14), transparent 60%),
+        var(--bg);
+      color:var(--text);
+      min-height:100vh;
+      padding-bottom:36px;
+    }
+    .sticky-shell {
+      position:sticky;
+      top:0;
+      z-index:50;
+      backdrop-filter:blur(16px);
+      background:rgba(7,13,25,0.92);
+      border-bottom:1px solid var(--border);
+    }
+    .header-inner {
+      max-width:1060px;
+      margin:0 auto;
+      padding:7px 12px;
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+      gap:6px;
+    }
+    .brand { display:flex; align-items:center; gap:8px; }
+    .logo {
+      width:32px; height:32px; border-radius:10px;
+      background:linear-gradient(145deg,#070d19,#132642);
+      border:1px solid rgba(56,189,248,0.5);
+      display:grid; place-items:center; padding:3px; flex-shrink:0;
+    }
+    .brand h1 { font-size:14px; margin:0; font-weight:800; line-height:1.1; }
+    .brand small { display:block; font-size:10px; color:var(--muted); line-height:1.1; }
+    .top-controls { display:flex; align-items:center; gap:5px; flex-wrap:wrap; }
+    select, input {
+      background:#0b1326; border:1px solid var(--border); color:var(--text);
+      border-radius:9px; padding:5px 8px; font-size:12px; outline:none; font-family:inherit;
+    }
+    .top-controls select { padding:5px 7px; font-size:11px; font-weight:700; }
+    .icon-strip {
+      max-width:1060px;
+      margin:0 auto;
+      padding:4px 12px 7px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:4px;
+      overflow-x:auto;
+      scrollbar-width:none;
+    }
+    .icon-strip::-webkit-scrollbar { display:none; }
+    .icon-nav-btn {
+      background:rgba(17,25,45,0.75);
+      border:1px solid transparent;
+      color:var(--muted);
+      border-radius:11px;
+      padding:6px 10px;
+      font-size:17px;
+      line-height:1;
+      cursor:pointer;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      text-decoration:none;
+      transition:all 0.15s ease;
+      flex:1 0 auto;
+      min-width:42px;
+    }
+    .icon-nav-btn:hover { color:var(--text); border-color:var(--border); }
+    .icon-nav-btn.active {
+      color:#fff;
+      background:linear-gradient(135deg,rgba(14,165,233,0.28),rgba(37,99,235,0.28));
+      border-color:rgba(56,189,248,0.55);
+    }
+    .ai-pill-btn {
+      background:linear-gradient(135deg,#0284c7,#2563eb);
+      border:1px solid rgba(125,211,252,0.45);
+      color:#fff;
+      border-radius:11px;
+      padding:6px 12px;
+      font-size:12px;
+      font-weight:800;
+      letter-spacing:0.4px;
+      cursor:pointer;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      flex:0 0 auto;
+    }
+    .ai-pill-btn.listening {
+      background:linear-gradient(135deg,#e11d48,#f59e0b);
+      box-shadow:0 0 0 3px rgba(244,63,94,0.25);
+    }
+    .ai-bar {
+      max-width:1060px;
+      margin:0 auto;
+      padding:0 12px 7px;
+      display:flex;
+      align-items:center;
+      gap:7px;
+      flex-wrap:wrap;
+    }
+    .ai-bar input { flex:1; min-width:180px; padding:6px 10px; font-size:12px; }
+    .ai-status-txt { font-size:11px; color:var(--muted); max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .container { max-width:1060px; margin:0 auto; padding:12px; }
+    .card {
+      background:var(--card); border:1px solid var(--border);
+      border-radius:var(--radius); padding:14px; margin-bottom:12px;
+    }
+    .card-header {
+      display:flex; align-items:center; justify-content:space-between;
+      gap:8px; margin-bottom:10px; flex-wrap:wrap;
+    }
+    .card-title { font-size:14px; font-weight:700; margin:0; display:flex; align-items:center; gap:6px; }
+    .kpi-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:9px; margin-bottom:12px; }
+    @media (min-width:680px) { .kpi-grid { grid-template-columns:repeat(4,1fr); } }
+    .kpi { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:12px; }
+    .kpi-label { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:0.3px; }
+    .kpi-val { font-size:18px; font-weight:800; margin-top:4px; }
+    .c-green { color:var(--green); } .c-red { color:var(--red); } .c-blue { color:var(--primary); } .c-amber { color:var(--amber); }
+    .grid-2 { display:grid; grid-template-columns:1fr; gap:12px; }
+    @media (min-width:740px) { .grid-2 { grid-template-columns:1fr 1fr; } }
+    .grid-3 { display:grid; grid-template-columns:1fr; gap:12px; }
+    @media (min-width:820px) { .grid-3 { grid-template-columns:repeat(3,1fr); } }
+    .form-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+    .field { display:flex; flex-direction:column; gap:3px; }
+    .field label { font-size:11px; color:var(--muted); font-weight:600; }
+    .full { grid-column:1 / -1; }
+    .btn-sm {
+      border:1px solid var(--border); background:var(--card-solid); color:var(--text);
+      border-radius:9px; padding:6px 10px; font-size:12px; font-weight:600;
+      cursor:pointer; display:inline-flex; align-items:center; gap:4px; text-decoration:none;
+    }
+    .btn-primary {
+      background:linear-gradient(135deg,#0ea5e9,#3b82f6); border:0; color:#fff;
+      border-radius:11px; padding:9px 14px; font-size:12px; font-weight:700;
+      cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:5px; text-decoration:none;
+    }
+    .btn-green { background:linear-gradient(135deg,#10b981,#059669); border:0; color:#fff; border-radius:11px; padding:9px 14px; font-size:12px; font-weight:700; cursor:pointer; }
+    .btn-amber { background:linear-gradient(135deg,#f59e0b,#d97706); border:0; color:#070d19; border-radius:11px; padding:9px 14px; font-size:12px; font-weight:800; cursor:pointer; }
+    .btn-red { background:var(--red-bg); border:1px solid rgba(244,63,94,0.35); color:#fda4af; border-radius:8px; padding:4px 8px; font-size:11px; cursor:pointer; }
+    .tx-item { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 0; border-bottom:1px solid rgba(148,163,184,0.1); }
+    .tx-item:last-child { border-bottom:0; }
+    .tx-left { display:flex; align-items:center; gap:9px; min-width:0; }
+    .tx-name { font-size:13px; font-weight:700; }
+    .tx-meta { font-size:11px; color:var(--muted); }
+    .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:10px; font-weight:700; }
+    .badge-green { background:var(--green-bg); color:var(--green); }
+    .badge-red { background:var(--red-bg); color:var(--red); }
+    .badge-amber { background:var(--amber-bg); color:var(--amber); }
+    .badge-blue { background:rgba(56,189,248,0.16); color:var(--primary); }
+    .hint { font-size:12px; color:var(--muted); line-height:1.45; }
+    .plan-card { background:rgba(15,23,42,0.92); border:1px solid var(--border); border-radius:16px; padding:15px; display:flex; flex-direction:column; justify-content:space-between; gap:10px; }
+    .plan-card.featured { border-color:var(--primary); }
+    .plan-price { font-size:22px; font-weight:900; color:#fff; margin:4px 0; }
+    .plan-list { list-style:none; padding:0; margin:0; font-size:12px; color:var(--muted); display:grid; gap:5px; }
+    .kv-box { background:#091021; border:1px solid rgba(148,163,184,0.18); border-radius:12px; padding:10px 12px; font-size:12px; line-height:1.5; }
+    .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; word-break:break-all; }
+    .qr-box { background:#ffffff; color:#070d19; border-radius:14px; padding:12px; display:inline-flex; flex-direction:column; align-items:center; gap:6px; border:2px solid rgba(56,189,248,0.55); }
+    .tab-pane { display:none; }
+    .tab-pane.active { display:block; }
+    .toast { position:fixed; top:112px; right:12px; z-index:140; background:#0f172a; border:1px solid var(--primary); color:#fff; padding:9px 13px; border-radius:11px; font-size:12px; font-weight:600; display:none; }
+    .person-pill { display:inline-flex; gap:6px; margin-bottom:10px; }
+    .person-pill button { border:1px solid var(--border); background:#0b1326; color:var(--muted); border-radius:10px; padding:6px 12px; font-size:12px; font-weight:700; cursor:pointer; }
+    .person-pill button.active { background:linear-gradient(135deg,#0ea5e9,#2563eb); color:#fff; border-color:transparent; }
+  </style>
 </head>
-<body class="bg-[#070b14] text-slate-100 antialiased selection:bg-emerald-500/30">
-  <div id="app" class="min-h-screen flex flex-col pb-28">
-    <!-- Top Header -->
-    <header class="sticky top-0 z-30 bg-[#0b1120]/95 backdrop-blur-md border-b border-slate-800/80 px-4 py-3">
-      <div class="max-w-3xl mx-auto flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-cyan-500/20 border border-emerald-400/30 flex items-center justify-center shrink-0">
-            <svg class="w-6 h-6 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M3 12h4l3 7 4-14 3 7h4" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <div class="min-w-0">
-            <div class="flex items-center gap-2">
-              <h1 class="text-lg font-bold tracking-tight text-white truncate" data-i18n="appTitle">ShiftPay Pro</h1>
-              <span id="cloudBadge" onclick="syncNow('manual')" class="cursor-pointer text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-medium">☁️ Облак</span>
-            </div>
-            <p class="text-xs text-slate-400 truncate" data-i18n="appSubtitle">Работни часове, заплати и прогнози • 13 езика</p>
-          </div>
-        </div>
+<body>
+<div class="sticky-shell">
+  <header class="header-inner">
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 64 64" width="24" height="24" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="spGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="50%" stop-color="#10b981"/>
+              <stop offset="100%" stop-color="#f59e0b"/>
+            </linearGradient>
+          </defs>
+          <rect x="6" y="6" width="52" height="52" rx="14" fill="none" stroke="url(#spGrad)" stroke-width="5"/>
+          <circle cx="44" cy="20" r="5" fill="#fbbf24"/>
+          <polyline points="14,42 22,42 27,31 33,47 39,38 50,38" fill="none" stroke="url(#spGrad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1 id="appTitle">ShiftPay Pro</h1>
+        <small id="subTitle">AI • Пазар • Смени • Бюджет • 2050</small>
+      </div>
+    </div>
+    <div class="top-controls">
+      <select id="langSelect" onchange="onLangChange(this.value)" title="Language">
+        <option value="BG">🇧🇬 BG</option>
+        <option value="CZ">🇨🇿 CZ</option>
+        <option value="EN">🇬🇧 EN</option>
+        <option value="EN-US">🇺🇸 EN-US</option>
+        <option value="PL">🇵🇱 PL</option>
+        <option value="DE">🇩🇪 DE</option>
+        <option value="FR">🇫🇷 FR</option>
+        <option value="ES">🇪🇸 ES</option>
+        <option value="HU">🇭🇺 HU</option>
+        <option value="NL-BE">🇧🇪 NL-BE</option>
+        <option value="EL">🇬🇷 EL</option>
+        <option value="RO">🇷🇴 RO</option>
+        <option value="IT">🇮🇹 IT</option>
+      </select>
+      <select id="currencySelect" onchange="setCurrency(this.value)" title="Currency">
+        <option value="CZK">CZK Kč</option>
+        <option value="EUR">EUR €</option>
+        <option value="USD">USD $</option>
+      </select>
+    </div>
+  </header>
 
-        <div class="flex items-center gap-2 shrink-0">
-          <button id="voiceToggleBtn" onclick="toggleVoiceAssistant()" class="px-3.5 py-2.5 rounded-xl bg-indigo-600/25 hover:bg-indigo-600/40 border border-indigo-400/40 text-indigo-200 text-xs font-semibold flex items-center gap-1.5 transition active:scale-95" title="Гласов AI асистент">
-            <span id="voiceIcon">🎙️</span>
-            <span data-i18n="voiceBtn">AI Глас</span>
-          </button>
-          <button id="openAiBtn" onclick="openAiAssistant()" class="px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-xs font-bold shadow-lg shadow-indigo-600/25 flex items-center gap-1.5 transition active:scale-95">
-            <span>✨ AI</span>
-          </button>
+  <div class="icon-strip" role="navigation" aria-label="Sections">
+    <button type="button" class="icon-nav-btn active" data-tab="dashboard" onclick="switchTab('dashboard')" title="Dashboard">📊</button>
+    <button type="button" class="icon-nav-btn" data-tab="market" onclick="switchTab('market')" title="Market & Fridge">🛒</button>
+    <button type="button" class="icon-nav-btn" data-tab="movements" onclick="switchTab('movements')" title="Movements">💸</button>
+    <button type="button" class="icon-nav-btn" data-tab="shifts" onclick="switchTab('shifts')" title="Shifts & Salary">⏱️</button>
+    <button type="button" class="icon-nav-btn" data-tab="forecast" onclick="switchTab('forecast')" title="2050 Forecast">📈</button>
+    <button type="button" class="icon-nav-btn" data-tab="plans" onclick="switchTab('plans')" title="Plans & Payment">💎</button>
+    <a class="icon-nav-btn" href="./pricing.html" title="Pricing Page">🏷️</a>
+    <button type="button" id="aiVoiceBtn" class="ai-pill-btn" onclick="toggleVoiceAI()">AI</button>
+  </div>
+
+  <div class="ai-bar">
+    <input type="text" id="aiCommandInput" placeholder="Кажи или напиши: пазар мляко, липсва хляб, хладилник сирене, разход 350 кафе, смяна венко 8..." onkeydown="if(event.key==='Enter'){event.preventDefault();runAiTextCommand();}" />
+    <button type="button" class="btn-sm" onclick="runAiTextCommand()">↵</button>
+    <button type="button" class="btn-sm" id="aiSpeakToggleBtn" onclick="toggleAiSpeech()" title="AI Voice Reply">🔊</button>
+    <span class="ai-status-txt" id="aiStatusLine">AI готов — записва по категории и говори.</span>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<main class="container">
+  <!-- 1. DASHBOARD -->
+  <section id="tab-dashboard" class="tab-pane active">
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-label" data-t="totalIncome">Приходи</div><div class="kpi-val c-green" id="kpiIncome">0 Kč</div></div>
+      <div class="kpi"><div class="kpi-label" data-t="totalExpense">Разходи</div><div class="kpi-val c-red" id="kpiExpense">0 Kč</div></div>
+      <div class="kpi"><div class="kpi-label" data-t="netBalance">Баланс</div><div class="kpi-val c-blue" id="kpiBalance">0 Kč</div></div>
+      <div class="kpi"><div class="kpi-label" data-t="totalShifts">Смени / Часове</div><div class="kpi-val c-amber" id="kpiShifts">0ч</div></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">📊 Баланс и разходи</h3>
         </div>
+        <canvas id="budgetChart" height="170"></canvas>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">🍽️ AI Идея за вечеря</h3>
+          <button type="button" class="btn-sm" onclick="suggestDinnerFromFridge()">💡 Идея</button>
+        </div>
+        <p class="hint" style="margin:0 0 8px;">Автоматично без гъби, дробчета и патладжан. Съобразено с хладилника и липсващите продукти.</p>
+        <div id="dinnerAiResult" class="kv-box" style="border-left:4px solid var(--green);">Натисни „💡 Идея“ за предложение за вечеря.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. MARKET / MISSING / FRIDGE -->
+  <section id="tab-market" class="tab-pane">
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-header"><h3 class="card-title">🛒 Пазар</h3></div>
+        <div style="display:flex;gap:6px;margin-bottom:8px;">
+          <input type="text" id="inpMarket" placeholder="Продукт за пазар..." style="flex:1;" onkeydown="if(event.key==='Enter'){event.preventDefault();addListItem('market','inpMarket');}" />
+          <button type="button" class="btn-primary" onclick="addListItem('market','inpMarket')">+</button>
+        </div>
+        <div id="list-market"></div>
       </div>
 
-      <!-- Controls Bar: Language + Currency -->
-      <div class="max-w-3xl mx-auto mt-3 flex flex-wrap items-center justify-between gap-2">
-        <select id="langSelect" onchange="changeLanguage(this.value)" class="bg-slate-900/90 border border-slate-700/80 text-slate-100 text-xs font-medium rounded-xl px-3 py-2 focus:outline-none focus:border-emerald-400">
-          <option value="bg">🇧🇬 BG — Български</option>
-          <option value="cs">🇨🇿 CS — Čeština</option>
-          <option value="en">🇬🇧 EN — English</option>
-          <option value="de">🇩🇪 DE — Deutsch</option>
-          <option value="pl">🇵🇱 PL — Polski</option>
-          <option value="sk">🇸🇰 SK — Slovenčina</option>
-          <option value="uk">🇺🇦 UK — Українська</option>
-          <option value="ro">🇷🇴 RO — Română</option>
-          <option value="es">🇪🇸 ES — Español</option>
-          <option value="fr">🇫🇷 FR — Français</option>
-          <option value="it">🇮🇹 IT — Italiano</option>
-          <option value="tr">🇹🇷 TR — Türkçe</option>
-          <option value="el">🇬🇷 EL — Ελληνικά</option>
-        </select>
+      <div class="card">
+        <div class="card-header"><h3 class="card-title">⚠️ Липсва</h3></div>
+        <div style="display:flex;gap:6px;margin-bottom:8px;">
+          <input type="text" id="inpMissing" placeholder="Какво липсва..." style="flex:1;" onkeydown="if(event.key==='Enter'){event.preventDefault();addListItem('missing','inpMissing');}" />
+          <button type="button" class="btn-amber" onclick="addListItem('missing','inpMissing')">+</button>
+        </div>
+        <div id="list-missing"></div>
+      </div>
 
-        <div class="flex items-center bg-slate-900/90 p-1 rounded-xl border border-slate-700/80">
-          <button data-curr="CZK" onclick="setCurrency('CZK')" class="curr-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">CZK Kč</button>
-          <button data-curr="EUR" onclick="setCurrency('EUR')" class="curr-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">EUR €</button>
-          <button data-curr="USD" onclick="setCurrency('USD')" class="curr-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">USD $</button>
+      <div class="card">
+        <div class="card-header"><h3 class="card-title">❄️ Хладилник</h3></div>
+        <div style="display:flex;gap:6px;margin-bottom:8px;">
+          <input type="text" id="inpFridge" placeholder="В хладилника..." style="flex:1;" onkeydown="if(event.key==='Enter'){event.preventDefault();addListItem('fridge','inpFridge');}" />
+          <button type="button" class="btn-green" onclick="addListItem('fridge','inpFridge')">+</button>
+        </div>
+        <div id="list-fridge"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. MOVEMENTS -->
+  <section id="tab-movements" class="tab-pane">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header"><h3 class="card-title">💸 Ново движение</h3></div>
+        <form onsubmit="addMovement(event)" class="form-grid">
+          <div class="field">
+            <label>Тип</label>
+            <select id="txType">
+              <option value="expense">Разход (-)</option>
+              <option value="income">Приход (+)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Сума (CZK)</label>
+            <input type="number" step="0.01" id="txAmount" required placeholder="450" />
+          </div>
+          <div class="field">
+            <label>Категория</label>
+            <select id="txCat">
+              <option value="Пазар и храна">Пазар и храна</option>
+              <option value="Наем и сметки">Наем и сметки</option>
+              <option value="Транспорт и кола">Транспорт и кола</option>
+              <option value="Заплата / Смени">Заплата / Смени</option>
+              <option value="Друго">Друго</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Описание</label>
+            <input type="text" id="txDesc" placeholder="Супермаркет / Гориво..." />
+          </div>
+          <div class="full">
+            <button type="submit" class="btn-primary" style="width:100%;">Запиши движение</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h3 class="card-title">📋 Движения</h3></div>
+        <div id="movementsList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SHIFTS (ВЕНКО & ЕМИ) -->
+  <section id="tab-shifts" class="tab-pane">
+    <div class="person-pill">
+      <button type="button" id="pillVenko" class="active" onclick="setActiveShiftPerson('Венко')">Венко</button>
+      <button type="button" id="pillEmi" onclick="setActiveShiftPerson('Еми')">Еми</button>
+      <button type="button" id="pillAllShifts" onclick="setActiveShiftPerson('ALL')">Всички</button>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header"><h3 class="card-title">⏱️ Работна смяна (Венко &amp; Еми)</h3></div>
+        <form onsubmit="addShiftEntry(event)" class="form-grid">
+          <div class="field">
+            <label>Човек</label>
+            <select id="shiftPerson">
+              <option value="Венко">Венко</option>
+              <option value="Еми">Еми</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Дата</label>
+            <input type="date" id="shiftDate" />
+          </div>
+          <div class="field">
+            <label>Смяна / Отдел</label>
+            <input type="text" id="shiftLabel" placeholder="Дневна / Нощна / Plakor..." />
+          </div>
+          <div class="field">
+            <label>Часове</label>
+            <input type="number" step="0.5" id="shiftHours" required value="8" />
+          </div>
+          <div class="field">
+            <label>Ставка (CZK/ч)</label>
+            <input type="number" step="1" id="shiftRate" required value="165" />
+          </div>
+          <div class="field">
+            <label>Бонус / Надбавка (CZK)</label>
+            <input type="number" step="1" id="shiftBonus" value="0" />
+          </div>
+          <div class="full">
+            <button type="submit" class="btn-green" style="width:100%;">Запази смяна</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h3 class="card-title">💼 Обобщение смени и заплати</h3></div>
+        <div id="shiftsSummaryBox" class="kv-box" style="margin-bottom:10px;"></div>
+        <div id="shiftsList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 2050 FORECAST -->
+  <section id="tab-forecast" class="tab-pane">
+    <div class="card">
+      <div class="card-header"><h3 class="card-title">📈 Прогноза до 2050 г.</h3></div>
+      <div class="form-grid" style="margin-bottom:10px;">
+        <div class="field">
+          <label>Месечно спестяване (CZK)</label>
+          <input type="number" id="projMonthly" value="12000" oninput="renderForecast()" />
+        </div>
+        <div class="field">
+          <label>Годишна доходност (%)</label>
+          <input type="number" step="0.5" id="projRate" value="5" oninput="renderForecast()" />
         </div>
       </div>
-    </header>
+      <canvas id="forecastChart" height="160"></canvas>
+      <div id="forecastSummary" class="kv-box" style="margin-top:10px;"></div>
+    </div>
+  </section>
 
-    <!-- Live Voice / AI Status Banner -->
-    <div id="aiLiveBar" class="hidden max-w-3xl w-full mx-auto px-4 pt-3">
-      <div class="rounded-2xl bg-gradient-to-r from-indigo-950/90 to-slate-900/90 border border-indigo-500/40 p-3.5 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3 min-w-0">
-          <span class="relative flex h-3 w-3 shrink-0">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-3 w-3 bg-indigo-400"></span>
-          </span>
-          <div class="min-w-0">
-            <p id="aiLiveStatus" class="text-xs font-semibold text-indigo-200 truncate">AI асистентът е активен и говори...</p>
-            <p id="aiLiveTranscript" class="text-[11px] text-slate-400 truncate">Кажете команда или задайте въпрос за смени, заплати или прогнози.</p>
-          </div>
+  <!-- 6. PLANS & PAYMENT -->
+  <section id="tab-plans" class="tab-pane">
+    <div class="grid-3" style="margin-bottom:12px;">
+      <div class="plan-card">
+        <div>
+          <span class="badge badge-blue">STARTER</span>
+          <div class="plan-price">0.00 €</div>
+          <ul class="plan-list">
+            <li>✓ Пазар, липсва, хладилник и AI</li>
+            <li>✓ Смени за Венко и Еми + бюджет</li>
+            <li>✓ Прогнози до 2050 г. и 13 езика</li>
+          </ul>
         </div>
-        <button onclick="stopVoiceAndBanner()" class="text-xs px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 shrink-0">Затвори</button>
+        <button type="button" class="btn-sm" onclick="selectPlanForCheckout('STARTER', 0)">STARTER</button>
+      </div>
+
+      <div class="plan-card featured">
+        <div>
+          <span class="badge badge-green">PRO MONTHLY</span>
+          <div class="plan-price">3.99 € <small style="font-size:11px;color:var(--muted);">/ мес.</small></div>
+          <ul class="plan-list">
+            <li>✓ Достъпен месечен план за двама</li>
+            <li>✓ Гласов AI по категории и разширено меню</li>
+            <li>✓ Архив и синхронизация</li>
+          </ul>
+        </div>
+        <button type="button" class="btn-primary" onclick="selectPlanForCheckout('PRO-MONTHLY', 3.99)">PRO MONTHLY • 3.99 €</button>
+      </div>
+
+      <div class="plan-card">
+        <div>
+          <span class="badge badge-amber">PRO LIFETIME</span>
+          <div class="plan-price">19.90 € <small style="font-size:11px;color:var(--muted);">/ еднокр.</small></div>
+          <ul class="plan-list">
+            <li>✓ Еднократно без месечни такси</li>
+            <li>✓ Пълен достъп за домакинството</li>
+            <li>✓ Приоритетен лицензен ключ</li>
+          </ul>
+        </div>
+        <button type="button" class="btn-amber" onclick="selectPlanForCheckout('PRO-LIFETIME', 19.90)">PRO LIFETIME • 19.90 €</button>
       </div>
     </div>
 
-    <!-- Main Content Views -->
-    <main class="flex-1 max-w-3xl w-full mx-auto px-4 pt-4 space-y-4">
-
-      <!-- TAB 1: SHIFTS / TABLO -->
-      <section id="view-shifts" class="tab-view space-y-4">
-        <div class="rounded-2xl bg-[#111827] border border-slate-800/90 p-4 shadow-xl space-y-4">
-          <div class="flex items-center justify-between">
-            <div>
-              <h2 class="text-base font-bold text-white" data-i18n="shiftsCardTitle">Работни часове и смени</h2>
-              <p class="text-xs text-slate-400" data-i18n="shiftsCardSub">Бързо въвеждане на смени, надбавки и изравнени часове</p>
-            </div>
-            <span class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 font-medium" id="shiftCountBadge">0 смени</span>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-medium text-slate-400 mb-1" data-i18n="labelDate">Дата</label>
-              <input id="shiftDate" type="date" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400" />
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-slate-400 mb-1" data-i18n="labelPerson">Профил / Служител</label>
-              <input id="shiftPerson" type="text" value="Venko" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400" />
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-slate-400 mb-1" data-i18n="labelHours">Часове</label>
-              <input id="shiftHours" type="number" step="0.5" min="0" max="24" value="8" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400" />
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-slate-400 mb-1" data-i18n="labelShiftType">Смяна / Надбавка</label>
-              <select id="shiftType" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400">
-                <option value="1.0|1-ва Сутрешна (1.0x)">1-ва Сутрешна (1.0x)</option>
-                <option value="1.15|2-ра Следобедна (1.15x)">2-ра Следобедна (1.15x)</option>
-                <option value="1.25|3-та Нощна (1.25x)">3-та Нощна (1.25x)</option>
-                <option value="1.5|Извънреден / Уикенд (1.5x)">Извънреден / Уикенд (1.5x)</option>
-              </select>
-            </div>
-          </div>
-
-          <button onclick="addShiftEntry()" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/20 transition active:scale-[0.99]">
-            + <span data-i18n="btnAddShift">Добави смяна</span>
-          </button>
-
-          <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span class="text-slate-300" id="shiftSummaryText">Общо отработени часове: 0 ч. • Приравнени с надбавки: 0.0 ч.</span>
-            <span class="font-bold text-emerald-400" id="shiftEstimatedPay">Прогноза: 0 Kč</span>
-          </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">📲 Revolut / Карта</h3>
+          <span class="badge badge-blue" id="checkoutPlanBadge">PRO-LIFETIME • 19.90 EUR</span>
         </div>
-
-        <!-- Shift History List -->
-        <div class="rounded-2xl bg-[#111827] border border-slate-800/90 p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm font-bold text-white" data-i18n="recentShiftsTitle">Записани смени</h3>
-            <button onclick="clearAllShifts()" class="text-xs text-rose-400 hover:text-rose-300" data-i18n="btnClear">Изчисти</button>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+          <div class="qr-box">
+            <canvas id="revolutQrCanvas" width="136" height="136"></canvas>
+            <span style="font-size:10px;font-weight:800;">REVOLUT.ME</span>
           </div>
-          <div id="shiftsList" class="space-y-2 text-xs text-slate-400">
-            Няма добавени смени все още.
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 2: MOVEMENTS / SHOPPING CART -->
-      <section id="view-movements" class="tab-view hidden space-y-4">
-        <div class="rounded-2xl bg-[#111827] border border-slate-800/90 p-4 space-y-4">
-          <div class="flex items-center justify-between">
-            <div>
-              <h2 class="text-base font-bold text-white" data-i18n="cartTitle">Движения и Количка за пазаруване</h2>
-              <p class="text-xs text-slate-400" data-i18n="cartSub">Разходи, приходи и списък с покупки в количката</p>
+          <div style="flex:1;min-width:190px;">
+            <div class="kv-box">
+              <div><strong>Revolut:</strong> <span class="mono">@venelin4dm</span></div>
+              <div><strong>Линк:</strong> <a href="https://revolut.me/venelin4dm" target="_blank" rel="noopener" style="color:#7dd3fc;">revolut.me/venelin4dm</a></div>
+              <div><strong>Код:</strong> <span class="mono" id="paymentRefDisplay">SP-LIC-2026-1990</span></div>
             </div>
-            <span class="text-xs px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 font-semibold" id="cartTotalBadge">Количка: 0 Kč</span>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <input id="itemName" type="text" placeholder="Артикул / Описание..." class="sm:col-span-2 bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400" />
-            <input id="itemAmount" type="number" step="0.01" placeholder="Сума" class="bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400" />
-          </div>
-
-          <div class="flex gap-2">
-            <select id="itemType" class="bg-slate-900 border border-slate-700/80 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none">
-              <option value="cart">🛒 В количката (Разход)</option>
-              <option value="income">💵 Приход</option>
-              <option value="expense">💸 Друг разход</option>
-            </select>
-            <button onclick="addMovementItem()" class="flex-1 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition">
-              + <span data-i18n="btnAddCart">Добави в списъка</span>
-            </button>
-          </div>
-
-          <div id="movementsList" class="space-y-2 text-xs text-slate-400">
-            Няма записани артикули или движения.
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 3: SALARY & FORECASTS -->
-      <section id="view-salary" class="tab-view hidden space-y-4">
-        <div class="rounded-2xl bg-[#111827] border border-slate-800/90 p-4 space-y-4">
-          <div>
-            <h2 class="text-base font-bold text-white" data-i18n="salaryTitle">Калкулатор заплата и прогнози</h2>
-            <p class="text-xs text-slate-400" data-i18n="salarySub">Изчисление на брутна/нетна заплата и месечна прогноза</p>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs text-slate-400 mb-1" data-i18n="hourlyRateLabel">Почасова ставка (базова)</label>
-              <input id="hourlyRate" type="number" value="165" oninput="recalcSalaryForecast()" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white" />
-            </div>
-            <div>
-              <label class="block text-xs text-slate-400 mb-1" data-i18n="bonusLabel">Бонуси / Надбавки</label>
-              <input id="bonusAmount" type="number" value="2500" oninput="recalcSalaryForecast()" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white" />
-            </div>
-            <div>
-              <label class="block text-xs text-slate-400 mb-1" data-i18n="targetHoursLabel">Целеви часове за месеца</label>
-              <input id="targetHours" type="number" value="168" oninput="recalcSalaryForecast()" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white" />
-            </div>
-            <div>
-              <label class="block text-xs text-slate-400 mb-1" data-i18n="taxRateLabel">Осигуровки и данъци (%)</label>
-              <input id="taxPercent" type="number" value="22" oninput="recalcSalaryForecast()" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white" />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-            <div class="rounded-xl bg-slate-900 border border-slate-800 p-3.5">
-              <p class="text-[11px] text-slate-400" data-i18n="grossLabel">Прогнозно бруто</p>
-              <p id="resGross" class="text-lg font-extrabold text-white mt-0.5">0 Kč</p>
-            </div>
-            <div class="rounded-xl bg-slate-900 border border-slate-800 p-3.5">
-              <p class="text-[11px] text-slate-400" data-i18n="netLabel">Прогнозно нето</p>
-              <p id="resNet" class="text-lg font-extrabold text-emerald-400 mt-0.5">0 Kč</p>
-            </div>
-            <div class="rounded-xl bg-slate-900 border border-slate-800 p-3.5">
-              <p class="text-[11px] text-slate-400" data-i18n="forecastDiffLabel">Натрупано до момента</p>
-              <p id="resEarnedNow" class="text-lg font-extrabold text-cyan-400 mt-0.5">0 Kč</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 4: BUILT-IN CALCULATOR -->
-      <section id="view-calc" class="tab-view hidden space-y-4">
-        <div class="rounded-2xl bg-[#111827] border border-slate-800/90 p-4 space-y-4">
-          <div class="flex items-center justify-between">
-            <div>
-              <h2 class="text-base font-bold text-white" data-i18n="calcTitle">Вграден калкулатор</h2>
-              <p class="text-xs text-slate-400" data-i18n="calcSub">Бързи сметки за часове, надбавки, валути и разходи</p>
-            </div>
-            <button onclick="speakCalcResult()" class="px-3 py-1.5 rounded-xl bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-semibold">
-              🔊 Прочети
-            </button>
-          </div>
-
-          <div class="rounded-2xl bg-slate-950 border border-slate-800 p-4 text-right">
-            <div id="calcExpr" class="text-xs text-slate-400 min-h-[18px] break-all"></div>
-            <div id="calcDisplay" class="text-3xl font-extrabold text-white mt-1 truncate">0</div>
-          </div>
-
-          <div class="grid grid-cols-4 gap-2.5">
-            <button onclick="calcClear()" class="calc-btn bg-rose-500/20 text-rose-300 border-rose-500/30">C</button>
-            <button onclick="calcBackspace()" class="calc-btn bg-slate-800 text-slate-200 border-slate-700">⌫</button>
-            <button onclick="calcPercent()" class="calc-btn bg-slate-800 text-emerald-300 border-slate-700">%</button>
-            <button onclick="calcOp('/')" class="calc-btn bg-indigo-600/30 text-indigo-200 border-indigo-500/40">÷</button>
-
-            <button onclick="calcDigit('7')" class="calc-btn bg-slate-900 text-white border-slate-800">7</button>
-            <button onclick="calcDigit('8')" class="calc-btn bg-slate-900 text-white border-slate-800">8</button>
-            <button onclick="calcDigit('9')" class="calc-btn bg-slate-900 text-white border-slate-800">9</button>
-            <button onclick="calcOp('*')" class="calc-btn bg-indigo-600/30 text-indigo-200 border-indigo-500/40">×</button>
-
-            <button onclick="calcDigit('4')" class="calc-btn bg-slate-900 text-white border-slate-800">4</button>
-            <button onclick="calcDigit('5')" class="calc-btn bg-slate-900 text-white border-slate-800">5</button>
-            <button onclick="calcDigit('6')" class="calc-btn bg-slate-900 text-white border-slate-800">6</button>
-            <button onclick="calcOp('-')" class="calc-btn bg-indigo-600/30 text-indigo-200 border-indigo-500/40">−</button>
-
-            <button onclick="calcDigit('1')" class="calc-btn bg-slate-900 text-white border-slate-800">1</button>
-            <button onclick="calcDigit('2')" class="calc-btn bg-slate-900 text-white border-slate-800">2</button>
-            <button onclick="calcDigit('3')" class="calc-btn bg-slate-900 text-white border-slate-800">3</button>
-            <button onclick="calcOp('+')" class="calc-btn bg-indigo-600/30 text-indigo-200 border-indigo-500/40">+</button>
-
-            <button onclick="calcToggleSign()" class="calc-btn bg-slate-900 text-slate-300 border-slate-800">±</button>
-            <button onclick="calcDigit('0')" class="calc-btn bg-slate-900 text-white border-slate-800">0</button>
-            <button onclick="calcDigit('.')" class="calc-btn bg-slate-900 text-white border-slate-800">.</button>
-            <button onclick="calcEquals()" class="calc-btn bg-emerald-500 text-slate-950 font-extrabold border-emerald-400">=</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 5: GOALS / FORECAST HORIZON -->
-      <section id="view-goals" class="tab-view hidden space-y-4">
-        <div class="rounded-2xl bg-[#111827] border border-slate-800/90 p-4 space-y-4">
-          <h2 class="text-base font-bold text-white" data-i18n="goalsTitle">Дългосрочни цели и прогнози</h2>
-          <p class="text-xs text-slate-400" data-i18n="goalsSub">Следете напредъка си спрямо месечни и годишни цели</p>
-
-          <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-4 space-y-2">
-            <div class="flex justify-between text-xs">
-              <span class="text-slate-300 font-semibold">Месечна цел за нетен доход</span>
-              <span id="goalProgressText" class="text-emerald-400 font-bold">0%</span>
-            </div>
-            <div class="w-full h-3 rounded-full bg-slate-800 overflow-hidden">
-              <div id="goalProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-cyan-400 transition-all duration-300" style="width: 0%"></div>
-            </div>
-            <input id="monthlyGoalInput" type="number" value="35000" oninput="recalcSalaryForecast()" class="mt-2 w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3 py-2 text-xs text-white" placeholder="Целева сума (CZK)" />
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 6: AI ASSISTANT HUB -->
-      <section id="view-ai" class="tab-view hidden space-y-4">
-        <div class="rounded-2xl bg-[#111827] border border-slate-800/90 p-4 space-y-4">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <h2 class="text-base font-bold text-white" data-i18n="aiHubTitle">AI Асистент с глас и съвети</h2>
-              <p class="text-xs text-slate-400" data-i18n="aiHubSub">Говори, изчислява смени, заплати и отговаря на въпроси</p>
-            </div>
-            <button onclick="toggleVoiceAssistant()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center gap-1.5">
-              <span>🎙️</span>
-              <span>Слушай / Говори</span>
-            </button>
-          </div>
-
-          <div id="aiChatLog" class="space-y-2.5 max-h-72 overflow-y-auto pr-1 text-xs">
-            <div class="rounded-xl bg-indigo-950/50 border border-indigo-500/30 p-3 text-indigo-100">
-              Здравей! Аз съм твоят AI асистент в ShiftPay Pro. Мога да ти прочета прогнозата за заплатата, да добавя смяна чрез глас или текст и да сметна разходи. Как да помогна?
-            </div>
-          </div>
-
-          <div class="flex gap-2">
-            <input id="aiPromptInput" type="text" onkeydown="if(event.key==='Enter') sendAiPrompt()" placeholder="Напиши въпрос или команда (напр. 'прогноза за заплата' или 'добави 8 часа')..." class="flex-1 bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-indigo-400" />
-            <button onclick="sendAiPrompt()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">
-              Изпрати
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 7: SETTINGS & CLOUD SYNC (FIREBASE + GITHUB) -->
-      <section id="view-settings" class="tab-view hidden space-y-4">
-        <div class="rounded-2xl bg-[#111827] border border-slate-800/90 p-4 space-y-4">
-          <h2 class="text-base font-bold text-white" data-i18n="settingsTitle">Настройки</h2>
-          <p class="text-xs text-slate-400" data-i18n="settingsSub">Гласов синтез, курсове на валутите и облачна синхронизация</p>
-
-          <label class="flex items-center justify-between rounded-xl bg-slate-900/90 border border-slate-800 p-3.5 cursor-pointer">
-            <div>
-              <p class="text-xs font-semibold text-white">Автоматично гласово произнасяне на AI отговори</p>
-              <p class="text-[11px] text-slate-400">Асистентът произнася отговорите си на глас</p>
-            </div>
-            <input id="autoSpeakCheckbox" type="checkbox" checked class="w-4 h-4 accent-emerald-500" />
-          </label>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs text-slate-400 mb-1">Курс 1 EUR в CZK</label>
-              <input id="rateEurCzk" type="number" step="0.01" value="25.25" oninput="recalcSalaryForecast()" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3 py-2 text-xs text-white" />
-            </div>
-            <div>
-              <label class="block text-xs text-slate-400 mb-1">Курс 1 USD в CZK</label>
-              <input id="rateUsdCzk" type="number" step="0.01" value="23.40" oninput="recalcSalaryForecast()" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3 py-2 text-xs text-white" />
-            </div>
-          </div>
-
-          <!-- Cloud Sync Configuration Card -->
-          <div class="rounded-2xl bg-slate-900/95 border border-cyan-500/30 p-4 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <h3 class="text-sm font-bold text-cyan-300">☁️ Облачна синхронизация (Firebase / GitHub)</h3>
-                <p id="syncStatusText" class="text-[11px] text-slate-400">Статус: Локален режим (готово за Firebase Realtime Database)</p>
-              </div>
-              <button onclick="syncNow('manual')" class="px-3 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-bold">
-                Синхронизирай
-              </button>
-            </div>
-
-            <div>
-              <label class="block text-xs text-slate-400 mb-1">Firebase Realtime Database URL (или път / ключ)</label>
-              <input id="firebaseDbUrl" type="text" placeholder="https://shiftpay-pro-vk-default-rtdb.europe-west1.firebasedatabase.app" oninput="saveCloudConfig()" class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3 py-2 text-xs text-white" />
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs text-slate-400 mb-1">Семеен / Потребителски ключ (Room ID)</label>
-                <input id="syncRoomKey" type="text" value="venko-emilia-2026" oninput="saveCloudConfig()" class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3 py-2 text-xs text-white" />
-              </div>
-              <div>
-                <label class="block text-xs text-slate-400 mb-1">GitHub Repo / Pages източник</label>
-                <input id="githubRepoInfo" type="text" value="venkopromo.github.io" oninput="saveCloudConfig()" class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3 py-2 text-xs text-white" />
+            <div style="display:grid;gap:6px;margin-top:8px;">
+              <a href="https://revolut.me/venelin4dm" target="_blank" rel="noopener" class="btn-primary">⚡ Revolut / Карта (@venelin4dm)</a>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                <button type="button" class="btn-sm" onclick="showToast('Stripe — скоро')">💳 Stripe</button>
+                <button type="button" class="btn-sm" onclick="showToast('PayPal — скоро')">🅿️ PayPal</button>
               </div>
             </div>
-
-            <div class="flex flex-wrap gap-2 pt-1">
-              <button onclick="pullFromFirebase()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold">
-                ⬇️ Изтегли от облака
-              </button>
-              <button onclick="exportJsonBackup()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 text-xs font-semibold">
-                📦 Експорт JSON
-              </button>
-              <label class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-indigo-300 text-xs font-semibold cursor-pointer">
-                📂 Импорт JSON
-                <input type="file" accept=".json,application/json" onchange="importJsonBackup(event)" class="hidden" />
-              </label>
-            </div>
           </div>
         </div>
-      </section>
-    </main>
-
-    <!-- Bottom Navigation Bar (Larger icons & labels, NO names under tabs) -->
-    <nav class="fixed bottom-0 inset-x-0 z-40 bg-[#0b1120]/95 backdrop-blur-lg border-t border-slate-800/90 px-2 py-2">
-      <div class="max-w-3xl mx-auto grid grid-cols-7 gap-1">
-        <button data-tab="shifts" onclick="switchTab('shifts')" class="nav-tab-btn active flex flex-col items-center justify-center py-2 px-1 rounded-xl transition">
-          <span class="text-xl leading-none">📊</span>
-          <span class="text-[11px] font-semibold mt-1 truncate max-w-full" data-i18n="navTablo">Табло</span>
-        </button>
-
-        <button data-tab="movements" onclick="switchTab('movements')" class="nav-tab-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl transition">
-          <span class="text-xl leading-none">🛒</span>
-          <span class="text-[11px] font-semibold mt-1 truncate max-w-full" data-i18n="navCart">Количка</span>
-        </button>
-
-        <button data-tab="salary" onclick="switchTab('salary')" class="nav-tab-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl transition">
-          <span class="text-xl leading-none">💼</span>
-          <span class="text-[11px] font-semibold mt-1 truncate max-w-full" data-i18n="navSalary">Заплата</span>
-        </button>
-
-        <button data-tab="calc" onclick="switchTab('calc')" class="nav-tab-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl transition">
-          <span class="text-xl leading-none">🧮</span>
-          <span class="text-[11px] font-semibold mt-1 truncate max-w-full" data-i18n="navCalc">Калкулатор</span>
-        </button>
-
-        <button data-tab="goals" onclick="switchTab('goals')" class="nav-tab-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl transition">
-          <span class="text-xl leading-none">🎯</span>
-          <span class="text-[11px] font-semibold mt-1 truncate max-w-full" data-i18n="navGoals">Прогнози</span>
-        </button>
-
-        <button data-tab="ai" onclick="switchTab('ai')" class="nav-tab-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl transition">
-          <span class="text-xl leading-none">🤖</span>
-          <span class="text-[11px] font-semibold mt-1 truncate max-w-full" data-i18n="navAi">AI Глас</span>
-        </button>
-
-        <button data-tab="settings" onclick="switchTab('settings')" class="nav-tab-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl transition">
-          <span class="text-xl leading-none">⚙️</span>
-          <span class="text-[11px] font-semibold mt-1 truncate max-w-full" data-i18n="navSettings">Настройки</span>
-        </button>
+        <div class="field" style="margin-top:10px;">
+          <label>EUR (€)</label>
+          <input type="number" step="0.01" id="revolutEurAmount" value="19.90" oninput="refreshRevolutQr()" />
+        </div>
       </div>
-    </nav>
-  </div>
 
-  <script src="app.js"></script>
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">✉️ Заявка за лиценз</h3>
+          <span class="badge badge-amber">venelinkolev7@gmail.com</span>
+        </div>
+        <form onsubmit="submitLicenseRequest(event)" class="form-grid">
+          <div class="field">
+            <label>Име *</label>
+            <input type="text" id="licName" required placeholder="Име и фамилия" />
+          </div>
+          <div class="field">
+            <label>Имейл *</label>
+            <input type="email" id="licEmail" required placeholder="client@example.com" />
+          </div>
+          <div class="field">
+            <label>План</label>
+            <select id="licPlan" onchange="onLicensePlanChange()">
+              <option value="PRO-MONTHLY|3.99">PRO Monthly (3.99 €)</option>
+              <option value="PRO-LIFETIME|19.90" selected>PRO Lifetime (19.90 €)</option>
+              <option value="STARTER|0.00">Starter (0.00 €)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Референция</label>
+            <input type="text" id="licRef" readonly value="SP-LIC-2026-1990" />
+          </div>
+          <div class="field full">
+            <label>Бележка</label>
+            <input type="text" id="licNote" placeholder="Revolut / Карта..." />
+          </div>
+          <div class="full" style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="submit" class="btn-green">✉️ Изпрати</button>
+            <button type="button" class="btn-sm" onclick="copyLicenseRequestSummary()">📋 Копирай</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const LANG_CURRENCY = {
+  'BG': 'CZK', 'CZ': 'CZK', 'EN': 'EUR', 'EN-US': 'USD', 'PL': 'EUR',
+  'DE': 'EUR', 'FR': 'EUR', 'ES': 'EUR', 'HU': 'EUR', 'NL-BE': 'EUR',
+  'EL': 'EUR', 'RO': 'EUR', 'IT': 'EUR'
+};
+const RATES = { CZK: 1, EUR: 25.2, USD: 23.4 };
+const SYMBOLS = { CZK: 'Kč', EUR: '€', USD: '$' };
+
+let state = {
+  lang: 'BG',
+  currency: 'CZK',
+  aiSpeak: true,
+  activeShiftPerson: 'Венко',
+  lists: {
+    market: [
+      { id: 'mk1', text: 'Мляко', done: false },
+      { id: 'mk2', text: 'Хляб', done: false }
+    ],
+    missing: [
+      { id: 'ms1', text: 'Кафе', done: false }
+    ],
+    fridge: [
+      { id: 'fr1', text: 'Сирене', done: false },
+      { id: 'fr2', text: 'Пилешко филе', done: false }
+    ]
+  },
+  movements: [
+    { id: 'tx1', type: 'income', amount: 42000, cat: 'Заплата / Смени', desc: 'Аванс / Смени', date: '2026-12-01' },
+    { id: 'tx2', type: 'expense', amount: 14500, cat: 'Наем и сметки', desc: 'Жилище', date: '2026-12-02' },
+    { id: 'tx3', type: 'expense', amount: 2400, cat: 'Пазар и храна', desc: 'Пазар', date: '2026-12-03' }
+  ],
+  shifts: [
+    { id: 'sh1', person: 'Венко', date: '2026-12-02', label: 'Дневна смяна', hours: 8, rate: 165, bonus: 0 },
+    { id: 'sh2', person: 'Еми', date: '2026-12-02', label: 'Дневна смяна', hours: 8, rate: 155, bonus: 0 }
+  ]
+};
+
+let budgetChartInst = null;
+let forecastChartInst = null;
+let speechRec = null;
+let isListening = false;
+let listenKeepAliveTimer = null;
+
+function saveState() {
+  localStorage.setItem('shiftpay_pro_unified_v1', JSON.stringify(state));
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem('shiftpay_pro_unified_v1');
+    if (raw) state = { ...state, ...JSON.parse(raw), lists: { ...state.lists, ...(JSON.parse(raw).lists || {}) } };
+  } catch (e) {}
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2400);
+}
+
+function fmtMoney(czkAmount) {
+  const cur = state.currency || 'CZK';
+  const rate = RATES[cur] || 1;
+  const val = Number(czkAmount || 0) / rate;
+  const formatted = val.toLocaleString('bg-BG', { minimumFractionDigits: cur === 'CZK' ? 0 : 2, maximumFractionDigits: cur === 'CZK' ? 0 : 2 });
+  return `${formatted} ${SYMBOLS[cur] || 'Kč'}`;
+}
+
+function onLangChange(lang) {
+  state.lang = lang;
+  const mappedCur = LANG_CURRENCY[lang] || 'CZK';
+  state.currency = mappedCur;
+  document.getElementById('currencySelect').value = mappedCur;
+  saveState();
+  renderAll();
+  showToast(`${lang} • ${mappedCur}`);
+}
+
+function setCurrency(cur) {
+  state.currency = cur;
+  saveState();
+  renderAll();
+}
+
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + tabId)?.classList.add('active');
+  document.querySelectorAll('.icon-nav-btn[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+  if (tabId === 'plans') refreshRevolutQr();
+  if (tabId === 'forecast') renderForecast();
+  if (tabId === 'dashboard') renderCharts();
+}
+
+/* ---------------- AI VOICE & CATEGORY ROUTER ---------------- */
+function speakText(text) {
+  document.getElementById('aiStatusLine').textContent = text;
+  if (!state.aiSpeak || !('speechSynthesis' in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    const l = state.lang;
+    utter.lang = l === 'CZ' ? 'cs-CZ' : (l.startsWith('EN') ? 'en-US' : (l === 'PL' ? 'pl-PL' : (l === 'DE' ? 'de-DE' : 'bg-BG')));
+    window.speechSynthesis.speak(utter);
+  } catch (e) {}
+}
+
+function toggleAiSpeech() {
+  state.aiSpeak = !state.aiSpeak;
+  document.getElementById('aiSpeakToggleBtn').textContent = state.aiSpeak ? '🔊' : '🔇';
+  saveState();
+  showToast(state.aiSpeak ? 'AI глас: ВКЛ' : 'AI глас: ИЗКЛ');
+}
+
+function toggleVoiceAI() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const btn = document.getElementById('aiVoiceBtn');
+  if (!SR) {
+    runAiTextCommand();
+    return;
+  }
+  if (isListening) {
+    isListening = false;
+    clearTimeout(listenKeepAliveTimer);
+    btn.classList.remove('listening');
+    try { speechRec && speechRec.stop(); } catch (e) {}
+    speakText('AI спря слушането.');
+    return;
+  }
+  isListening = true;
+  btn.classList.add('listening');
+  speakText('AI слуша непрекъснато.');
+
+  const startRec = () => {
+    if (!isListening) return;
+    speechRec = new SR();
+    speechRec.continuous = true;
+    speechRec.interimResults = false;
+    const l = state.lang;
+    speechRec.lang = l === 'CZ' ? 'cs-CZ' : (l.startsWith('EN') ? 'en-US' : 'bg-BG');
+    speechRec.onresult = (ev) => {
+      for (let i = ev.resultIndex; i < ev.results.length; i++) {
+        if (ev.results[i].isFinal) {
+          const phrase = ev.results[i][0].transcript.trim();
+          if (phrase) {
+            document.getElementById('aiCommandInput').value = phrase;
+            processAiCommand(phrase);
+          }
+        }
+      }
+    };
+    speechRec.onerror = () => {
+      if (isListening) {
+        clearTimeout(listenKeepAliveTimer);
+        listenKeepAliveTimer = setTimeout(startRec, 600);
+      }
+    };
+    speechRec.onend = () => {
+      if (isListening) {
+        clearTimeout(listenKeepAliveTimer);
+        listenKeepAliveTimer = setTimeout(startRec, 350);
+      } else {
+        btn.classList.remove('listening');
+      }
+    };
+    try { speechRec.start(); } catch (e) {}
+  };
+  startRec();
+}
+
+function runAiTextCommand() {
+  const inp = document.getElementById('aiCommandInput');
+  const raw = (inp.value || '').trim();
+  if (!raw) return;
+  processAiCommand(raw);
+  inp.value = '';
+}
+
+function processAiCommand(text) {
+  const low = text.toLowerCase();
+  const numMatch = low.match(/(\d+(?:[.,]\d+)?)/);
+  const numVal = numMatch ? parseFloat(numMatch[1].replace(',', '.')) : 0;
+
+  if (low.includes('липсва') || low.includes('chybí') || low.includes('missing')) {
+    const item = text.replace(/липсва|chybí|missing/gi, '').trim() || text;
+    state.lists.missing.unshift({ id: 'ms_' + Date.now(), text: item, done: false });
+    saveState(); renderLists(); switchTab('market');
+    speakText(`Записах в Липсва: ${item}`);
+    return;
+  }
+  if (low.includes('хладилник') || low.includes('lednice') || low.includes('fridge')) {
+    const item = text.replace(/хладилник|lednice|fridge/gi, '').trim() || text;
+    state.lists.fridge.unshift({ id: 'fr_' + Date.now(), text: item, done: false });
+    saveState(); renderLists(); switchTab('market');
+    speakText(`Записах в Хладилник: ${item}`);
+    return;
+  }
+  if (low.includes('пазар') || low.includes('nákup') || low.includes('market') || low.includes('купи')) {
+    const item = text.replace(/пазар|nákup|market|купи/gi, '').trim() || text;
+    state.lists.market.unshift({ id: 'mk_' + Date.now(), text: item, done: false });
+    saveState(); renderLists(); switchTab('market');
+    speakText(`Записах в Пазар: ${item}`);
+    return;
+  }
+  if (low.includes('смяна') || low.includes('směna') || low.includes('shift') || low.includes('венко') || low.includes('еми')) {
+    const person = low.includes('еми') ? 'Еми' : 'Венко';
+    const hrs = numVal > 0 && numVal <= 24 ? numVal : 8;
+    const rate = person === 'Венко' ? 165 : 155;
+    state.shifts.unshift({
+      id: 'sh_' + Date.now(),
+      person,
+      date: new Date().toISOString().slice(0, 10),
+      label: text,
+      hours: hrs,
+      rate,
+      bonus: 0
+    });
+    saveState(); renderShifts(); renderKpis(); switchTab('shifts');
+    speakText(`Записах смяна за ${person}: ${hrs} часа.`);
+    return;
+  }
+  if (numVal > 0 && (low.includes('разход') || low.includes('приход') || low.includes('платих') || low.includes('заплата') || low.includes('výdaj') || low.includes('příjem'))) {
+    const isIncome = low.includes('приход') || low.includes('заплата') || low.includes('příjem');
+    state.movements.unshift({
+      id: 'tx_' + Date.now(),
+      type: isIncome ? 'income' : 'expense',
+      amount: numVal,
+      cat: isIncome ? 'Заплата / Смени' : 'Пазар и храна',
+      desc: text,
+      date: new Date().toISOString().slice(0, 10)
+    });
+    saveState(); renderMovements(); renderKpis(); renderCharts(); switchTab('movements');
+    speakText(`Записах ${isIncome ? 'приход' : 'разход'} ${numVal}.`);
+    return;
+  }
+
+  state.lists.market.unshift({ id: 'mk_' + Date.now(), text, done: false });
+  saveState(); renderLists();
+  speakText(`Добавих в Пазар: ${text}`);
+}
+
+/* ---------------- LISTS (MARKET / MISSING / FRIDGE) ---------------- */
+function addListItem(cat, inputId) {
+  const inp = document.getElementById(inputId);
+  const val = (inp.value || '').trim();
+  if (!val) return;
+  state.lists[cat].unshift({ id: cat + '_' + Date.now(), text: val, done: false });
+  inp.value = '';
+  saveState();
+  renderLists();
+}
+
+function toggleListItem(cat, id) {
+  const item = state.lists[cat].find(x => x.id === id);
+  if (item) { item.done = !item.done; saveState(); renderLists(); }
+}
+
+function moveListItemToMarket(cat, id) {
+  const idx = state.lists[cat].findIndex(x => x.id === id);
+  if (idx === -1) return;
+  const [item] = state.lists[cat].splice(idx, 1);
+  item.done = false;
+  state.lists.market.unshift(item);
+  saveState();
+  renderLists();
+  showToast(`→ Пазар: ${item.text}`);
+}
+
+function deleteListItem(cat, id) {
+  state.lists[cat] = state.lists[cat].filter(x => x.id !== id);
+  saveState();
+  renderLists();
+}
+
+function renderLists() {
+  ['market', 'missing', 'fridge'].forEach(cat => {
+    const box = document.getElementById('list-' + cat);
+    if (!box) return;
+    const items = state.lists[cat] || [];
+    if (!items.length) {
+      box.innerHTML = '<div class="hint">Няма записи.</div>';
+      return;
+    }
+    box.innerHTML = items.map(it => `
+      <div class="tx-item">
+        <div class="tx-left">
+          <input type="checkbox" ${it.done ? 'checked' : ''} onchange="toggleListItem('${cat}','${it.id}')" style="width:16px;height:16px;" />
+          <span class="tx-name" style="${it.done ? 'text-decoration:line-through;opacity:0.55;' : ''}">${it.text}</span>
+        </div>
+        <div style="display:flex;gap:4px;">
+          ${cat !== 'market' ? `<button type="button" class="btn-sm" onclick="moveListItemToMarket('${cat}','${it.id}')" title="To Market">🛒</button>` : ''}
+          <button type="button" class="btn-red" onclick="deleteListItem('${cat}','${it.id}')">✕</button>
+        </div>
+      </div>
+    `).join('');
+  });
+}
+
+function suggestDinnerFromFridge() {
+  const fridgeNames = (state.lists.fridge || []).map(x => x.text).filter(Boolean);
+  const base = fridgeNames.length ? fridgeNames.join(', ') : 'наличните продукти';
+  const meals = [
+    `🍗 Пилешко с ориз и салата (около ${base}) — без гъби, дробчета и патладжан.`,
+    `🧀 Запеканка със сирене, яйца и пресни зеленчуци (${base}) — без гъби, дробчета и патладжан.`,
+    `🍝 Паста с доматен сос и подправки (${base}) — без гъби, дробчета и патладжан.`
+  ];
+  const pick = meals[Math.floor(Math.random() * meals.length)];
+  document.getElementById('dinnerAiResult').textContent = pick;
+  speakText(pick);
+}
+
+/* ---------------- MOVEMENTS ---------------- */
+function addMovement(e) {
+  e.preventDefault();
+  const type = document.getElementById('txType').value;
+  const amount = parseFloat(document.getElementById('txAmount').value) || 0;
+  const cat = document.getElementById('txCat').value;
+  const desc = (document.getElementById('txDesc').value || cat).trim();
+  if (amount <= 0) return;
+  state.movements.unshift({
+    id: 'tx_' + Date.now(),
+    type, amount, cat, desc,
+    date: new Date().toISOString().slice(0, 10)
+  });
+  document.getElementById('txAmount').value = '';
+  document.getElementById('txDesc').value = '';
+  saveState();
+  renderAll();
+}
+
+function deleteMovement(id) {
+  state.movements = state.movements.filter(x => x.id !== id);
+  saveState();
+  renderAll();
+}
+
+function renderMovements() {
+  const box = document.getElementById('movementsList');
+  if (!box) return;
+  if (!state.movements.length) {
+    box.innerHTML = '<div class="hint">Няма движения.</div>';
+    return;
+  }
+  box.innerHTML = state.movements.map(tx => `
+    <div class="tx-item">
+      <div class="tx-left">
+        <span class="badge ${tx.type === 'income' ? 'badge-green' : 'badge-red'}">${tx.type === 'income' ? '+' : '-'}</span>
+        <div>
+          <div class="tx-name">${tx.desc}</div>
+          <div class="tx-meta">${tx.cat} • ${tx.date}</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <strong class="${tx.type === 'income' ? 'c-green' : 'c-red'}">${tx.type === 'income' ? '+' : '-'}${fmtMoney(tx.amount)}</strong>
+        <button type="button" class="btn-red" onclick="deleteMovement('${tx.id}')">✕</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ---------------- SHIFTS (ВЕНКО & ЕМИ) ---------------- */
+function setActiveShiftPerson(person) {
+  state.activeShiftPerson = person;
+  document.getElementById('pillVenko').classList.toggle('active', person === 'Венко');
+  document.getElementById('pillEmi').classList.toggle('active', person === 'Еми');
+  document.getElementById('pillAllShifts').classList.toggle('active', person === 'ALL');
+  if (person === 'Венко' || person === 'Еми') {
+    document.getElementById('shiftPerson').value = person;
+  }
+  saveState();
+  renderShifts();
+}
+
+function addShiftEntry(e) {
+  e.preventDefault();
+  const person = document.getElementById('shiftPerson').value;
+  const date = document.getElementById('shiftDate').value || new Date().toISOString().slice(0, 10);
+  const label = (document.getElementById('shiftLabel').value || 'Смяна').trim();
+  const hours = parseFloat(document.getElementById('shiftHours').value) || 0;
+  const rate = parseFloat(document.getElementById('shiftRate').value) || 0;
+  const bonus = parseFloat(document.getElementById('shiftBonus').value) || 0;
+  if (hours <= 0) return;
+  state.shifts.unshift({ id: 'sh_' + Date.now(), person, date, label, hours, rate, bonus });
+  document.getElementById('shiftLabel').value = '';
+  document.getElementById('shiftBonus').value = '0';
+  saveState();
+  renderShifts();
+  renderKpis();
+}
+
+function deleteShiftEntry(id) {
+  state.shifts = state.shifts.filter(x => x.id !== id);
+  saveState();
+  renderShifts();
+  renderKpis();
+}
+
+function renderShifts() {
+  const filter = state.activeShiftPerson;
+  const visible = filter === 'ALL' ? state.shifts : state.shifts.filter(s => s.person === filter);
+
+  const calcPerson = (p) => {
+    const arr = state.shifts.filter(s => s.person === p);
+    const hrs = arr.reduce((a, b) => a + Number(b.hours || 0), 0);
+    const pay = arr.reduce((a, b) => a + Number(b.hours || 0) * Number(b.rate || 0) + Number(b.bonus || 0), 0);
+    return { hrs, pay, count: arr.length };
+  };
+  const v = calcPerson('Венко');
+  const em = calcPerson('Еми');
+
+  document.getElementById('shiftsSummaryBox').innerHTML = `
+    <div><strong>Венко:</strong> ${v.count} смени • ${v.hrs}ч • <span class="c-green">${fmtMoney(v.pay)}</span></div>
+    <div><strong>Еми:</strong> ${em.count} смени • ${em.hrs}ч • <span class="c-green">${fmtMoney(em.pay)}</span></div>
+    <div><strong>Общо:</strong> ${v.hrs + em.hrs}ч • <strong class="c-blue">${fmtMoney(v.pay + em.pay)}</strong></div>
+  `;
+
+  const listEl = document.getElementById('shiftsList');
+  if (!visible.length) {
+    listEl.innerHTML = '<div class="hint">Няма записани смени.</div>';
+    return;
+  }
+  listEl.innerHTML = visible.map(sh => {
+    const total = Number(sh.hours || 0) * Number(sh.rate || 0) + Number(sh.bonus || 0);
+    return `
+      <div class="tx-item">
+        <div>
+          <div class="tx-name"><span class="badge badge-blue">${sh.person}</span> ${sh.label}</div>
+          <div class="tx-meta">${sh.date} • ${sh.hours}ч × ${sh.rate} Kč${sh.bonus ? ' + ' + sh.bonus + ' Kč' : ''}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <strong class="c-green">${fmtMoney(total)}</strong>
+          <button type="button" class="btn-red" onclick="deleteShiftEntry('${sh.id}')">✕</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+/* ---------------- KPIs & CHARTS ---------------- */
+function renderKpis() {
+  const inc = state.movements.filter(m => m.type === 'income').reduce((a, b) => a + Number(b.amount || 0), 0);
+  const exp = state.movements.filter(m => m.type === 'expense').reduce((a, b) => a + Number(b.amount || 0), 0);
+  const bal = inc - exp;
+  const hrs = state.shifts.reduce((a, b) => a + Number(b.hours || 0), 0);
+  document.getElementById('kpiIncome').textContent = fmtMoney(inc);
+  document.getElementById('kpiExpense').textContent = fmtMoney(exp);
+  document.getElementById('kpiBalance').textContent = fmtMoney(bal);
+  document.getElementById('kpiShifts').textContent = `${hrs}ч (${state.shifts.length})`;
+}
+
+function renderCharts() {
+  const ctx = document.getElementById('budgetChart');
+  if (!ctx || typeof Chart === 'undefined') return;
+  const inc = state.movements.filter(m => m.type === 'income').reduce((a, b) => a + Number(b.amount || 0), 0);
+  const exp = state.movements.filter(m => m.type === 'expense').reduce((a, b) => a + Number(b.amount || 0), 0);
+  if (budgetChartInst) budgetChartInst.destroy();
+  budgetChartInst = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Приходи', 'Разходи', 'Баланс'],
+      datasets: [{
+        data: [inc, exp, Math.max(0, inc - exp)],
+        backgroundColor: ['#10b981', '#f43f5e', '#38bdf8'],
+        borderRadius: 8
+      }]
+    },
+    options: { responsive: true, plugins: { legend: { display: false } } }
+  });
+}
+
+function renderForecast() {
+  const monthly = parseFloat(document.getElementById('projMonthly')?.value) || 0;
+  const rate = (parseFloat(document.getElementById('projRate')?.value) || 0) / 100;
+  const years = [];
+  const vals = [];
+  let acc = 0;
+  for (let y = 2026; y <= 2050; y++) {
+    years.push(String(y));
+    vals.push(Math.round(acc));
+    acc = (acc + monthly * 12) * (1 + rate);
+  }
+  const endVal = vals[vals.length - 1] || 0;
+  document.getElementById('forecastSummary').innerHTML = `Прогнозна сума до 2050 г.: <strong class="c-green">${fmtMoney(endVal)}</strong>`;
+  const ctx = document.getElementById('forecastChart');
+  if (!ctx || typeof Chart === 'undefined') return;
+  if (forecastChartInst) forecastChartInst.destroy();
+  forecastChartInst = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: years,
+      datasets: [{ label: '2050', data: vals, borderColor: '#38bdf8', backgroundColor: 'rgba(56,189,248,0.15)', fill: true, tension: 0.3 }]
+    },
+    options: { responsive: true, plugins: { legend: { display: false } } }
+  });
+}
+
+/* ---------------- PLANS & PAYMENT ---------------- */
+function selectPlanForCheckout(code, eur) {
+  if (eur > 0) {
+    document.getElementById('revolutEurAmount').value = eur.toFixed(2);
+    const sel = document.getElementById('licPlan');
+    const opt = Array.from(sel.options).find(o => o.value.startsWith(code + '|'));
+    if (opt) sel.value = opt.value;
+  }
+  refreshRevolutQr();
+  showToast(`${code} • ${eur.toFixed(2)} €`);
+}
+
+function onLicensePlanChange() {
+  const price = parseFloat(document.getElementById('licPlan').value.split('|')[1]) || 0;
+  if (price > 0) document.getElementById('revolutEurAmount').value = price.toFixed(2);
+  refreshRevolutQr();
+}
+
+function refreshRevolutQr() {
+  const amt = Math.max(0.01, Number(document.getElementById('revolutEurAmount')?.value) || 19.90);
+  const plan = (document.getElementById('licPlan')?.value || 'PRO-LIFETIME|19.90').split('|')[0];
+  document.getElementById('checkoutPlanBadge').textContent = `${plan} • ${amt.toFixed(2)} EUR`;
+  const cv = document.getElementById('revolutQrCanvas');
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.fillStyle = '#070d19';
+  ctx.font = 'bold 11px monospace';
+  ctx.fillText('revolut.me/', 20, 62);
+  ctx.fillText('venelin4dm', 24, 80);
+  ctx.strokeStyle = '#070d19';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(10, 10, cv.width - 20, cv.height - 20);
+}
+
+function buildLicenseSummary() {
+  return [
+    'ShiftPay Pro License Request',
+    'Name: ' + document.getElementById('licName').value,
+    'Email: ' + document.getElementById('licEmail').value,
+    'Plan: ' + document.getElementById('licPlan').value,
+    'Ref: ' + document.getElementById('licRef').value,
+    'Note: ' + (document.getElementById('licNote').value || '-')
+  ].join('
+');
+}
+
+function submitLicenseRequest(e) {
+  e.preventDefault();
+  window.location.href = `mailto:venelinkolev7@gmail.com?subject=${encodeURIComponent('ShiftPay Pro License — ' + document.getElementById('licRef').value)}&body=${encodeURIComponent(buildLicenseSummary())}`;
+}
+
+function copyLicenseRequestSummary() {
+  navigator.clipboard?.writeText(buildLicenseSummary()).catch(() => {});
+  showToast('📋 Копирано');
+}
+
+function renderAll() {
+  renderKpis();
+  renderLists();
+  renderMovements();
+  renderShifts();
+  renderCharts();
+}
+
+(function init() {
+  loadState();
+  document.getElementById('langSelect').value = state.lang || 'BG';
+  document.getElementById('currencySelect').value = state.currency || 'CZK';
+  document.getElementById('aiSpeakToggleBtn').textContent = state.aiSpeak ? '🔊' : '🔇';
+  document.getElementById('shiftDate').value = new Date().toISOString().slice(0, 10);
+  renderAll();
+  refreshRevolutQr();
+})();
+</script>
 </body>
 </html>
