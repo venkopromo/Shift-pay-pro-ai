@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ShiftPay Pro — Смени, Заплати & Прогнози</title>
+  <meta name="theme-color" content="#0b1120" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-[#070b14] text-slate-100 antialiased selection:bg-emerald-500/30">
+  <div id="app" class="min-h-screen flex flex-col pb-28">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-[#0b1120]/95 backdrop-blur-md border-b border-slate-800/80 px-4 py-3">
+      <div class="max-w-3xl mx-auto flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-cyan-500/20 border border-emerald-400/30 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M3 12h4l3 7 4-14 3 7h4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h1 class="text-lg font-bold tracking-tight text-white truncate" data-i18n="appTitle">ShiftPay Pro</h1>
+              <span id="cloudBadge" onclick="syncNow('manual')" class="cursor-pointer text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-medium">☁️ Облак</span>
+            </div>
+            <p class="text-xs text-slate-400 truncate" data-i18n="appSubtitle">Работни часове, заплати и прогнози • 13 езика</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="voiceToggleBtn" onclick="toggleVoiceAssistant()" class="px-3.5 py-2.5 rounded-xl bg-indigo-600/25 hover:bg-indigo-600/40 border border-indigo-400/40 text-indigo-200 text-xs font-semibold flex items-center gap-1.5 transition active:scale-95" title="Гласов AI асистент">
+            <span id="voiceIcon">🎙️</span>
+            <span data-i18n="voiceBtn">AI Глас</span>
+          </button>
+          <button id="openAiBtn" onclick="openAiAssistant()" class="px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-xs font-bold shadow-lg shadow-indigo-600/25 flex items-center gap-1.5 transition active:scale-95">
+            <span>✨ AI</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Controls Bar: Language + Currency -->
+      <div class="max-w-3xl mx-auto mt-3 flex flex-wrap items-center justify-between gap-2">
+        <select id="langSelect" onchange="changeLanguage(this.value)" class="bg-slate-900/90 border border-slate-700/80 text-slate-100 text-xs font-medium rounded-xl px-3 py-2 focus:outline-none focus:border-emerald-400">
+          <option value="bg">🇧🇬 BG — Български</option>
+          <option value="cs">🇨🇿 CS — Čeština</option>
+          <option value="en">🇬🇧 EN — English</option>
+          <option value="de">🇩🇪 DE — Deutsch</option>
+          <option value="pl">🇵🇱 PL — Polski</option>
+          <option value="sk">🇸🇰 SK — Slovenčina</option>
+          <option value="uk">🇺🇦 UK — Українська</option>
+          <option value="ro">🇷🇴 RO — Română</option>
+          <option value="es">🇪🇸 ES — Español</option>
+          <option value="fr">🇫🇷 FR — Français</option>
+          <option value="it">🇮🇹 IT — Italiano</option>
+          <option value="tr">🇹🇷 TR — Türkçe</option>
+          <option value="el">🇬🇷 EL — Ελληνικά</option>
+        </select>
+
+        <div class="flex items-center bg-slate-900/90 p-1 rounded-xl border border-slate-700/80">
+          <button data-curr="CZK" onclick="setCurrency('CZK')" class="curr-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">CZK Kč</button>
+          <button data-curr="EUR" onclick="setCurrency('EUR')" class="curr-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">EUR €</button>
+          <button data-curr="USD" onclick="setCurrency('USD')" class="curr-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">USD $</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Live Voice / AI Status Banner -->
+    <div id="aiLiveBar" class="hidden max-w-3xl w-full mx-auto px-4 pt-3">
+      <div class="rounded-2xl bg-gradient-to-r from-indigo-950/90 to-slate-900/90 border border-indigo-500/40 p-3.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="relative flex h-3 w-3 shrink-0">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-3 w-3 bg-indigo-400"></span>
+          </span>
+          <div class="min-w-0">
+            <p id="aiLiveStatus" class="text-xs font-semibold text-indigo-200 truncate">AI асистентът е активен и говори...</p>
+            <p id="aiLiveTranscript" class="text-[11px] text-slate-400 truncate">Кажете команда или задайте въпрос за смени, заплати или прогнози.</p>
+          </div>
+        </div>
+        <button onclick="stopVoiceAndBanner()" class="text-xs px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 shrink-0">Затвори</button>
+      </div>
+    </div>
+
+    <!-- Main Content Views -->
+    <main class="flex-1 max-w-3xl w-full mx-auto px-4 pt-4 space-y-4">
+
+      <!-- TAB 1: SHIFTS / TABLO -->
+      <section id="view-shifts" class="tab-view space-y-4">
+        <div class="rounded-2xl bg-[#111827] border border-slate-800/90 p-4 shadow-xl space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-base font-bold text-white" data-i18n="shiftsCardTitle">Работни часове и смени</h2>
+              <p class="text-xs text-slate-400" data-i18n="shiftsCardSub">Бързо въвеждане на смени, надбавки и изравнени часове</p>
+            </div>
+            <span class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 font-medium" id="shiftCountBadge">0 смени</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1" data-i18n="labelDate">Дата</label>
+              <input id="shiftDate" type="date" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1" data-i18n="labelPerson">Профил / Служител</label>
+              <input id="shiftPerson" type="text" value="Venko" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1" data-i18n="labelHours">Часове</label>
+              <input id="shiftHours" type="number" step="0.5" min="0" max="24" value="8" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1" data-i18n="labelShiftType">Смяна / Надбавка</label>
+              <select id="shiftType" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400">
+                <option value="1.0|1-ва Сутрешна (1.0x)">1-ва Сутрешна (1.0x)</option>
+                <option value="1.15|2-ра Следобедна (1.15x)">2-ра Следобедна (1.15x)</option>
+                <option value="1.25|3-та Нощна (1.25x)">3-та Нощна (1.25x)</option>
+                <option value="1.5|Извънреден / Уикенд (1.5x)">Извънреден / Уикенд (1.5x)</option>
+              </select>
+            </div>
+          </div>
+
+          <button onclick="addShiftEntry()" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/20 transition active:scale-[0.99]">
+            + <span data-i18n="btnAddShift">Добави смяна</span>
+          </button>
+
+          <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="text-slate-300" id="shiftSummaryText">Общо отработени часове: 0 ч. • Приравнени с надбавки: 0.0 ч.</span>
+            <span class="font-bold text-emerald-400" id="shiftEstimatedPay">Прогноза: 0 Kč</span>
+          </div>
+        </div>
+
+        <!-- Shift History List -->
+        <div class="rounded-2xl bg-[#111827] border border-slate-800/90 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white" data-i18n="recentShiftsTitle">Записани смени</h3>
+            <button onclick="clearAllShifts()" class="text-xs text-rose-400 hover:text-rose-300" data-i18n="btnClear">Изчисти</button>
+          </div>
+          <div id="shiftsList" class="space-y-2 text-xs text-slate-400">
+            Няма добавени смени все още.
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: MOVEMENTS / SHOPPING CART -->
+      <section id="view-movements" class="tab-view hidden space-y-4">
+        <div class="rounded-2xl bg-[#111827] border border-slate-800/90 p-4 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-base font-bold text-white" data-i18n="cartTitle">Движения и Количка за пазаруване</h2>
+              <p class="text-xs text-slate-400" data-i18n="cartSub">Разходи, приходи и списък с покупки в количката</p>
+            </div>
+            <span class="text-xs px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 font-semibold" id="cartTotalBadge">Количка: 0 Kč</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <input id="itemName" type="text" placeholder="Артикул / Описание..." class="sm:col-span-2 bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400" />
+            <input id="itemAmount" type="number" step="0.01" placeholder="Сума" class="bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400" />
+          </div>
+
+          <div class="flex gap-2">
+            <select id="itemType" class="bg-slate-900 border border-slate-700/80 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none">
+              <option value="cart">🛒 В количката (Разход)</option>
+              <option value="income">💵 Приход</option>
+              <option value="expense">💸 Друг разход</option>
+            </select>
+            <button onclick="addMovementItem()" class="flex-1 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition">
+              + <span data-i18n="btnAddCart">Добави в списъка</span>
+            </button>
+          </div>
+
+          <div id="movementsList" class="space-y-2 text-xs text-slate-400">
+            Няма записани артикули или движения.
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SALARY & FORECASTS -->
+      <section id="view-salary" class="tab-view hidden space-y-4">
+        <div class="rounded-2xl bg-[#111827] border border-slate-800/90 p-4 space-y-4">
+          <div>
+            <h2 class="text-base font-bold text-white" data-i18n="salaryTitle">Калкулатор заплата и прогнози</h2>
+            <p class="text-xs text-slate-400" data-i18n="salarySub">Изчисление на брутна/нетна заплата и месечна прогноза</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1" data-i18n="hourlyRateLabel">Почасова ставка (базова)</label>
+              <input id="hourlyRate" type="number" value="165" oninput="recalcSalaryForecast()" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1" data-i18n="bonusLabel">Бонуси / Надбавки</label>
+              <input id="bonusAmount" type="number" value="2500" oninput="recalcSalaryForecast()" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1" data-i18n="targetHoursLabel">Целеви часове за месеца</label>
+              <input id="targetHours" type="number" value="168" oninput="recalcSalaryForecast()" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1" data-i18n="taxRateLabel">Осигуровки и данъци (%)</label>
+              <input id="taxPercent" type="number" value="22" oninput="recalcSalaryForecast()" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+            <div class="rounded-xl bg-slate-900 border border-slate-800 p-3.5">
+              <p class="text-[11px] text-slate-400" data-i18n="grossLabel">Прогнозно бруто</p>
+              <p id="resGross" class="text-lg font-extrabold text-white mt-0.5">0 Kč</p>
+            </div>
+            <div class="rounded-xl bg-slate-900 border border-slate-800 p-3.5">
+              <p class="text-[11px] text-slate-400" data-i18n="netLabel">Прогнозно нето</p>
+              <p id="resNet" class="text-lg font-extrabold text-emerald-400 mt-0.5">0 Kč</p>
+            </div>
+            <div class="rounded-xl bg-slate-900 border border-slate-800 p-3.5">
+              <p class="text-[11px] text-slate-400" data-i18n="forecastDiffLabel">Натрупано до момента</p>
+              <p id="resEarnedNow" class="text-lg font-extrabold text-cyan-400 mt-0.5">0 Kč</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: BUILT-IN CALCULATOR -->
+      <section id="view-calc" class="tab-view hidden space-y-4">
+        <div class="rounded-2xl bg-[#111827] border border-slate-800/90 p-4 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-base font-bold text-white" data-i18n="calcTitle">Вграден калкулатор</h2>
+              <p class="text-xs text-slate-400" data-i18n="calcSub">Бързи сметки за часове, надбавки, валути и разходи</p>
+            </div>
+            <button onclick="speakCalcResult()" class="px-3 py-1.5 rounded-xl bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-semibold">
+              🔊 Прочети
+            </button>
+          </div>
+
+          <div class="rounded-2xl bg-slate-950 border border-slate-800 p-4 text-right">
+            <div id="calcExpr" class="text-xs text-slate-400 min-h-[18px] break-all"></div>
+            <div id="calcDisplay" class="text-3xl font-extrabold text-white mt-1 truncate">0</div>
+          </div>
+
+          <div class="grid grid-cols-4 gap-2.5">
+            <button onclick="calcClear()" class="calc-btn bg-rose-500/20 text-rose-300 border-rose-500/30">C</button>
+            <button onclick="calcBackspace()" class="calc-btn bg-slate-800 text-slate-200 border-slate-700">⌫</button>
+            <button onclick="calcPercent()" class="calc-btn bg-slate-800 text-emerald-300 border-slate-700">%</button>
+            <button onclick="calcOp('/')" class="calc-btn bg-indigo-600/30 text-indigo-200 border-indigo-500/40">÷</button>
+
+            <button onclick="calcDigit('7')" class="calc-btn bg-slate-900 text-white border-slate-800">7</button>
+            <button onclick="calcDigit('8')" class="calc-btn bg-slate-900 text-white border-slate-800">8</button>
+            <button onclick="calcDigit('9')" class="calc-btn bg-slate-900 text-white border-slate-800">9</button>
+            <button onclick="calcOp('*')" class="calc-btn bg-indigo-600/30 text-indigo-200 border-indigo-500/40">×</button>
+
+            <button onclick="calcDigit('4')" class="calc-btn bg-slate-900 text-white border-slate-800">4</button>
+            <button onclick="calcDigit('5')" class="calc-btn bg-slate-900 text-white border-slate-800">5</button>
+            <button onclick="calcDigit('6')" class="calc-btn bg-slate-900 text-white border-slate-800">6</button>
+            <button onclick="calcOp('-')" class="calc-btn bg-indigo-600/30 text-indigo-200 border-indigo-500/40">−</button>
+
+            <button onclick="calcDigit('1')" class="calc-btn bg-slate-900 text-white border-slate-800">1</button>
+            <button onclick="calcDigit('2')" class="calc-btn bg-slate-900 text-white border-slate-800">2</button>
+            <button onclick="calcDigit('3')" class="calc-btn bg-slate-900 text-white border-slate-800">3</button>
+            <button onclick="calcOp('+')" class="calc-btn bg-indigo-600/30 text-indigo-200 border-indigo-500/40">+</button>
+
+            <button onclick="calcToggleSign()" class="calc-btn bg-slate-900 text-slate-300 border-slate-800">±</button>
+            <button onclick="calcDigit('0')" class="calc-btn bg-slate-900 text-white border-slate-800">0</button>
+            <button onclick="calcDigit('.')" class="calc-btn bg-slate-900 text-white border-slate-800">.</button>
+            <button onclick="calcEquals()" class="calc-btn bg-emerald-500 text-slate-950 font-extrabold border-emerald-400">=</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: GOALS / FORECAST HORIZON -->
+      <section id="view-goals" class="tab-view hidden space-y-4">
+        <div class="rounded-2xl bg-[#111827] border border-slate-800/90 p-4 space-y-4">
+          <h2 class="text-base font-bold text-white" data-i18n="goalsTitle">Дългосрочни цели и прогнози</h2>
+          <p class="text-xs text-slate-400" data-i18n="goalsSub">Следете напредъка си спрямо месечни и годишни цели</p>
+
+          <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-4 space-y-2">
+            <div class="flex justify-between text-xs">
+              <span class="text-slate-300 font-semibold">Месечна цел за нетен доход</span>
+              <span id="goalProgressText" class="text-emerald-400 font-bold">0%</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-slate-800 overflow-hidden">
+              <div id="goalProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-cyan-400 transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <input id="monthlyGoalInput" type="number" value="35000" oninput="recalcSalaryForecast()" class="mt-2 w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3 py-2 text-xs text-white" placeholder="Целева сума (CZK)" />
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: AI ASSISTANT HUB -->
+      <section id="view-ai" class="tab-view hidden space-y-4">
+        <div class="rounded-2xl bg-[#111827] border border-slate-800/90 p-4 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold text-white" data-i18n="aiHubTitle">AI Асистент с глас и съвети</h2>
+              <p class="text-xs text-slate-400" data-i18n="aiHubSub">Говори, изчислява смени, заплати и отговаря на въпроси</p>
+            </div>
+            <button onclick="toggleVoiceAssistant()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center gap-1.5">
+              <span>🎙️</span>
+              <span>Слушай / Говори</span>
+            </button>
+          </div>
+
+          <div id="aiChatLog" class="space-y-2.5 max-h-72 overflow-y-auto pr-1 text-xs">
+            <div class="rounded-xl bg-indigo-950/50 border border-indigo-500/30 p-3 text-indigo-100">
+              Здравей! Аз съм твоят AI асистент в ShiftPay Pro. Мога да ти прочета прогнозата за заплатата, да добавя смяна чрез глас или текст и да сметна разходи. Как да помогна?
+            </div>
+          </div>
+
+          <div class="flex gap-2">
+            <input id="aiPromptInput" type="text" onkeydown="if(event.key==='Enter') sendAiPrompt()" placeholder="Напиши въпрос или команда (напр. 'прогноза за заплата' или 'добави 8 часа')..." class="flex-1 bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-indigo-400" />
+            <button onclick="sendAiPrompt()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">
+              Изпрати
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 7: SETTINGS & CLOUD SYNC (FIREBASE + GITHUB) -->
+      <section id="view-settings" class="tab-view hidden space-y-4">
+        <div class="rounded-2xl bg-[#111827] border border-slate-800/90 p-4 space-y-4">
+          <h2 class="text-base font-bold text-white" data-i18n="settingsTitle">Настройки</h2>
+          <p class="text-xs text-slate-400" data-i18n="settingsSub">Гласов синтез, курсове на валутите и облачна синхронизация</p>
+
+          <label class="flex items-center justify-between rounded-xl bg-slate-900/90 border border-slate-800 p-3.5 cursor-pointer">
+            <div>
+              <p class="text-xs font-semibold text-white">Автоматично гласово произнасяне на AI отговори</p>
+              <p class="text-[11px] text-slate-400">Асистентът произнася отговорите си на глас</p>
+            </div>
+            <input id="autoSpeakCheckbox" type="checkbox" checked class="w-4 h-4 accent-emerald-500" />
+          </label>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Курс 1 EUR в CZK</label>
+              <input id="rateEurCzk" type="number" step="0.01" value="25.25" oninput="recalcSalaryForecast()" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3 py-2 text-xs text-white" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Курс 1 USD в CZK</label>
+              <input id="rateUsdCzk" type="number" step="0.01" value="23.40" oninput="recalcSalaryForecast()" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3 py-2 text-xs text-white" />
+            </div>
+          </div>
+
+          <!-- Cloud Sync Configuration Card -->
+          <div class="rounded-2xl bg-slate-900/95 border border-cyan-500/30 p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-bold text-cyan-300">☁️ Облачна синхронизация (Firebase / GitHub)</h3>
+                <p id="syncStatusText" class="text-[11px] text-slate-400">Статус: Локален режим (готово за Firebase Realtime Database)</p>
+              </div>
+              <button onclick="syncNow('manual')" class="px-3 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-bold">
+                Синхронизирай
+              </button>
+            </div>
+
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Firebase Realtime Database URL (или път / ключ)</label>
+              <input id="firebaseDbUrl" type="text" placeholder="https://shiftpay-pro-vk-default-rtdb.europe-west1.firebasedatabase.app" oninput="saveCloudConfig()" class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3 py-2 text-xs text-white" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Семеен / Потребителски ключ (Room ID)</label>
+                <input id="syncRoomKey" type="text" value="venko-emilia-2026" oninput="saveCloudConfig()" class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3 py-2 text-xs text-white" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">GitHub Repo / Pages източник</label>
+                <input id="githubRepoInfo" type="text" value="venkopromo.github.io" oninput="saveCloudConfig()" class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3 py-2 text-xs text-white" />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button onclick="pullFromFirebase()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold">
+                ⬇️ Изтегли от облака
+              </button>
+              <button onclick="exportJsonBackup()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 text-xs font-semibold">
+                📦 Експорт JSON
+              </button>
+              <label class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-indigo-300 text-xs font-semibold cursor-pointer">
+                📂 Импорт JSON
+                <input type="file" accept=".json,application/json" onchange="importJsonBackup(event)" class="hidden" />
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar (Larger icons & labels, NO names under tabs) -->
+    <nav class="fixed bottom-0 inset-x-0 z-40 bg-[#0b1120]/95 backdrop-blur-lg border-t border-slate-800/90 px-2 py-2">
+      <div class="max-w-3xl mx-auto grid grid-cols-7 gap-1">
+        <button data-tab="shifts" onclick="switchTab('shifts')" class="nav-tab-btn active flex flex-col items-center justify-center py-2 px-1 rounded-xl transition">
+          <span class="text-xl leading-none">📊</span>
+          <span class="text-[11px] font-semibold mt-1 truncate max-w-full" data-i18n="navTablo">Табло</span>
+        </button>
+
+        <button data-tab="movements" onclick="switchTab('movements')" class="nav-tab-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl transition">
+          <span class="text-xl leading-none">🛒</span>
+          <span class="text-[11px] font-semibold mt-1 truncate max-w-full" data-i18n="navCart">Количка</span>
+        </button>
+
+        <button data-tab="salary" onclick="switchTab('salary')" class="nav-tab-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl transition">
+          <span class="text-xl leading-none">💼</span>
+          <span class="text-[11px] font-semibold mt-1 truncate max-w-full" data-i18n="navSalary">Заплата</span>
+        </button>
+
+        <button data-tab="calc" onclick="switchTab('calc')" class="nav-tab-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl transition">
+          <span class="text-xl leading-none">🧮</span>
+          <span class="text-[11px] font-semibold mt-1 truncate max-w-full" data-i18n="navCalc">Калкулатор</span>
+        </button>
+
+        <button data-tab="goals" onclick="switchTab('goals')" class="nav-tab-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl transition">
+          <span class="text-xl leading-none">🎯</span>
+          <span class="text-[11px] font-semibold mt-1 truncate max-w-full" data-i18n="navGoals">Прогнози</span>
+        </button>
+
+        <button data-tab="ai" onclick="switchTab('ai')" class="nav-tab-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl transition">
+          <span class="text-xl leading-none">🤖</span>
+          <span class="text-[11px] font-semibold mt-1 truncate max-w-full" data-i18n="navAi">AI Глас</span>
+        </button>
+
+        <button data-tab="settings" onclick="switchTab('settings')" class="nav-tab-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl transition">
+          <span class="text-xl leading-none">⚙️</span>
+          <span class="text-[11px] font-semibold mt-1 truncate max-w-full" data-i18n="navSettings">Настройки</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
