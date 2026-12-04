@@ -1,6 +1,6 @@
 {
-  "name": "ShiftPay Pro v20",
-  "short_name": "ShiftPay v20",
+  "name": "ShiftPay Pro v21",
+  "short_name": "ShiftPay v21",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#090d16",
