@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#070d19" />
-  <title>ShiftPay Pro — Family Market, Shifts &amp; Finance AI</title>
+  <title>ShiftPay Pro</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon-192.svg" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --bg:#070d19; --card:rgba(17,25,45,0.84); --card-solid:#11192d;
-      --border:rgba(148,163,184,0.16); --text:#f1f5f9; --muted:#94a3b8;
-      --primary:#38bdf8; --green:#10b981; --green-bg:rgba(16,185,129,0.15);
-      --red:#f43f5e; --red-bg:rgba(244,63,94,0.15);
-      --amber:#f59e0b; --amber-bg:rgba(245,158,11,0.15);
+      --bg:#070d19; --card:rgba(17,25,45,0.88); --card-solid:#11192d;
+      --border:rgba(148,163,184,0.18); --text:#f1f5f9; --muted:#94a3b8;
+      --primary:#38bdf8; --green:#10b981; --green-bg:rgba(16,185,129,0.16);
+      --red:#f43f5e; --red-bg:rgba(244,63,94,0.16);
+      --amber:#f59e0b; --amber-bg:rgba(245,158,11,0.16);
       --radius:16px;
     }
     * { box-sizing:border-box; }
@@ -27,14 +27,14 @@
         var(--bg);
       color:var(--text);
       min-height:100vh;
-      padding-bottom:36px;
+      padding-bottom:44px;
     }
     .sticky-shell {
       position:sticky;
       top:0;
-      z-index:50;
+      z-index:60;
       backdrop-filter:blur(16px);
-      background:rgba(7,13,25,0.92);
+      background:rgba(7,13,25,0.94);
       border-bottom:1px solid var(--border);
     }
     .header-inner {
@@ -59,13 +59,13 @@
     .top-controls { display:flex; align-items:center; gap:5px; flex-wrap:wrap; }
     select, input {
       background:#0b1326; border:1px solid var(--border); color:var(--text);
-      border-radius:9px; padding:5px 8px; font-size:12px; outline:none; font-family:inherit;
+      border-radius:9px; padding:6px 9px; font-size:12px; outline:none; font-family:inherit;
     }
     .top-controls select { padding:5px 7px; font-size:11px; font-weight:700; }
     .icon-strip {
       max-width:1060px;
       margin:0 auto;
-      padding:4px 12px 7px;
+      padding:4px 12px 6px;
       display:flex;
       align-items:center;
       justify-content:space-between;
@@ -75,7 +75,7 @@
     }
     .icon-strip::-webkit-scrollbar { display:none; }
     .icon-nav-btn {
-      background:rgba(17,25,45,0.75);
+      background:rgba(17,25,45,0.8);
       border:1px solid transparent;
       color:var(--muted);
       border-radius:11px;
@@ -87,22 +87,21 @@
       align-items:center;
       justify-content:center;
       text-decoration:none;
-      transition:all 0.15s ease;
       flex:1 0 auto;
       min-width:42px;
     }
     .icon-nav-btn:hover { color:var(--text); border-color:var(--border); }
     .icon-nav-btn.active {
       color:#fff;
-      background:linear-gradient(135deg,rgba(14,165,233,0.28),rgba(37,99,235,0.28));
-      border-color:rgba(56,189,248,0.55);
+      background:linear-gradient(135deg,rgba(14,165,233,0.3),rgba(37,99,235,0.3));
+      border-color:rgba(56,189,248,0.6);
     }
     .ai-pill-btn {
       background:linear-gradient(135deg,#0284c7,#2563eb);
-      border:1px solid rgba(125,211,252,0.45);
+      border:1px solid rgba(125,211,252,0.5);
       color:#fff;
       border-radius:11px;
-      padding:6px 12px;
+      padding:6px 13px;
       font-size:12px;
       font-weight:800;
       letter-spacing:0.4px;
@@ -114,7 +113,7 @@
     }
     .ai-pill-btn.listening {
       background:linear-gradient(135deg,#e11d48,#f59e0b);
-      box-shadow:0 0 0 3px rgba(244,63,94,0.25);
+      box-shadow:0 0 0 3px rgba(244,63,94,0.28);
     }
     .ai-bar {
       max-width:1060px;
@@ -122,10 +121,10 @@
       padding:0 12px 7px;
       display:flex;
       align-items:center;
-      gap:7px;
+      gap:6px;
       flex-wrap:wrap;
     }
-    .ai-bar input { flex:1; min-width:180px; padding:6px 10px; font-size:12px; }
+    .ai-bar input { flex:1; min-width:160px; padding:6px 10px; font-size:12px; }
     .ai-status-txt { font-size:11px; color:var(--muted); max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
     .container { max-width:1060px; margin:0 auto; padding:12px; }
     .card {
@@ -164,10 +163,10 @@
     .btn-green { background:linear-gradient(135deg,#10b981,#059669); border:0; color:#fff; border-radius:11px; padding:9px 14px; font-size:12px; font-weight:700; cursor:pointer; }
     .btn-amber { background:linear-gradient(135deg,#f59e0b,#d97706); border:0; color:#070d19; border-radius:11px; padding:9px 14px; font-size:12px; font-weight:800; cursor:pointer; }
     .btn-red { background:var(--red-bg); border:1px solid rgba(244,63,94,0.35); color:#fda4af; border-radius:8px; padding:4px 8px; font-size:11px; cursor:pointer; }
-    .tx-item { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 0; border-bottom:1px solid rgba(148,163,184,0.1); }
+    .tx-item { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 0; border-bottom:1px solid rgba(148,163,184,0.12); }
     .tx-item:last-child { border-bottom:0; }
     .tx-left { display:flex; align-items:center; gap:9px; min-width:0; }
-    .tx-name { font-size:13px; font-weight:700; }
+    .tx-name { font-size:13px; font-weight:700; word-break:break-word; }
     .tx-meta { font-size:11px; color:var(--muted); }
     .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:10px; font-weight:700; }
     .badge-green { background:var(--green-bg); color:var(--green); }
@@ -181,11 +180,11 @@
     .plan-list { list-style:none; padding:0; margin:0; font-size:12px; color:var(--muted); display:grid; gap:5px; }
     .kv-box { background:#091021; border:1px solid rgba(148,163,184,0.18); border-radius:12px; padding:10px 12px; font-size:12px; line-height:1.5; }
     .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; word-break:break-all; }
-    .qr-box { background:#ffffff; color:#070d19; border-radius:14px; padding:12px; display:inline-flex; flex-direction:column; align-items:center; gap:6px; border:2px solid rgba(56,189,248,0.55); }
+    .qr-box { background:#ffffff; color:#070d19; border-radius:14px; padding:10px; display:inline-flex; flex-direction:column; align-items:center; gap:6px; border:2px solid rgba(56,189,248,0.55); }
     .tab-pane { display:none; }
     .tab-pane.active { display:block; }
-    .toast { position:fixed; top:112px; right:12px; z-index:140; background:#0f172a; border:1px solid var(--primary); color:#fff; padding:9px 13px; border-radius:11px; font-size:12px; font-weight:600; display:none; }
-    .person-pill { display:inline-flex; gap:6px; margin-bottom:10px; }
+    .toast { position:fixed; top:116px; right:12px; z-index:150; background:#0f172a; border:1px solid var(--primary); color:#fff; padding:9px 13px; border-radius:11px; font-size:12px; font-weight:600; display:none; }
+    .person-pill { display:inline-flex; gap:6px; margin-bottom:10px; flex-wrap:wrap; }
     .person-pill button { border:1px solid var(--border); background:#0b1326; color:var(--muted); border-radius:10px; padding:6px 12px; font-size:12px; font-weight:700; cursor:pointer; }
     .person-pill button.active { background:linear-gradient(135deg,#0ea5e9,#2563eb); color:#fff; border-color:transparent; }
   </style>
@@ -250,7 +249,7 @@
 
   <div class="ai-bar">
     <input type="text" id="aiCommandInput" placeholder="Кажи или напиши: пазар мляко, липсва хляб, хладилник сирене, разход 350 кафе, смяна венко 8..." onkeydown="if(event.key==='Enter'){event.preventDefault();runAiTextCommand();}" />
-    <button type="button" class="btn-sm" onclick="runAiTextCommand()">↵</button>
+    <button type="button" class="btn-sm" id="aiSendBtn" onclick="runAiTextCommand()">↵</button>
     <button type="button" class="btn-sm" id="aiSpeakToggleBtn" onclick="toggleAiSpeech()" title="AI Voice Reply">🔊</button>
     <span class="ai-status-txt" id="aiStatusLine">AI готов — записва по категории и говори.</span>
   </div>
@@ -259,26 +258,23 @@
 <div class="toast" id="toast"></div>
 
 <main class="container">
-  <!-- 1. DASHBOARD -->
   <section id="tab-dashboard" class="tab-pane active">
     <div class="kpi-grid">
-      <div class="kpi"><div class="kpi-label" data-t="totalIncome">Приходи</div><div class="kpi-val c-green" id="kpiIncome">0 Kč</div></div>
-      <div class="kpi"><div class="kpi-label" data-t="totalExpense">Разходи</div><div class="kpi-val c-red" id="kpiExpense">0 Kč</div></div>
-      <div class="kpi"><div class="kpi-label" data-t="netBalance">Баланс</div><div class="kpi-val c-blue" id="kpiBalance">0 Kč</div></div>
-      <div class="kpi"><div class="kpi-label" data-t="totalShifts">Смени / Часове</div><div class="kpi-val c-amber" id="kpiShifts">0ч</div></div>
+      <div class="kpi"><div class="kpi-label">Приходи</div><div class="kpi-val c-green" id="kpiIncome">0 Kč</div></div>
+      <div class="kpi"><div class="kpi-label">Разходи</div><div class="kpi-val c-red" id="kpiExpense">0 Kč</div></div>
+      <div class="kpi"><div class="kpi-label">Баланс</div><div class="kpi-val c-blue" id="kpiBalance">0 Kč</div></div>
+      <div class="kpi"><div class="kpi-label">Смени / Часове</div><div class="kpi-val c-amber" id="kpiShifts">0ч</div></div>
     </div>
 
     <div class="grid-2">
       <div class="card">
-        <div class="card-header">
-          <h3 class="card-title">📊 Баланс и разходи</h3>
-        </div>
+        <div class="card-header"><h3 class="card-title">📊 Баланс и разходи</h3></div>
         <canvas id="budgetChart" height="170"></canvas>
       </div>
       <div class="card">
         <div class="card-header">
           <h3 class="card-title">🍽️ AI Идея за вечеря</h3>
-          <button type="button" class="btn-sm" onclick="suggestDinnerFromFridge()">💡 Идея</button>
+          <button type="button" class="btn-sm" id="dinnerIdeaBtn" onclick="suggestDinnerFromFridge()">💡 Идея</button>
         </div>
         <p class="hint" style="margin:0 0 8px;">Автоматично без гъби, дробчета и патладжан. Съобразено с хладилника и липсващите продукти.</p>
         <div id="dinnerAiResult" class="kv-box" style="border-left:4px solid var(--green);">Натисни „💡 Идея“ за предложение за вечеря.</div>
@@ -286,7 +282,6 @@
     </div>
   </section>
 
-  <!-- 2. MARKET / MISSING / FRIDGE -->
   <section id="tab-market" class="tab-pane">
     <div class="grid-3">
       <div class="card">
@@ -318,12 +313,11 @@
     </div>
   </section>
 
-  <!-- 3. MOVEMENTS -->
   <section id="tab-movements" class="tab-pane">
     <div class="grid-2">
       <div class="card">
         <div class="card-header"><h3 class="card-title">💸 Ново движение</h3></div>
-        <form onsubmit="addMovement(event)" class="form-grid">
+        <form id="movementForm" onsubmit="addMovement(event)" class="form-grid">
           <div class="field">
             <label>Тип</label>
             <select id="txType">
@@ -362,7 +356,6 @@
     </div>
   </section>
 
-  <!-- 4. SHIFTS (ВЕНКО & ЕМИ) -->
   <section id="tab-shifts" class="tab-pane">
     <div class="person-pill">
       <button type="button" id="pillVenko" class="active" onclick="setActiveShiftPerson('Венко')">Венко</button>
@@ -373,7 +366,7 @@
     <div class="grid-2">
       <div class="card">
         <div class="card-header"><h3 class="card-title">⏱️ Работна смяна (Венко &amp; Еми)</h3></div>
-        <form onsubmit="addShiftEntry(event)" class="form-grid">
+        <form id="shiftForm" onsubmit="addShiftEntry(event)" class="form-grid">
           <div class="field">
             <label>Човек</label>
             <select id="shiftPerson">
@@ -415,7 +408,6 @@
     </div>
   </section>
 
-  <!-- 5. 2050 FORECAST -->
   <section id="tab-forecast" class="tab-pane">
     <div class="card">
       <div class="card-header"><h3 class="card-title">📈 Прогноза до 2050 г.</h3></div>
@@ -434,7 +426,6 @@
     </div>
   </section>
 
-  <!-- 6. PLANS & PAYMENT -->
   <section id="tab-plans" class="tab-pane">
     <div class="grid-3" style="margin-bottom:12px;">
       <div class="plan-card">
@@ -485,7 +476,7 @@
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
           <div class="qr-box">
-            <canvas id="revolutQrCanvas" width="136" height="136"></canvas>
+            <canvas id="revolutQrCanvas" width="128" height="128"></canvas>
             <span style="font-size:10px;font-weight:800;">REVOLUT.ME</span>
           </div>
           <div style="flex:1;min-width:190px;">
@@ -514,7 +505,7 @@
           <h3 class="card-title">✉️ Заявка за лиценз</h3>
           <span class="badge badge-amber">venelinkolev7@gmail.com</span>
         </div>
-        <form onsubmit="submitLicenseRequest(event)" class="form-grid">
+        <form id="licenseForm" onsubmit="submitLicenseRequest(event)" class="form-grid">
           <div class="field">
             <label>Име *</label>
             <input type="text" id="licName" required placeholder="Име и фамилия" />
@@ -594,18 +585,31 @@ let isListening = false;
 let listenKeepAliveTimer = null;
 
 function saveState() {
-  localStorage.setItem('shiftpay_pro_unified_v1', JSON.stringify(state));
+  try { localStorage.setItem('shiftpay_pro_v8_state', JSON.stringify(state)); } catch (e) {}
 }
 
 function loadState() {
   try {
-    const raw = localStorage.getItem('shiftpay_pro_unified_v1');
-    if (raw) state = { ...state, ...JSON.parse(raw), lists: { ...state.lists, ...(JSON.parse(raw).lists || {}) } };
+    const raw = localStorage.getItem('shiftpay_pro_v8_state');
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    state = {
+      ...state,
+      ...parsed,
+      lists: {
+        market: Array.isArray(parsed.lists?.market) ? parsed.lists.market : state.lists.market,
+        missing: Array.isArray(parsed.lists?.missing) ? parsed.lists.missing : state.lists.missing,
+        fridge: Array.isArray(parsed.lists?.fridge) ? parsed.lists.fridge : state.lists.fridge
+      },
+      movements: Array.isArray(parsed.movements) ? parsed.movements : state.movements,
+      shifts: Array.isArray(parsed.shifts) ? parsed.shifts : state.shifts
+    };
   } catch (e) {}
 }
 
 function showToast(msg) {
   const el = document.getElementById('toast');
+  if (!el) return;
   el.textContent = msg;
   el.style.display = 'block';
   clearTimeout(window._toastTimer);
@@ -616,7 +620,10 @@ function fmtMoney(czkAmount) {
   const cur = state.currency || 'CZK';
   const rate = RATES[cur] || 1;
   const val = Number(czkAmount || 0) / rate;
-  const formatted = val.toLocaleString('bg-BG', { minimumFractionDigits: cur === 'CZK' ? 0 : 2, maximumFractionDigits: cur === 'CZK' ? 0 : 2 });
+  const formatted = val.toLocaleString('bg-BG', {
+    minimumFractionDigits: cur === 'CZK' ? 0 : 2,
+    maximumFractionDigits: cur === 'CZK' ? 0 : 2
+  });
   return `${formatted} ${SYMBOLS[cur] || 'Kč'}`;
 }
 
@@ -638,21 +645,24 @@ function setCurrency(cur) {
 
 function switchTab(tabId) {
   document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
-  document.getElementById('tab-' + tabId)?.classList.add('active');
-  document.querySelectorAll('.icon-nav-btn[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+  const target = document.getElementById('tab-' + tabId);
+  if (target) target.classList.add('active');
+  document.querySelectorAll('.icon-nav-btn[data-tab]').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === tabId);
+  });
   if (tabId === 'plans') refreshRevolutQr();
   if (tabId === 'forecast') renderForecast();
   if (tabId === 'dashboard') renderCharts();
 }
 
-/* ---------------- AI VOICE & CATEGORY ROUTER ---------------- */
 function speakText(text) {
-  document.getElementById('aiStatusLine').textContent = text;
+  const line = document.getElementById('aiStatusLine');
+  if (line) line.textContent = text;
   if (!state.aiSpeak || !('speechSynthesis' in window)) return;
   try {
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(text);
-    const l = state.lang;
+    const l = state.lang || 'BG';
     utter.lang = l === 'CZ' ? 'cs-CZ' : (l.startsWith('EN') ? 'en-US' : (l === 'PL' ? 'pl-PL' : (l === 'DE' ? 'de-DE' : 'bg-BG')));
     window.speechSynthesis.speak(utter);
   } catch (e) {}
@@ -689,7 +699,7 @@ function toggleVoiceAI() {
     speechRec = new SR();
     speechRec.continuous = true;
     speechRec.interimResults = false;
-    const l = state.lang;
+    const l = state.lang || 'BG';
     speechRec.lang = l === 'CZ' ? 'cs-CZ' : (l.startsWith('EN') ? 'en-US' : 'bg-BG');
     speechRec.onresult = (ev) => {
       for (let i = ev.resultIndex; i < ev.results.length; i++) {
@@ -792,10 +802,9 @@ function processAiCommand(text) {
   speakText(`Добавих в Пазар: ${text}`);
 }
 
-/* ---------------- LISTS (MARKET / MISSING / FRIDGE) ---------------- */
 function addListItem(cat, inputId) {
   const inp = document.getElementById(inputId);
-  const val = (inp.value || '').trim();
+  const val = (inp?.value || '').trim();
   if (!val) return;
   state.lists[cat].unshift({ id: cat + '_' + Date.now(), text: val, done: false });
   inp.value = '';
@@ -862,7 +871,6 @@ function suggestDinnerFromFridge() {
   speakText(pick);
 }
 
-/* ---------------- MOVEMENTS ---------------- */
 function addMovement(e) {
   e.preventDefault();
   const type = document.getElementById('txType').value;
@@ -911,7 +919,6 @@ function renderMovements() {
   `).join('');
 }
 
-/* ---------------- SHIFTS (ВЕНКО & ЕМИ) ---------------- */
 function setActiveShiftPerson(person) {
   state.activeShiftPerson = person;
   document.getElementById('pillVenko').classList.toggle('active', person === 'Венко');
@@ -989,7 +996,6 @@ function renderShifts() {
   }).join('');
 }
 
-/* ---------------- KPIs & CHARTS ---------------- */
 function renderKpis() {
   const inc = state.movements.filter(m => m.type === 'income').reduce((a, b) => a + Number(b.amount || 0), 0);
   const exp = state.movements.filter(m => m.type === 'expense').reduce((a, b) => a + Number(b.amount || 0), 0);
@@ -1047,7 +1053,6 @@ function renderForecast() {
   });
 }
 
-/* ---------------- PLANS & PAYMENT ---------------- */
 function selectPlanForCheckout(code, eur) {
   if (eur > 0) {
     document.getElementById('revolutEurAmount').value = eur.toFixed(2);
@@ -1076,11 +1081,11 @@ function refreshRevolutQr() {
   ctx.fillRect(0, 0, cv.width, cv.height);
   ctx.fillStyle = '#070d19';
   ctx.font = 'bold 11px monospace';
-  ctx.fillText('revolut.me/', 20, 62);
-  ctx.fillText('venelin4dm', 24, 80);
+  ctx.fillText('revolut.me/', 18, 58);
+  ctx.fillText('venelin4dm', 22, 76);
   ctx.strokeStyle = '#070d19';
   ctx.lineWidth = 3;
-  ctx.strokeRect(10, 10, cv.width - 20, cv.height - 20);
+  ctx.strokeRect(8, 8, cv.width - 16, cv.height - 16);
 }
 
 function buildLicenseSummary() {
@@ -1091,8 +1096,7 @@ function buildLicenseSummary() {
     'Plan: ' + document.getElementById('licPlan').value,
     'Ref: ' + document.getElementById('licRef').value,
     'Note: ' + (document.getElementById('licNote').value || '-')
-  ].join('
-');
+  ].join('\n');
 }
 
 function submitLicenseRequest(e) {
@@ -1113,7 +1117,7 @@ function renderAll() {
   renderCharts();
 }
 
-(function init() {
+document.addEventListener('DOMContentLoaded', () => {
   loadState();
   document.getElementById('langSelect').value = state.lang || 'BG';
   document.getElementById('currencySelect').value = state.currency || 'CZK';
@@ -1121,7 +1125,7 @@ function renderAll() {
   document.getElementById('shiftDate').value = new Date().toISOString().slice(0, 10);
   renderAll();
   refreshRevolutQr();
-})();
+});
 </script>
 </body>
 </html>
