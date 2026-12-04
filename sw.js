@@ -1,5 +1,5 @@
-const CACHE_NAME = 'shiftpay-pro-v8';
-const ASSETS = ['./', './index.html', './pricing.html', './manifest.json', './icon-192.svg', './icon-512.svg'];
+const CACHE_NAME = 'shiftpay-pro-v13';
+const ASSETS = ['./', './index.html', './manifest.json', './icon-192.svg', './icon-512.svg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));

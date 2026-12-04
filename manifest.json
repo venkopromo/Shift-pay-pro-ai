@@ -1,7 +1,7 @@
 {
   "name": "ShiftPay Pro",
   "short_name": "ShiftPay Pro",
-  "description": "ShiftPay Pro — AI voice by category, market/missing/fridge, shifts for Venko & Emi, budget, 2050 forecast & payments.",
+  "description": "ShiftPay Pro — Inline row pencil edit for expenses, single payment tab, people, shifts & self-learning AI.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

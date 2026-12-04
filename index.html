@@ -15,6 +15,7 @@
       --primary:#38bdf8; --green:#10b981; --green-bg:rgba(16,185,129,0.16);
       --red:#f43f5e; --red-bg:rgba(244,63,94,0.16);
       --amber:#f59e0b; --amber-bg:rgba(245,158,11,0.16);
+      --purple:#a855f7;
       --radius:16px;
     }
     * { box-sizing:border-box; }
@@ -27,18 +28,18 @@
         var(--bg);
       color:var(--text);
       min-height:100vh;
-      padding-bottom:44px;
+      padding-bottom:48px;
     }
     .sticky-shell {
       position:sticky;
       top:0;
       z-index:60;
       backdrop-filter:blur(16px);
-      background:rgba(7,13,25,0.94);
+      background:rgba(7,13,25,0.95);
       border-bottom:1px solid var(--border);
     }
     .header-inner {
-      max-width:1060px;
+      max-width:1100px;
       margin:0 auto;
       padding:7px 12px;
       display:flex;
@@ -62,8 +63,28 @@
       border-radius:9px; padding:6px 9px; font-size:12px; outline:none; font-family:inherit;
     }
     .top-controls select { padding:5px 7px; font-size:11px; font-weight:700; }
+    .top-icon-btn {
+      background:rgba(17,25,45,0.9);
+      border:1px solid var(--border);
+      color:var(--text);
+      border-radius:9px;
+      padding:5px 8px;
+      font-size:13px;
+      line-height:1.1;
+      cursor:pointer;
+      display:inline-flex;
+      align-items:center;
+      gap:4px;
+      text-decoration:none;
+      font-weight:700;
+    }
+    .top-icon-btn:hover, .top-icon-btn.active {
+      border-color:rgba(56,189,248,0.65);
+      background:linear-gradient(135deg,rgba(14,165,233,0.28),rgba(37,99,235,0.28));
+      color:#fff;
+    }
     .icon-strip {
-      max-width:1060px;
+      max-width:1100px;
       margin:0 auto;
       padding:4px 12px 6px;
       display:flex;
@@ -116,7 +137,7 @@
       box-shadow:0 0 0 3px rgba(244,63,94,0.28);
     }
     .ai-bar {
-      max-width:1060px;
+      max-width:1100px;
       margin:0 auto;
       padding:0 12px 7px;
       display:flex;
@@ -126,7 +147,7 @@
     }
     .ai-bar input { flex:1; min-width:160px; padding:6px 10px; font-size:12px; }
     .ai-status-txt { font-size:11px; color:var(--muted); max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-    .container { max-width:1060px; margin:0 auto; padding:12px; }
+    .container { max-width:1100px; margin:0 auto; padding:12px; }
     .card {
       background:var(--card); border:1px solid var(--border);
       border-radius:var(--radius); padding:14px; margin-bottom:12px;
@@ -136,11 +157,37 @@
       gap:8px; margin-bottom:10px; flex-wrap:wrap;
     }
     .card-title { font-size:14px; font-weight:700; margin:0; display:flex; align-items:center; gap:6px; }
+    .pencil-btn {
+      background:rgba(56,189,248,0.14);
+      border:1px solid rgba(56,189,248,0.38);
+      color:#7dd3fc;
+      border-radius:8px;
+      padding:3px 7px;
+      font-size:12px;
+      line-height:1;
+      cursor:pointer;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .pencil-btn:hover {
+      background:rgba(56,189,248,0.28);
+      color:#fff;
+    }
+    .inline-edit-box {
+      background:#091021;
+      border:1px solid rgba(56,189,248,0.45);
+      border-radius:11px;
+      padding:8px;
+      margin-top:6px;
+      margin-bottom:6px;
+    }
     .kpi-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:9px; margin-bottom:12px; }
     @media (min-width:680px) { .kpi-grid { grid-template-columns:repeat(4,1fr); } }
     .kpi { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:12px; }
-    .kpi-label { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:0.3px; }
+    .kpi-label { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:0.3px; display:flex; align-items:center; justify-content:space-between; gap:4px; }
     .kpi-val { font-size:18px; font-weight:800; margin-top:4px; }
+    .kpi-sub { font-size:11px; color:var(--muted); margin-top:3px; }
     .c-green { color:var(--green); } .c-red { color:var(--red); } .c-blue { color:var(--primary); } .c-amber { color:var(--amber); }
     .grid-2 { display:grid; grid-template-columns:1fr; gap:12px; }
     @media (min-width:740px) { .grid-2 { grid-template-columns:1fr 1fr; } }
@@ -154,6 +201,11 @@
       border:1px solid var(--border); background:var(--card-solid); color:var(--text);
       border-radius:9px; padding:6px 10px; font-size:12px; font-weight:600;
       cursor:pointer; display:inline-flex; align-items:center; gap:4px; text-decoration:none;
+    }
+    .btn-sm.active-preset {
+      background:linear-gradient(135deg,#0ea5e9,#2563eb);
+      color:#fff;
+      border-color:transparent;
     }
     .btn-primary {
       background:linear-gradient(135deg,#0ea5e9,#3b82f6); border:0; color:#fff;
@@ -178,15 +230,118 @@
     .plan-card.featured { border-color:var(--primary); }
     .plan-price { font-size:22px; font-weight:900; color:#fff; margin:4px 0; }
     .plan-list { list-style:none; padding:0; margin:0; font-size:12px; color:var(--muted); display:grid; gap:5px; }
-    .kv-box { background:#091021; border:1px solid rgba(148,163,184,0.18); border-radius:12px; padding:10px 12px; font-size:12px; line-height:1.5; }
+    .kv-box { background:#091021; border:1px solid rgba(148,163,184,0.18); border-radius:12px; padding:10px 12px; font-size:12px; line-height:1.55; }
     .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; word-break:break-all; }
     .qr-box { background:#ffffff; color:#070d19; border-radius:14px; padding:10px; display:inline-flex; flex-direction:column; align-items:center; gap:6px; border:2px solid rgba(56,189,248,0.55); }
     .tab-pane { display:none; }
     .tab-pane.active { display:block; }
-    .toast { position:fixed; top:116px; right:12px; z-index:150; background:#0f172a; border:1px solid var(--primary); color:#fff; padding:9px 13px; border-radius:11px; font-size:12px; font-weight:600; display:none; }
-    .person-pill { display:inline-flex; gap:6px; margin-bottom:10px; flex-wrap:wrap; }
-    .person-pill button { border:1px solid var(--border); background:#0b1326; color:var(--muted); border-radius:10px; padding:6px 12px; font-size:12px; font-weight:700; cursor:pointer; }
+    .toast { position:fixed; top:120px; right:12px; z-index:160; background:#0f172a; border:1px solid var(--primary); color:#fff; padding:9px 13px; border-radius:11px; font-size:12px; font-weight:600; display:none; }
+
+    /* People bar & manager */
+    .person-pill { display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap; align-items:center; }
+    .person-pill button { border:1px solid var(--border); background:#0b1326; color:var(--muted); border-radius:10px; padding:6px 11px; font-size:12px; font-weight:700; cursor:pointer; }
     .person-pill button.active { background:linear-gradient(135deg,#0ea5e9,#2563eb); color:#fff; border-color:transparent; }
+    .person-chip {
+      display:inline-flex; align-items:center; gap:6px;
+      background:#091021; border:1px solid var(--border); border-radius:10px;
+      padding:5px 9px; font-size:11px; margin:2px;
+    }
+
+    /* Weekly blocks */
+    .week-block {
+      background:rgba(9,16,33,0.88);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:9px 10px;
+      margin-bottom:10px;
+    }
+    .week-header {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:6px;
+      flex-wrap:wrap;
+      margin-bottom:7px;
+      font-size:12px;
+      font-weight:800;
+    }
+    .days-grid {
+      display:grid;
+      grid-template-columns:repeat(7, 1fr);
+      gap:6px;
+    }
+    .day-cell {
+      background:#0b1326;
+      border:1px solid var(--border);
+      border-radius:11px;
+      padding:6px 3px;
+      text-align:center;
+      cursor:pointer;
+      user-select:none;
+      transition:transform 0.08s ease, border-color 0.12s ease;
+    }
+    .day-cell:active { transform:scale(0.96); }
+    .day-cell.work {
+      background:rgba(16,185,129,0.16);
+      border-color:rgba(16,185,129,0.55);
+    }
+    .day-cell.off {
+      background:rgba(244,63,94,0.12);
+      border-color:rgba(244,63,94,0.38);
+    }
+    .day-num { font-size:12px; font-weight:800; color:#fff; }
+    .day-wk { font-size:9px; color:var(--muted); text-transform:uppercase; }
+    .day-mark { font-size:11px; font-weight:900; margin-top:2px; }
+    .day-cell.work .day-mark { color:var(--green); }
+    .day-cell.off .day-mark { color:#fb7185; }
+    .day-hrs { font-size:10px; font-weight:700; color:#7dd3fc; margin-top:1px; }
+    .day-dept { font-size:8px; color:var(--muted); margin-top:1px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+    /* Checkboxes & toggles */
+    .check-row {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      background:#091021;
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:9px 12px;
+      margin-bottom:8px;
+    }
+    .check-label { display:flex; align-items:center; gap:8px; font-size:12px; font-weight:700; cursor:pointer; }
+    .check-label input[type="checkbox"] { width:17px; height:17px; accent-color:var(--green); cursor:pointer; }
+
+    /* Calculator */
+    .calc-display {
+      background:#070d19;
+      border:1px solid rgba(56,189,248,0.35);
+      border-radius:13px;
+      padding:10px 12px;
+      text-align:right;
+      margin-bottom:10px;
+    }
+    .calc-expr { font-size:11px; color:var(--muted); min-height:15px; font-family:ui-monospace,monospace; }
+    .calc-val { font-size:24px; font-weight:900; color:#fff; font-family:ui-monospace,monospace; word-break:break-all; }
+    .calc-grid {
+      display:grid;
+      grid-template-columns:repeat(4, 1fr);
+      gap:7px;
+    }
+    .calc-btn {
+      background:#0e172a;
+      border:1px solid var(--border);
+      color:var(--text);
+      border-radius:11px;
+      padding:11px 6px;
+      font-size:14px;
+      font-weight:700;
+      cursor:pointer;
+    }
+    .calc-btn:hover { border-color:rgba(56,189,248,0.5); }
+    .calc-btn.op { background:rgba(56,189,248,0.16); color:#7dd3fc; border-color:rgba(56,189,248,0.35); }
+    .calc-btn.eq { background:linear-gradient(135deg,#10b981,#059669); color:#fff; border:0; }
+    .calc-btn.clr { background:rgba(244,63,94,0.18); color:#fda4af; border-color:rgba(244,63,94,0.35); }
   </style>
 </head>
 <body>
@@ -209,7 +364,7 @@
       </div>
       <div>
         <h1 id="appTitle">ShiftPay Pro</h1>
-        <small id="subTitle">AI • Пазар • Смени • Бюджет • 2050</small>
+        <small id="subTitle">AI • Хора и смени • Заплата • Калкулатор • 2050</small>
       </div>
     </div>
     <div class="top-controls">
@@ -233,42 +388,90 @@
         <option value="EUR">EUR €</option>
         <option value="USD">USD $</option>
       </select>
+      <button type="button" class="top-icon-btn" onclick="openCalculatorModal()" title="Калкулатор">🧮</button>
+      <button type="button" class="top-icon-btn" onclick="switchTab('plans')" title="Плащане">💎</button>
+      <button type="button" class="top-icon-btn" id="topAiBtn" onclick="toggleVoiceAI()" title="Гласов AI">🤖</button>
     </div>
   </header>
 
   <div class="icon-strip" role="navigation" aria-label="Sections">
-    <button type="button" class="icon-nav-btn active" data-tab="dashboard" onclick="switchTab('dashboard')" title="Dashboard">📊</button>
-    <button type="button" class="icon-nav-btn" data-tab="market" onclick="switchTab('market')" title="Market & Fridge">🛒</button>
-    <button type="button" class="icon-nav-btn" data-tab="movements" onclick="switchTab('movements')" title="Movements">💸</button>
-    <button type="button" class="icon-nav-btn" data-tab="shifts" onclick="switchTab('shifts')" title="Shifts & Salary">⏱️</button>
-    <button type="button" class="icon-nav-btn" data-tab="forecast" onclick="switchTab('forecast')" title="2050 Forecast">📈</button>
-    <button type="button" class="icon-nav-btn" data-tab="plans" onclick="switchTab('plans')" title="Plans & Payment">💎</button>
-    <a class="icon-nav-btn" href="./pricing.html" title="Pricing Page">🏷️</a>
+    <button type="button" class="icon-nav-btn active" data-tab="dashboard" onclick="switchTab('dashboard')" title="Табло">📊</button>
+    <button type="button" class="icon-nav-btn" data-tab="market" onclick="switchTab('market')" title="Пазар и Хладилник">🛒</button>
+    <button type="button" class="icon-nav-btn" data-tab="movements" onclick="switchTab('movements')" title="Приходи и Разходи">💸</button>
+    <button type="button" class="icon-nav-btn" data-tab="shifts" onclick="switchTab('shifts')" title="Смени и Заплата">⏱️</button>
+    <button type="button" class="icon-nav-btn" data-tab="forecast" onclick="switchTab('forecast')" title="Прогноза 2050">📈</button>
+    <button type="button" class="icon-nav-btn" data-tab="plans" onclick="switchTab('plans')" title="Плащане и Планове">💎</button>
     <button type="button" id="aiVoiceBtn" class="ai-pill-btn" onclick="toggleVoiceAI()">AI</button>
   </div>
 
   <div class="ai-bar">
-    <input type="text" id="aiCommandInput" placeholder="Кажи или напиши: пазар мляко, липсва хляб, хладилник сирене, разход 350 кафе, смяна венко 8..." onkeydown="if(event.key==='Enter'){event.preventDefault();runAiTextCommand();}" />
+    <input type="text" id="aiCommandInput" placeholder="Кажи или напиши: пазар мляко, липсва хляб, хладилник сирене, разход 350 кафе, наем платен, екстра кола 2000..." onkeydown="if(event.key==='Enter'){event.preventDefault();runAiTextCommand();}" />
     <button type="button" class="btn-sm" id="aiSendBtn" onclick="runAiTextCommand()">↵</button>
-    <button type="button" class="btn-sm" id="aiSpeakToggleBtn" onclick="toggleAiSpeech()" title="AI Voice Reply">🔊</button>
-    <span class="ai-status-txt" id="aiStatusLine">AI готов — записва по категории и говори.</span>
+    <button type="button" class="btn-sm" id="aiSpeakToggleBtn" onclick="toggleAiSpeech()" title="AI Глас">🔊</button>
+    <span class="ai-status-txt" id="aiStatusLine">AI асистент готов — учи се от командите ти и говори ясно.</span>
   </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <main class="container">
+  <!-- GLOBAL MONTH SELECTOR FOR BUDGET LOGIC -->
+  <div class="card" style="padding:10px 14px;">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <strong style="font-size:12px;">📅 Избран месец за сметки и разходи:</strong>
+        <input type="month" id="selectedMonthInput" value="2026-12" onchange="onSelectedMonthChange(this.value)" />
+        <span class="badge badge-blue" id="payCycleBadge">Заработка от 2026-11 → Взема се 2026-12</span>
+      </div>
+      <div class="hint" id="cycleHintText">
+        Логика: заработката от предходния месец (напр. ноември) се смята като приход в избрания месец (декември), а разходите са за избрания месец.
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 1: DASHBOARD -->
   <section id="tab-dashboard" class="tab-pane active">
     <div class="kpi-grid">
-      <div class="kpi"><div class="kpi-label">Приходи</div><div class="kpi-val c-green" id="kpiIncome">0 Kč</div></div>
-      <div class="kpi"><div class="kpi-label">Разходи</div><div class="kpi-val c-red" id="kpiExpense">0 Kč</div></div>
-      <div class="kpi"><div class="kpi-label">Баланс</div><div class="kpi-val c-blue" id="kpiBalance">0 Kč</div></div>
-      <div class="kpi"><div class="kpi-label">Смени / Часове</div><div class="kpi-val c-amber" id="kpiShifts">0ч</div></div>
+      <div class="kpi">
+        <div class="kpi-label">
+          <span>Приходи (вкл. предходен мес.)</span>
+          <button type="button" class="pencil-btn" onclick="switchTab('movements')" title="Корекция на приходи">✏️</button>
+        </div>
+        <div class="kpi-val c-green" id="kpiIncome">0 Kč</div>
+        <div class="kpi-sub" id="kpiIncomeSub">Заработка от предходния месец + приходи</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">
+          <span>Разходи (избран месец)</span>
+          <button type="button" class="pencil-btn" onclick="openExpensesEditModal()" title="Корекция на разходи">✏️</button>
+        </div>
+        <div class="kpi-val c-red" id="kpiExpense">0 Kč</div>
+        <div class="kpi-sub" id="kpiExpenseSub">Разходи + наем/екстри за месеца</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">
+          <span>Баланс за месеца</span>
+          <button type="button" class="pencil-btn" onclick="openExpensesEditModal()" title="Корекция на разходи и наем">✏️</button>
+        </div>
+        <div class="kpi-val c-blue" id="kpiBalance">0 Kč</div>
+        <div class="kpi-sub" id="kpiBalanceSub">Приходи минус разходи</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">
+          <span>Отработени дни / часове</span>
+          <button type="button" class="pencil-btn" onclick="switchTab('shifts')" title="Корекция на смени">✏️</button>
+        </div>
+        <div class="kpi-val c-amber" id="kpiShifts">0 дни • 0ч</div>
+        <div class="kpi-sub" id="kpiShiftsSub">По избрания месец за смени</div>
+      </div>
     </div>
 
     <div class="grid-2">
       <div class="card">
-        <div class="card-header"><h3 class="card-title">📊 Баланс и разходи</h3></div>
+        <div class="card-header">
+          <h3 class="card-title">📊 Баланс и разходи за месеца</h3>
+          <button type="button" class="pencil-btn" onclick="openExpensesEditModal()" title="Коригирай разходи и наем">✏️</button>
+        </div>
         <canvas id="budgetChart" height="170"></canvas>
       </div>
       <div class="card">
@@ -280,8 +483,39 @@
         <div id="dinnerAiResult" class="kv-box" style="border-left:4px solid var(--green);">Натисни „💡 Идея“ за предложение за вечеря.</div>
       </div>
     </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">🧠 Обучение и речник на AI асистента</h3>
+        <button type="button" class="btn-sm" onclick="clearLearnedAiRules()">🗑️ Изчисти научените правила</button>
+      </div>
+      <p class="hint" style="margin:0 0 8px;">
+        AI запомня твоите думи и навици и може да комуникира по-ясно. Можеш и ръчно да добавиш правило: фраза → действие.
+      </p>
+      <div class="form-grid" style="margin-bottom:8px;">
+        <div class="field">
+          <label>Ключова дума / фраза</label>
+          <input type="text" id="teachPhraseInput" placeholder="напр. нафта или аванс" />
+        </div>
+        <div class="field">
+          <label>Към какво да я насочва</label>
+          <select id="teachTargetSelect">
+            <option value="expense">Разход</option>
+            <option value="income">Приход</option>
+            <option value="market">Списък Пазар</option>
+            <option value="missing">Списък Липсва</option>
+            <option value="fridge">Хладилник</option>
+          </select>
+        </div>
+        <div class="full">
+          <button type="button" class="btn-primary" onclick="teachAiRuleManual()">💾 Запази ново правило за AI</button>
+        </div>
+      </div>
+      <div id="learnedRulesList" class="kv-box">Зареждам научените правила...</div>
+    </div>
   </section>
 
+  <!-- TAB 2: MARKET & FRIDGE -->
   <section id="tab-market" class="tab-pane">
     <div class="grid-3">
       <div class="card">
@@ -313,10 +547,11 @@
     </div>
   </section>
 
+  <!-- TAB 3: MOVEMENTS -->
   <section id="tab-movements" class="tab-pane">
     <div class="grid-2">
       <div class="card">
-        <div class="card-header"><h3 class="card-title">💸 Ново движение</h3></div>
+        <div class="card-header"><h3 class="card-title">💸 Ново движение за избран месец</h3></div>
         <form id="movementForm" onsubmit="addMovement(event)" class="form-grid">
           <div class="field">
             <label>Тип</label>
@@ -330,18 +565,23 @@
             <input type="number" step="0.01" id="txAmount" required placeholder="450" />
           </div>
           <div class="field">
+            <label>Месец на движението</label>
+            <input type="month" id="txMonth" />
+          </div>
+          <div class="field">
             <label>Категория</label>
             <select id="txCat">
               <option value="Пазар и храна">Пазар и храна</option>
               <option value="Наем и сметки">Наем и сметки</option>
+              <option value="Екстра за кола">Екстра за кола</option>
               <option value="Транспорт и кола">Транспорт и кола</option>
               <option value="Заплата / Смени">Заплата / Смени</option>
               <option value="Друго">Друго</option>
             </select>
           </div>
-          <div class="field">
+          <div class="field full">
             <label>Описание</label>
-            <input type="text" id="txDesc" placeholder="Супермаркет / Гориво..." />
+            <input type="text" id="txDesc" placeholder="Супермаркет / Наем / Гориво..." />
           </div>
           <div class="full">
             <button type="submit" class="btn-primary" style="width:100%;">Запиши движение</button>
@@ -350,64 +590,156 @@
       </div>
 
       <div class="card">
-        <div class="card-header"><h3 class="card-title">📋 Движения</h3></div>
+        <div class="card-header">
+          <h3 class="card-title">📋 Движения за избрания месец</h3>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <button type="button" class="pencil-btn" onclick="openExpensesEditModal()" title="Бърза корекция на разходи и наем">✏️</button>
+            <span class="badge badge-blue" id="movementsMonthLabel">2026-12</span>
+          </div>
+        </div>
         <div id="movementsList"></div>
       </div>
     </div>
   </section>
 
+  <!-- TAB 4: SHIFTS, PEOPLE & SALARY -->
   <section id="tab-shifts" class="tab-pane">
-    <div class="person-pill">
-      <button type="button" id="pillVenko" class="active" onclick="setActiveShiftPerson('Венко')">Венко</button>
-      <button type="button" id="pillEmi" onclick="setActiveShiftPerson('Еми')">Еми</button>
-      <button type="button" id="pillAllShifts" onclick="setActiveShiftPerson('ALL')">Всички</button>
+    <div class="person-pill" id="peoplePillsContainer"></div>
+
+    <div class="card" style="padding:11px 14px;">
+      <div class="card-header" style="margin-bottom:8px;">
+        <h3 class="card-title">👥 Добавяне и корекция на хора, часове, ставки и отдели</h3>
+        <span class="badge badge-green" id="editingPersonBadge">Редакция: Венко</span>
+      </div>
+      <div class="form-grid" style="margin-bottom:8px;">
+        <div class="field">
+          <label>Име на нов човек</label>
+          <input type="text" id="newPersonNameInput" placeholder="напр. Иван / Мария" onkeydown="if(event.key==='Enter'){event.preventDefault();addNewPerson();}" />
+        </div>
+        <div class="field">
+          <label>Начална ставка (CZK/ч)</label>
+          <input type="number" step="1" id="newPersonRateInput" value="160" />
+        </div>
+        <div class="field">
+          <label>Часове по подразбиране</label>
+          <input type="number" step="0.5" id="newPersonHoursInput" value="7.5" />
+        </div>
+        <div class="field">
+          <label>Отдел по подразбиране</label>
+          <select id="newPersonDeptInput">
+            <option value="Injection Shop">Injection Shop</option>
+            <option value="Paint Shop">Paint Shop</option>
+            <option value="Assembly">Assembly</option>
+            <option value="Headlamp housing">Headlamp housing</option>
+            <option value="Logistics">Logistics</option>
+            <option value="CNC / Производство">CNC / Производство</option>
+          </select>
+        </div>
+        <div class="full" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="btn-green" onclick="addNewPerson()">+ Добави човек</button>
+          <span style="margin-left:auto;display:flex;align-items:center;gap:6px;">
+            <label style="font-size:11px;color:var(--muted);font-weight:700;">Месец на смени:</label>
+            <input type="month" id="shiftMonthInput" value="2026-11" onchange="onShiftMonthChange(this.value)" />
+          </span>
+        </div>
+      </div>
+      <div id="peopleChipsList"></div>
     </div>
 
     <div class="grid-2">
       <div class="card">
-        <div class="card-header"><h3 class="card-title">⏱️ Работна смяна (Венко &amp; Еми)</h3></div>
-        <form id="shiftForm" onsubmit="addShiftEntry(event)" class="form-grid">
-          <div class="field">
-            <label>Човек</label>
-            <select id="shiftPerson">
-              <option value="Венко">Венко</option>
-              <option value="Еми">Еми</option>
-            </select>
+        <div class="card-header">
+          <h3 class="card-title">🗓️ Седмично разделен календар (с отметки)</h3>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <button type="button" class="btn-sm" onclick="markAllMonthDays('work')">✓ Всички работил</button>
+            <button type="button" class="btn-sm" onclick="markAllMonthDays('off')">✕ Всички почивка</button>
           </div>
+        </div>
+        <p class="hint" style="margin:0 0 8px;">
+          Избери часове (напр. <strong>7.5</strong> или друг брой), ставка и отдел — при цъкване върху ден от седмицата директно отбелязва деня и коригира всичко надолу.
+        </p>
+
+        <div class="form-grid" style="margin-bottom:8px;">
           <div class="field">
-            <label>Дата</label>
-            <input type="date" id="shiftDate" />
-          </div>
-          <div class="field">
-            <label>Смяна / Отдел</label>
-            <input type="text" id="shiftLabel" placeholder="Дневна / Нощна / Plakor..." />
-          </div>
-          <div class="field">
-            <label>Часове</label>
-            <input type="number" step="0.5" id="shiftHours" required value="8" />
+            <label>Часове за цъкнат ден (напр. 7.5 или 8)</label>
+            <input type="number" step="0.5" id="defaultShiftHours" value="7.5" onchange="updateShiftConfig()" />
           </div>
           <div class="field">
             <label>Ставка (CZK/ч)</label>
-            <input type="number" step="1" id="shiftRate" required value="165" />
+            <input type="number" step="1" id="defaultShiftRate" value="165" onchange="updateShiftConfig()" />
           </div>
           <div class="field">
-            <label>Бонус / Надбавка (CZK)</label>
-            <input type="number" step="1" id="shiftBonus" value="0" />
+            <label>Отдел за новите отбелязани дни</label>
+            <select id="defaultShiftDept" onchange="updateShiftConfig()">
+              <option value="Injection Shop">Injection Shop</option>
+              <option value="Paint Shop">Paint Shop</option>
+              <option value="Assembly">Assembly</option>
+              <option value="Headlamp housing">Headlamp housing</option>
+              <option value="Logistics">Logistics</option>
+              <option value="CNC / Производство">CNC / Производство</option>
+            </select>
           </div>
-          <div class="full">
-            <button type="submit" class="btn-green" style="width:100%;">Запази смяна</button>
+          <div class="field">
+            <label>Или нов собствен отдел</label>
+            <div style="display:flex;gap:4px;">
+              <input type="text" id="customDeptInput" placeholder="Нов отдел..." style="flex:1;min-width:0;" />
+              <button type="button" class="btn-sm" onclick="addCustomDepartment()">+</button>
+            </div>
           </div>
-        </form>
+        </div>
+
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;">
+          <button type="button" class="btn-sm" id="preset75" onclick="setQuickHoursPreset(7.5)">⏱️ 7.5 ч</button>
+          <button type="button" class="btn-sm" id="preset80" onclick="setQuickHoursPreset(8)">⏱️ 8 ч</button>
+          <button type="button" class="btn-sm" id="preset120" onclick="setQuickHoursPreset(12)">⏱️ 12 ч</button>
+          <button type="button" class="btn-sm" onclick="applyHoursToAllWorkedDays()">↻ Приложи часовете на всички ✓ дни</button>
+          <button type="button" class="btn-sm" onclick="clearDayToOff()">✕ Хиксче за деня</button>
+        </div>
+
+        <div id="weeklyCalendarContainer"></div>
       </div>
 
       <div class="card">
-        <div class="card-header"><h3 class="card-title">💼 Обобщение смени и заплати</h3></div>
+        <div class="card-header"><h3 class="card-title">💰 Заплата, Отдели, Наем и Екстра за кола</h3></div>
+
+        <div class="check-row">
+          <label class="check-label">
+            <input type="checkbox" id="rentPaidCheckbox" onchange="updateMonthlyExtras()" />
+            <span>🏠 Наемът е платен</span>
+          </label>
+          <input type="number" step="10" id="rentAmountInput" value="14500" style="width:105px;" oninput="updateMonthlyExtras()" />
+        </div>
+
+        <div class="check-row">
+          <label class="check-label">
+            <input type="checkbox" id="carExtraCheckbox" onchange="updateMonthlyExtras()" />
+            <span>🚗 Взета екстра за кола</span>
+          </label>
+          <input type="number" step="10" id="carExtraAmountInput" value="2500" style="width:105px;" oninput="updateMonthlyExtras()" />
+        </div>
+
+        <div class="check-row">
+          <label class="check-label">
+            <input type="checkbox" id="carExtraIsIncomeCheckbox" onchange="updateMonthlyExtras()" />
+            <span>➕ Екстрата за кола е бонус/приход (иначе разход)</span>
+          </label>
+        </div>
+
         <div id="shiftsSummaryBox" class="kv-box" style="margin-bottom:10px;"></div>
-        <div id="shiftsList"></div>
+
+        <div class="card-header" style="margin-bottom:6px;">
+          <h4 class="card-title" style="font-size:13px;">🏭 Разбивка по отдели (автоматично)</h4>
+        </div>
+        <div id="departmentsSummaryBox" class="kv-box" style="margin-bottom:10px;"></div>
+
+        <button type="button" class="btn-green" style="width:100%;" onclick="applyEarnedSalaryToNextMonth()">
+          💵 Прехвърли заработката към следващия месец (напр. ноември → декември)
+        </button>
       </div>
     </div>
   </section>
 
+  <!-- TAB 5: FORECAST 2050 -->
   <section id="tab-forecast" class="tab-pane">
     <div class="card">
       <div class="card-header"><h3 class="card-title">📈 Прогноза до 2050 г.</h3></div>
@@ -426,6 +758,7 @@
     </div>
   </section>
 
+  <!-- TAB 6: SINGLE PAYMENT & PLANS PAGE -->
   <section id="tab-plans" class="tab-pane">
     <div class="grid-3" style="margin-bottom:12px;">
       <div class="plan-card">
@@ -434,8 +767,8 @@
           <div class="plan-price">0.00 €</div>
           <ul class="plan-list">
             <li>✓ Пазар, липсва, хладилник и AI</li>
-            <li>✓ Смени за Венко и Еми + бюджет</li>
-            <li>✓ Прогнози до 2050 г. и 13 езика</li>
+            <li>✓ Седмичен календар смени + 7.5 ч и отдели</li>
+            <li>✓ Калкулатор, наем, екстра кола и 2050</li>
           </ul>
         </div>
         <button type="button" class="btn-sm" onclick="selectPlanForCheckout('STARTER', 0)">STARTER</button>
@@ -446,9 +779,9 @@
           <span class="badge badge-green">PRO MONTHLY</span>
           <div class="plan-price">3.99 € <small style="font-size:11px;color:var(--muted);">/ мес.</small></div>
           <ul class="plan-list">
-            <li>✓ Достъпен месечен план за двама</li>
-            <li>✓ Гласов AI по категории и разширено меню</li>
-            <li>✓ Архив и синхронизация</li>
+            <li>✓ Месечен план за двама и повече хора</li>
+            <li>✓ Самообучаващ се гласов AI по категории</li>
+            <li>✓ Заработка ноември → декември и отметки</li>
           </ul>
         </div>
         <button type="button" class="btn-primary" onclick="selectPlanForCheckout('PRO-MONTHLY', 3.99)">PRO MONTHLY • 3.99 €</button>
@@ -540,6 +873,121 @@
   </section>
 </main>
 
+<!-- QUICK EXPENSES & RENT EDIT MODAL (PENCIL) -->
+<div id="editExpensesModal" style="display:none;position:fixed;inset:0;z-index:215;background:rgba(3,7,18,0.78);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:14px;" onclick="if(event.target===this)closeExpensesEditModal()">
+  <div class="card" style="width:100%;max-width:410px;margin:0;border-color:rgba(56,189,248,0.45);">
+    <div class="card-header">
+      <h3 class="card-title">✏️ Корекция на разходи и наем</h3>
+      <button type="button" class="btn-red" onclick="closeExpensesEditModal()">✕</button>
+    </div>
+
+    <div class="form-grid" style="margin-bottom:10px;">
+      <div class="field">
+        <label>Наем (CZK)</label>
+        <input type="number" step="10" id="modalRentAmt" value="14500" />
+      </div>
+      <div class="field">
+        <label>Статус на наема</label>
+        <select id="modalRentPaid">
+          <option value="1">✓ Платен (влиза в разходи)</option>
+          <option value="0">✕ Не е платен</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label>Бърз нов разход за месеца (CZK)</label>
+        <input type="number" step="1" id="modalQuickExpAmt" placeholder="напр. 850" />
+      </div>
+      <div class="field full">
+        <label>Описание на новия разход</label>
+        <input type="text" id="modalQuickExpDesc" placeholder="напр. Сметка / Пазар / Гориво" />
+      </div>
+      <div class="full">
+        <button type="button" class="btn-green" style="width:100%;" onclick="saveExpensesEditModal()">💾 Запази корекцията</button>
+      </div>
+    </div>
+
+    <div style="border-top:1px solid rgba(148,163,184,0.16);padding-top:8px;">
+      <div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:6px;">Разходи за избрания месец (можеш да редактираш с ✏️ или изтриеш):</div>
+      <div id="modalExpensesList" style="max-height:200px;overflow-y:auto;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT DAY MODAL -->
+<div id="editDayModal" style="display:none;position:fixed;inset:0;z-index:210;background:rgba(3,7,18,0.78);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:14px;" onclick="if(event.target===this)closeEditDayModal()">
+  <div class="card" style="width:100%;max-width:340px;margin:0;border-color:rgba(56,189,248,0.45);">
+    <div class="card-header">
+      <h3 class="card-title" id="editDayModalTitle">Корекция на ден</h3>
+      <button type="button" class="btn-red" onclick="closeEditDayModal()">✕</button>
+    </div>
+    <div class="form-grid">
+      <div class="field full">
+        <label>Статус за деня</label>
+        <select id="modalDayWorked">
+          <option value="1">✓ Работен ден</option>
+          <option value="0">✕ Почивка / Неработен</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Часове</label>
+        <input type="number" step="0.5" id="modalDayHours" value="7.5" />
+      </div>
+      <div class="field">
+        <label>Отдел</label>
+        <select id="modalDayDept"></select>
+      </div>
+      <div class="full" style="display:flex;gap:6px;margin-top:4px;">
+        <button type="button" class="btn-green" style="flex:1;" onclick="saveModalDayEdit()">💾 Запази деня</button>
+        <button type="button" class="btn-red" onclick="setModalDayOff()">✕ Хикс</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CALCULATOR MODAL -->
+<div id="calcModal" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(3,7,18,0.78);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:14px;" onclick="if(event.target===this)closeCalculatorModal()">
+  <div class="card" style="width:100%;max-width:340px;margin:0;border-color:rgba(56,189,248,0.45);">
+    <div class="card-header">
+      <h3 class="card-title">🧮 Калкулатор</h3>
+      <button type="button" class="btn-red" onclick="closeCalculatorModal()">✕</button>
+    </div>
+    <div class="calc-display">
+      <div class="calc-expr" id="calcExpr"></div>
+      <div class="calc-val" id="calcVal">0</div>
+    </div>
+    <div class="calc-grid">
+      <button type="button" class="calc-btn clr" onclick="calcClear()">C</button>
+      <button type="button" class="calc-btn op" onclick="calcInput('(')">(</button>
+      <button type="button" class="calc-btn op" onclick="calcInput(')')">)</button>
+      <button type="button" class="calc-btn op" onclick="calcInput('/')">÷</button>
+
+      <button type="button" class="calc-btn" onclick="calcInput('7')">7</button>
+      <button type="button" class="calc-btn" onclick="calcInput('8')">8</button>
+      <button type="button" class="calc-btn" onclick="calcInput('9')">9</button>
+      <button type="button" class="calc-btn op" onclick="calcInput('*')">×</button>
+
+      <button type="button" class="calc-btn" onclick="calcInput('4')">4</button>
+      <button type="button" class="calc-btn" onclick="calcInput('5')">5</button>
+      <button type="button" class="calc-btn" onclick="calcInput('6')">6</button>
+      <button type="button" class="calc-btn op" onclick="calcInput('-')">−</button>
+
+      <button type="button" class="calc-btn" onclick="calcInput('1')">1</button>
+      <button type="button" class="calc-btn" onclick="calcInput('2')">2</button>
+      <button type="button" class="calc-btn" onclick="calcInput('3')">3</button>
+      <button type="button" class="calc-btn op" onclick="calcInput('+')">+</button>
+
+      <button type="button" class="calc-btn" onclick="calcInput('0')">0</button>
+      <button type="button" class="calc-btn" onclick="calcInput('.')">.</button>
+      <button type="button" class="calc-btn" onclick="calcBackspace()">⌫</button>
+      <button type="button" class="calc-btn eq" onclick="calcEquals()">=</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px;">
+      <button type="button" class="btn-sm" style="justify-content:center;" onclick="sendCalcResultToMovement('expense')">💸 В разход</button>
+      <button type="button" class="btn-sm" style="justify-content:center;" onclick="sendCalcResultToMovement('income')">💰 В приход</button>
+    </div>
+  </div>
+</div>
+
 <script>
 const LANG_CURRENCY = {
   'BG': 'CZK', 'CZ': 'CZK', 'EN': 'EUR', 'EN-US': 'USD', 'PL': 'EUR',
@@ -548,12 +996,49 @@ const LANG_CURRENCY = {
 };
 const RATES = { CZK: 1, EUR: 25.2, USD: 23.4 };
 const SYMBOLS = { CZK: 'Kč', EUR: '€', USD: '$' };
+const TX_CATEGORIES = ['Пазар и храна', 'Наем и сметки', 'Екстра за кола', 'Транспорт и кола', 'Заплата / Смени', 'Друго'];
+
+function prevMonthStr(ym) {
+  if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return '2026-11';
+  let [y, m] = ym.split('-').map(Number);
+  m -= 1;
+  if (m < 1) { m = 12; y -= 1; }
+  return `${y}-${String(m).padStart(2, '0')}`;
+}
+
+function nextMonthStr(ym) {
+  if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return '2026-12';
+  let [y, m] = ym.split('-').map(Number);
+  m += 1;
+  if (m > 12) { m = 1; y += 1; }
+  return `${y}-${String(m).padStart(2, '0')}`;
+}
+
+function daysInMonth(ym) {
+  const [y, m] = (ym || '2026-11').split('-').map(Number);
+  return new Date(y, m, 0).getDate();
+}
 
 let state = {
   lang: 'BG',
   currency: 'CZK',
   aiSpeak: true,
+  selectedMonth: '2026-12',
+  shiftMonth: '2026-11',
+  people: ['Венко', 'Еми'],
   activeShiftPerson: 'Венко',
+  departments: ['Injection Shop', 'Paint Shop', 'Assembly', 'Headlamp housing', 'Logistics', 'CNC / Производство'],
+  shiftConfigs: {
+    'Венко': { hours: 7.5, rate: 165, dept: 'Injection Shop' },
+    'Еми': { hours: 7.5, rate: 155, dept: 'Assembly' }
+  },
+  dayEntries: {},
+  monthlyExtras: {},
+  aiRules: [
+    { phrase: 'наем', target: 'expense' },
+    { phrase: 'екстра кола', target: 'expense' },
+    { phrase: 'аванс', target: 'income' }
+  ],
   lists: {
     market: [
       { id: 'mk1', text: 'Мляко', done: false },
@@ -568,13 +1053,7 @@ let state = {
     ]
   },
   movements: [
-    { id: 'tx1', type: 'income', amount: 42000, cat: 'Заплата / Смени', desc: 'Аванс / Смени', date: '2026-12-01' },
-    { id: 'tx2', type: 'expense', amount: 14500, cat: 'Наем и сметки', desc: 'Жилище', date: '2026-12-02' },
-    { id: 'tx3', type: 'expense', amount: 2400, cat: 'Пазар и храна', desc: 'Пазар', date: '2026-12-03' }
-  ],
-  shifts: [
-    { id: 'sh1', person: 'Венко', date: '2026-12-02', label: 'Дневна смяна', hours: 8, rate: 165, bonus: 0 },
-    { id: 'sh2', person: 'Еми', date: '2026-12-02', label: 'Дневна смяна', hours: 8, rate: 155, bonus: 0 }
+    { id: 'tx2', type: 'expense', amount: 2400, cat: 'Пазар и храна', desc: 'Пазар', month: '2026-12', date: '2026-12-03' }
   ]
 };
 
@@ -583,27 +1062,42 @@ let forecastChartInst = null;
 let speechRec = null;
 let isListening = false;
 let listenKeepAliveTimer = null;
+let calcExpr = '';
+let forceNextClickOff = false;
+let modalEditDayNum = null;
+let editingTxId = null;
 
 function saveState() {
-  try { localStorage.setItem('shiftpay_pro_v8_state', JSON.stringify(state)); } catch (e) {}
+  try { localStorage.setItem('shiftpay_pro_v13_state', JSON.stringify(state)); } catch (e) {}
 }
 
 function loadState() {
   try {
-    const raw = localStorage.getItem('shiftpay_pro_v8_state');
+    const raw = localStorage.getItem('shiftpay_pro_v13_state') || localStorage.getItem('shiftpay_pro_v12_state') || localStorage.getItem('shiftpay_pro_v11_state');
     if (!raw) return;
     const parsed = JSON.parse(raw);
+    const peopleList = Array.isArray(parsed.people) && parsed.people.length ? parsed.people : ['Венко', 'Еми'];
     state = {
       ...state,
       ...parsed,
+      people: peopleList,
+      departments: Array.isArray(parsed.departments) && parsed.departments.length ? parsed.departments : state.departments,
+      shiftConfigs: { ...state.shiftConfigs, ...(parsed.shiftConfigs || {}) },
+      dayEntries: parsed.dayEntries || {},
+      monthlyExtras: parsed.monthlyExtras || {},
+      aiRules: Array.isArray(parsed.aiRules) ? parsed.aiRules : state.aiRules,
       lists: {
         market: Array.isArray(parsed.lists?.market) ? parsed.lists.market : state.lists.market,
         missing: Array.isArray(parsed.lists?.missing) ? parsed.lists.missing : state.lists.missing,
         fridge: Array.isArray(parsed.lists?.fridge) ? parsed.lists.fridge : state.lists.fridge
       },
-      movements: Array.isArray(parsed.movements) ? parsed.movements : state.movements,
-      shifts: Array.isArray(parsed.shifts) ? parsed.shifts : state.shifts
+      movements: Array.isArray(parsed.movements) ? parsed.movements : state.movements
     };
+    peopleList.forEach((p, idx) => {
+      if (!state.shiftConfigs[p]) {
+        state.shiftConfigs[p] = { hours: 7.5, rate: idx === 0 ? 165 : 155, dept: state.departments[0] || 'Injection Shop' };
+      }
+    });
   } catch (e) {}
 }
 
@@ -613,7 +1107,7 @@ function showToast(msg) {
   el.textContent = msg;
   el.style.display = 'block';
   clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2400);
+  window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2500);
 }
 
 function fmtMoney(czkAmount) {
@@ -655,6 +1149,696 @@ function switchTab(tabId) {
   if (tabId === 'dashboard') renderCharts();
 }
 
+function onSelectedMonthChange(val) {
+  if (!val) return;
+  editingTxId = null;
+  state.selectedMonth = val;
+  state.shiftMonth = prevMonthStr(val);
+  document.getElementById('shiftMonthInput').value = state.shiftMonth;
+  document.getElementById('txMonth').value = val;
+  saveState();
+  renderAll();
+}
+
+function onShiftMonthChange(val) {
+  if (!val) return;
+  state.shiftMonth = val;
+  saveState();
+  renderShifts();
+  renderKpis();
+}
+
+/* INLINE ROW EDITING FOR EXPENSES */
+function startInlineEditTx(id, fromModal = false) {
+  editingTxId = id;
+  if (fromModal) {
+    renderModalExpensesList();
+  } else {
+    renderMovements();
+  }
+}
+
+function cancelInlineEditTx(fromModal = false) {
+  editingTxId = null;
+  if (fromModal) {
+    renderModalExpensesList();
+  } else {
+    renderMovements();
+  }
+}
+
+function saveInlineEditTx(id, fromModal = false) {
+  const tx = state.movements.find(m => m.id === id);
+  if (!tx) return;
+  const prefix = fromModal ? 'm_' : 'row_';
+  const amtEl = document.getElementById(`${prefix}amt_${id}`);
+  const descEl = document.getElementById(`${prefix}desc_${id}`);
+  const catEl = document.getElementById(`${prefix}cat_${id}`);
+  const newAmt = parseFloat(amtEl?.value);
+  if (isNaN(newAmt) || newAmt <= 0) {
+    showToast('Въведи валидна сума');
+    return;
+  }
+  tx.amount = newAmt;
+  tx.desc = (descEl?.value || tx.cat || 'Разход').trim();
+  if (catEl && catEl.value) tx.cat = catEl.value;
+  editingTxId = null;
+  saveState();
+  renderAll();
+  if (fromModal) renderModalExpensesList();
+  showToast('Редът е обновен');
+}
+
+function buildInlineEditHtml(tx, fromModal) {
+  const prefix = fromModal ? 'm_' : 'row_';
+  const cats = TX_CATEGORIES.includes(tx.cat) ? TX_CATEGORIES : [tx.cat, ...TX_CATEGORIES];
+  return `
+    <div class="inline-edit-box">
+      <div class="form-grid">
+        <div class="field">
+          <label>Сума (CZK)</label>
+          <input type="number" step="0.01" id="${prefix}amt_${tx.id}" value="${Number(tx.amount)}" />
+        </div>
+        <div class="field">
+          <label>Категория</label>
+          <select id="${prefix}cat_${tx.id}">
+            ${cats.map(c => `<option value="${c}" ${c === tx.cat ? 'selected' : ''}>${c}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field full">
+          <label>Описание</label>
+          <input type="text" id="${prefix}desc_${tx.id}" value="${tx.desc.replace(/"/g, '&quot;')}" />
+        </div>
+        <div class="full" style="display:flex;gap:6px;">
+          <button type="button" class="btn-green" style="padding:6px 10px;font-size:11px;" onclick="saveInlineEditTx('${tx.id}', ${fromModal})">💾 Запази</button>
+          <button type="button" class="btn-sm" style="padding:6px 10px;font-size:11px;" onclick="cancelInlineEditTx(${fromModal})">Отказ</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* QUICK EXPENSES & RENT PENCIL MODAL */
+function renderModalExpensesList() {
+  const selMonth = state.selectedMonth || '2026-12';
+  const expList = state.movements.filter(m => m.type === 'expense' && (m.month || (m.date || '').slice(0, 7)) === selMonth);
+  const box = document.getElementById('modalExpensesList');
+  if (!box) return;
+  box.innerHTML = expList.length
+    ? expList.map(tx => {
+      if (editingTxId === tx.id) {
+        return buildInlineEditHtml(tx, true);
+      }
+      return `
+        <div class="tx-item">
+          <div>
+            <div class="tx-name">${tx.desc}</div>
+            <div class="tx-meta">${tx.cat}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:5px;">
+            <strong class="c-red">-${fmtMoney(tx.amount)}</strong>
+            <button type="button" class="pencil-btn" onclick="startInlineEditTx('${tx.id}', true)" title="Редактирай този разход">✏️</button>
+            <button type="button" class="btn-red" onclick="deleteExpenseFromModal('${tx.id}')">✕</button>
+          </div>
+        </div>
+      `;
+    }).join('')
+    : `<div class="hint">Няма записани разходи за ${selMonth}.</div>`;
+}
+
+function openExpensesEditModal() {
+  const selMonth = state.selectedMonth || '2026-12';
+  const ex = getExtrasForMonth(selMonth);
+  document.getElementById('modalRentAmt').value = ex.rentAmount;
+  document.getElementById('modalRentPaid').value = ex.rentPaid ? '1' : '0';
+  document.getElementById('modalQuickExpAmt').value = '';
+  document.getElementById('modalQuickExpDesc').value = '';
+  renderModalExpensesList();
+  document.getElementById('editExpensesModal').style.display = 'flex';
+}
+
+function closeExpensesEditModal() {
+  editingTxId = null;
+  document.getElementById('editExpensesModal').style.display = 'none';
+  renderMovements();
+}
+
+function saveExpensesEditModal() {
+  const selMonth = state.selectedMonth || '2026-12';
+  const ex = getExtrasForMonth(selMonth);
+  ex.rentAmount = Math.max(0, parseFloat(document.getElementById('modalRentAmt').value) || 0);
+  ex.rentPaid = document.getElementById('modalRentPaid').value === '1';
+
+  const quickAmt = parseFloat(document.getElementById('modalQuickExpAmt').value) || 0;
+  const quickDesc = (document.getElementById('modalQuickExpDesc').value || 'Разход').trim();
+  if (quickAmt > 0) {
+    state.movements.unshift({
+      id: 'tx_' + Date.now(),
+      type: 'expense',
+      amount: quickAmt,
+      cat: 'Друго',
+      desc: quickDesc,
+      month: selMonth,
+      date: `${selMonth}-04`
+    });
+  }
+
+  editingTxId = null;
+  saveState();
+  closeExpensesEditModal();
+  renderAll();
+  showToast('Разходите и наемът са коригирани');
+}
+
+function deleteExpenseFromModal(id) {
+  if (editingTxId === id) editingTxId = null;
+  deleteMovement(id);
+  renderModalExpensesList();
+}
+
+function ensureMonthPersonEntries(ym, person) {
+  if (!state.dayEntries[ym]) state.dayEntries[ym] = {};
+  if (!state.dayEntries[ym][person]) {
+    const totalDays = daysInMonth(ym);
+    const [y, m] = ym.split('-').map(Number);
+    const cfg = state.shiftConfigs[person] || { hours: 7.5, rate: 160, dept: state.departments[0] || 'Injection Shop' };
+    const map = {};
+    for (let d = 1; d <= totalDays; d++) {
+      const dow = new Date(y, m - 1, d).getDay();
+      const worked = (dow !== 0 && dow !== 6);
+      map[d] = {
+        worked,
+        hours: worked ? Number(cfg.hours || 7.5) : 0,
+        dept: worked ? cfg.dept : ''
+      };
+    }
+    state.dayEntries[ym][person] = map;
+  }
+  return state.dayEntries[ym][person];
+}
+
+function getExtrasForMonth(ym) {
+  if (!state.monthlyExtras[ym]) {
+    state.monthlyExtras[ym] = {
+      rentPaid: false,
+      rentAmount: 14500,
+      carExtra: false,
+      carExtraAmount: 2500,
+      carExtraIsIncome: false
+    };
+  }
+  return state.monthlyExtras[ym];
+}
+
+function renderDepartmentSelects() {
+  const selects = ['defaultShiftDept', 'newPersonDeptInput', 'modalDayDept'];
+  selects.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const prevVal = el.value;
+    el.innerHTML = state.departments.map(dp => `<option value="${dp}">${dp}</option>`).join('');
+    if (prevVal && state.departments.includes(prevVal)) el.value = prevVal;
+  });
+}
+
+function addCustomDepartment() {
+  const inp = document.getElementById('customDeptInput');
+  const val = (inp.value || '').trim();
+  if (!val) return;
+  if (!state.departments.includes(val)) {
+    state.departments.push(val);
+  }
+  inp.value = '';
+  renderDepartmentSelects();
+  document.getElementById('defaultShiftDept').value = val;
+  updateShiftConfig();
+  showToast(`Отдел: ${val}`);
+}
+
+function renderPeopleUI() {
+  const pillsBox = document.getElementById('peoplePillsContainer');
+  const chipsBox = document.getElementById('peopleChipsList');
+  if (!pillsBox || !chipsBox) return;
+
+  const btnsHtml = state.people.map(p => `
+    <button type="button" class="${state.activeShiftPerson === p ? 'active' : ''}" onclick="setActiveShiftPerson(${JSON.stringify(p)})">${p}</button>
+  `).join('') + `<button type="button" class="${state.activeShiftPerson === 'ALL' ? 'active' : ''}" onclick="setActiveShiftPerson('ALL')">Всички</button>`;
+  pillsBox.innerHTML = btnsHtml;
+
+  const currentEditPerson = state.activeShiftPerson === 'ALL' ? state.people[0] : state.activeShiftPerson;
+  document.getElementById('editingPersonBadge').textContent = `Редакция: ${currentEditPerson || 'Няма'}`;
+
+  chipsBox.innerHTML = state.people.map(p => {
+    const cfg = state.shiftConfigs[p] || { hours: 7.5, rate: 160, dept: state.departments[0] };
+    const canDel = state.people.length > 1;
+    return `
+      <span class="person-chip">
+        <strong>${p}</strong> (${cfg.hours}ч • ${cfg.rate} Kč/ч • ${cfg.dept})
+        <button type="button" class="btn-sm" style="padding:2px 6px;font-size:10px;" onclick="renamePerson(${JSON.stringify(p)})">✏️</button>
+        ${canDel ? `<button type="button" class="btn-red" style="padding:2px 6px;font-size:10px;" onclick="removePerson(${JSON.stringify(p)})">✕</button>` : ''}
+      </span>
+    `;
+  }).join('');
+}
+
+function addNewPerson() {
+  const nameInp = document.getElementById('newPersonNameInput');
+  const name = (nameInp.value || '').trim();
+  if (!name) {
+    showToast('Въведи име на човека');
+    return;
+  }
+  if (state.people.includes(name)) {
+    setActiveShiftPerson(name);
+    nameInp.value = '';
+    return;
+  }
+  const rate = Math.max(0, parseFloat(document.getElementById('newPersonRateInput').value) || 160);
+  const hours = Math.max(0.5, parseFloat(document.getElementById('newPersonHoursInput').value) || 7.5);
+  const dept = document.getElementById('newPersonDeptInput').value || state.departments[0] || 'Injection Shop';
+
+  state.people.push(name);
+  state.shiftConfigs[name] = { hours, rate, dept };
+  state.activeShiftPerson = name;
+  nameInp.value = '';
+  saveState();
+  renderPeopleUI();
+  syncShiftInputsFromPerson();
+  renderAll();
+  showToast(`Добавен: ${name}`);
+}
+
+function renamePerson(oldName) {
+  const nextName = prompt('Ново име:', oldName);
+  if (!nextName) return;
+  const trimmed = nextName.trim();
+  if (!trimmed || trimmed === oldName) return;
+  if (state.people.includes(trimmed)) {
+    showToast('Вече има човек с това име');
+    return;
+  }
+  state.people = state.people.map(p => p === oldName ? trimmed : p);
+  state.shiftConfigs[trimmed] = state.shiftConfigs[oldName] || { hours: 7.5, rate: 160, dept: state.departments[0] };
+  delete state.shiftConfigs[oldName];
+  Object.keys(state.dayEntries).forEach(ym => {
+    if (state.dayEntries[ym][oldName]) {
+      state.dayEntries[ym][trimmed] = state.dayEntries[ym][oldName];
+      delete state.dayEntries[ym][oldName];
+    }
+  });
+  if (state.activeShiftPerson === oldName) state.activeShiftPerson = trimmed;
+  saveState();
+  renderPeopleUI();
+  syncShiftInputsFromPerson();
+  renderAll();
+  showToast(`Преименувано на ${trimmed}`);
+}
+
+function removePerson(name) {
+  if (state.people.length <= 1) return;
+  state.people = state.people.filter(p => p !== name);
+  delete state.shiftConfigs[name];
+  Object.keys(state.dayEntries).forEach(ym => {
+    if (state.dayEntries[ym] && state.dayEntries[ym][name]) delete state.dayEntries[ym][name];
+  });
+  if (state.activeShiftPerson === name) state.activeShiftPerson = state.people[0];
+  saveState();
+  renderPeopleUI();
+  syncShiftInputsFromPerson();
+  renderAll();
+  showToast(`Премахнат: ${name}`);
+}
+
+function setActiveShiftPerson(person) {
+  state.activeShiftPerson = person;
+  renderPeopleUI();
+  syncShiftInputsFromPerson();
+  saveState();
+  renderShifts();
+}
+
+function syncShiftInputsFromPerson() {
+  const p = state.activeShiftPerson === 'ALL' ? state.people[0] : state.activeShiftPerson;
+  const cfg = state.shiftConfigs[p] || { hours: 7.5, rate: 160, dept: state.departments[0] || 'Injection Shop' };
+  document.getElementById('defaultShiftHours').value = cfg.hours;
+  document.getElementById('defaultShiftRate').value = cfg.rate;
+  document.getElementById('defaultShiftDept').value = cfg.dept || state.departments[0] || 'Injection Shop';
+  highlightPresetBtn(cfg.hours);
+}
+
+function highlightPresetBtn(hrs) {
+  document.getElementById('preset75')?.classList.toggle('active-preset', Number(hrs) === 7.5);
+  document.getElementById('preset80')?.classList.toggle('active-preset', Number(hrs) === 8);
+  document.getElementById('preset120')?.classList.toggle('active-preset', Number(hrs) === 12);
+}
+
+function setQuickHoursPreset(hrs) {
+  forceNextClickOff = false;
+  document.getElementById('defaultShiftHours').value = hrs;
+  updateShiftConfig();
+  showToast(`Избрани ${hrs} ч за следващ клик`);
+}
+
+function clearDayToOff() {
+  forceNextClickOff = true;
+  showToast('Следващият клик ще сложи хиксче ✕');
+}
+
+function updateShiftConfig() {
+  const p = state.activeShiftPerson === 'ALL' ? state.people[0] : state.activeShiftPerson;
+  if (!p) return;
+  const hours = Math.max(0.5, parseFloat(document.getElementById('defaultShiftHours').value) || 7.5);
+  const rate = Math.max(0, parseFloat(document.getElementById('defaultShiftRate').value) || 0);
+  const dept = document.getElementById('defaultShiftDept').value || state.departments[0] || 'Injection Shop';
+  state.shiftConfigs[p] = { hours, rate, dept };
+  highlightPresetBtn(hours);
+  saveState();
+  renderPeopleUI();
+  renderShifts();
+  renderKpis();
+}
+
+function applyHoursToAllWorkedDays() {
+  const ym = state.shiftMonth || '2026-11';
+  const p = state.activeShiftPerson === 'ALL' ? state.people[0] : state.activeShiftPerson;
+  const cfg = state.shiftConfigs[p] || { hours: 7.5, rate: 160, dept: state.departments[0] };
+  const entries = ensureMonthPersonEntries(ym, p);
+  Object.keys(entries).forEach(d => {
+    if (entries[d] && entries[d].worked) {
+      entries[d].hours = Number(cfg.hours || 7.5);
+      entries[d].dept = cfg.dept;
+    }
+  });
+  saveState();
+  renderShifts();
+  renderKpis();
+  showToast(`Приложени ${cfg.hours}ч на всички ✓ дни`);
+}
+
+function toggleDayEntry(day) {
+  const ym = state.shiftMonth || '2026-11';
+  const p = state.activeShiftPerson === 'ALL' ? state.people[0] : state.activeShiftPerson;
+  const cfg = state.shiftConfigs[p] || { hours: 7.5, rate: 160, dept: state.departments[0] || 'Injection Shop' };
+  const entries = ensureMonthPersonEntries(ym, p);
+  const cur = entries[day] || { worked: false, hours: 0, dept: '' };
+
+  if (forceNextClickOff) {
+    entries[day] = { worked: false, hours: 0, dept: '' };
+    forceNextClickOff = false;
+  } else if (!cur.worked) {
+    entries[day] = { worked: true, hours: Number(cfg.hours || 7.5), dept: cfg.dept };
+  } else if (Number(cur.hours) !== Number(cfg.hours) || (cur.dept && cur.dept !== cfg.dept)) {
+    entries[day] = { worked: true, hours: Number(cfg.hours || 7.5), dept: cfg.dept };
+  } else {
+    entries[day] = { worked: false, hours: 0, dept: '' };
+  }
+
+  saveState();
+  renderShifts();
+  renderKpis();
+}
+
+function openEditDayModal(day, event) {
+  if (event) event.stopPropagation();
+  const ym = state.shiftMonth || '2026-11';
+  const p = state.activeShiftPerson === 'ALL' ? state.people[0] : state.activeShiftPerson;
+  const cfg = state.shiftConfigs[p] || { hours: 7.5, rate: 160, dept: state.departments[0] };
+  const entries = ensureMonthPersonEntries(ym, p);
+  const cur = entries[day] || { worked: false, hours: cfg.hours, dept: cfg.dept };
+  modalEditDayNum = day;
+  document.getElementById('editDayModalTitle').textContent = `Ден ${day} (${p} • ${ym})`;
+  document.getElementById('modalDayWorked').value = cur.worked ? '1' : '0';
+  document.getElementById('modalDayHours').value = cur.worked ? cur.hours : cfg.hours;
+  renderDepartmentSelects();
+  document.getElementById('modalDayDept').value = cur.dept || cfg.dept || state.departments[0];
+  document.getElementById('editDayModal').style.display = 'flex';
+}
+
+function closeEditDayModal() {
+  document.getElementById('editDayModal').style.display = 'none';
+  modalEditDayNum = null;
+}
+
+function saveModalDayEdit() {
+  if (!modalEditDayNum) return;
+  const ym = state.shiftMonth || '2026-11';
+  const p = state.activeShiftPerson === 'ALL' ? state.people[0] : state.activeShiftPerson;
+  const entries = ensureMonthPersonEntries(ym, p);
+  const worked = document.getElementById('modalDayWorked').value === '1';
+  const hours = worked ? Math.max(0.5, parseFloat(document.getElementById('modalDayHours').value) || 7.5) : 0;
+  const dept = worked ? (document.getElementById('modalDayDept').value || state.departments[0]) : '';
+  entries[modalEditDayNum] = { worked, hours, dept };
+  saveState();
+  closeEditDayModal();
+  renderShifts();
+  renderKpis();
+}
+
+function setModalDayOff() {
+  document.getElementById('modalDayWorked').value = '0';
+  saveModalDayEdit();
+}
+
+function markWeekDays(dayList, mode) {
+  const ym = state.shiftMonth || '2026-11';
+  const p = state.activeShiftPerson === 'ALL' ? state.people[0] : state.activeShiftPerson;
+  const cfg = state.shiftConfigs[p] || { hours: 7.5, rate: 160, dept: state.departments[0] };
+  const entries = ensureMonthPersonEntries(ym, p);
+  dayList.forEach(d => {
+    entries[d] = mode === 'work'
+      ? { worked: true, hours: Number(cfg.hours || 7.5), dept: cfg.dept }
+      : { worked: false, hours: 0, dept: '' };
+  });
+  saveState();
+  renderShifts();
+  renderKpis();
+}
+
+function markAllMonthDays(mode) {
+  const ym = state.shiftMonth || '2026-11';
+  const p = state.activeShiftPerson === 'ALL' ? state.people[0] : state.activeShiftPerson;
+  const cfg = state.shiftConfigs[p] || { hours: 7.5, rate: 160, dept: state.departments[0] };
+  const total = daysInMonth(ym);
+  const map = {};
+  for (let d = 1; d <= total; d++) {
+    map[d] = mode === 'work'
+      ? { worked: true, hours: Number(cfg.hours || 7.5), dept: cfg.dept }
+      : { worked: false, hours: 0, dept: '' };
+  }
+  state.dayEntries[ym] = state.dayEntries[ym] || {};
+  state.dayEntries[ym][p] = map;
+  saveState();
+  renderShifts();
+  renderKpis();
+  showToast(mode === 'work' ? `${p}: всички дни ✓ (${cfg.hours}ч)` : `${p}: всички дни ✕`);
+}
+
+function updateMonthlyExtras() {
+  const ym = state.selectedMonth || '2026-12';
+  const ex = getExtrasForMonth(ym);
+  ex.rentPaid = !!document.getElementById('rentPaidCheckbox').checked;
+  ex.rentAmount = Math.max(0, parseFloat(document.getElementById('rentAmountInput').value) || 0);
+  ex.carExtra = !!document.getElementById('carExtraCheckbox').checked;
+  ex.carExtraAmount = Math.max(0, parseFloat(document.getElementById('carExtraAmountInput').value) || 0);
+  ex.carExtraIsIncome = !!document.getElementById('carExtraIsIncomeCheckbox').checked;
+  saveState();
+  renderKpis();
+  renderCharts();
+  renderShifts();
+}
+
+function calcPersonMonthEarnings(ym, person) {
+  const entries = ensureMonthPersonEntries(ym, person);
+  const cfg = state.shiftConfigs[person] || { hours: 7.5, rate: 160, dept: state.departments[0] || 'Injection Shop' };
+  let workDays = 0;
+  let offDays = 0;
+  let hours = 0;
+  const deptHours = {};
+  Object.values(entries).forEach(item => {
+    if (item && item.worked) {
+      workDays++;
+      const h = Number(item.hours || 0);
+      hours += h;
+      const dp = item.dept || cfg.dept || 'Производство';
+      deptHours[dp] = (deptHours[dp] || 0) + h;
+    } else {
+      offDays++;
+    }
+  });
+  const pay = hours * Number(cfg.rate || 0);
+  return { person, workDays, offDays, hours: Math.round(hours * 100) / 100, pay, rate: cfg.rate, deptHours };
+}
+
+function getAllPeopleMonthEarnings(ym) {
+  return state.people.map(p => calcPersonMonthEarnings(ym, p));
+}
+
+function applyEarnedSalaryToNextMonth() {
+  const sMonth = state.shiftMonth || '2026-11';
+  const payMonth = nextMonthStr(sMonth);
+  const allStats = getAllPeopleMonthEarnings(sMonth);
+  const totalPay = allStats.reduce((a, b) => a + b.pay, 0);
+  const totalHrs = Math.round(allStats.reduce((a, b) => a + b.hours, 0) * 100) / 100;
+  const breakdownTxt = allStats.map(s => `${s.person} ${s.workDays}д/${s.hours}ч`).join(' + ');
+  const desc = `Заработка смени ${sMonth} (${breakdownTxt}) → изплащане ${payMonth}`;
+  const existingIdx = state.movements.findIndex(m => m.autoShiftMonth === sMonth && m.month === payMonth);
+  const entry = {
+    id: existingIdx >= 0 ? state.movements[existingIdx].id : ('shpay_' + Date.now()),
+    type: 'income',
+    amount: totalPay,
+    cat: 'Заплата / Смени',
+    desc,
+    month: payMonth,
+    autoShiftMonth: sMonth,
+    date: `${payMonth}-01`
+  };
+  if (existingIdx >= 0) state.movements[existingIdx] = entry;
+  else state.movements.unshift(entry);
+  state.selectedMonth = payMonth;
+  document.getElementById('selectedMonthInput').value = payMonth;
+  document.getElementById('txMonth').value = payMonth;
+  saveState();
+  renderAll();
+  const msg = `Заработката от ${sMonth} (${totalHrs}ч, ${fmtMoney(totalPay)}) е записана в ${payMonth}.`;
+  speakText(msg);
+  showToast(msg);
+}
+
+function renderShifts() {
+  const sMonth = state.shiftMonth || '2026-11';
+  const payMonth = nextMonthStr(sMonth);
+  const p = state.activeShiftPerson === 'ALL' ? state.people[0] : state.activeShiftPerson;
+  const entries = ensureMonthPersonEntries(sMonth, p);
+  const totalDays = daysInMonth(sMonth);
+  const [y, m] = sMonth.split('-').map(Number);
+  const wkNames = ['Нд', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+  const cfg = state.shiftConfigs[p] || { hours: 7.5, rate: 160, dept: state.departments[0] };
+
+  const weeks = [];
+  let curWeek = [];
+  for (let d = 1; d <= totalDays; d++) {
+    curWeek.push(d);
+    const dow = new Date(y, m - 1, d).getDay();
+    if (dow === 0 || d === totalDays) {
+      weeks.push(curWeek);
+      curWeek = [];
+    }
+  }
+
+  let weeksHtml = '';
+  weeks.forEach((wkDays, idx) => {
+    let wkHrs = 0;
+    let wkWork = 0;
+    const cellsHtml = wkDays.map(d => {
+      const it = entries[d] || { worked: false, hours: 0, dept: '' };
+      const dow = new Date(y, m - 1, d).getDay();
+      if (it.worked) {
+        wkHrs += Number(it.hours || 0);
+        wkWork++;
+      }
+      return `
+        <div class="day-cell ${it.worked ? 'work' : 'off'}" onclick="toggleDayEntry(${d})" ondblclick="openEditDayModal(${d}, event)" title="Клик: отметка | Двоен клик: редакция">
+          <div class="day-wk">${wkNames[dow]}</div>
+          <div class="day-num">${d}</div>
+          <div class="day-mark">${it.worked ? '✓' : '✕'}</div>
+          <div class="day-hrs">${it.worked ? it.hours + 'ч' : '✕'}</div>
+          <div class="day-dept">${it.worked ? (it.dept || '') : ''}</div>
+        </div>
+      `;
+    }).join('');
+
+    const dayListJson = JSON.stringify(wkDays);
+    weeksHtml += `
+      <div class="week-block">
+        <div class="week-header">
+          <span>Седмица ${idx + 1} (дни ${wkDays[0]}–${wkDays[wkDays.length - 1]}) • <span class="c-blue">${Math.round(wkHrs * 100) / 100}ч</span> (${wkWork}д)</span>
+          <span style="display:flex;gap:4px;">
+            <button type="button" class="btn-sm" style="padding:3px 7px;font-size:10px;" onclick='markWeekDays(${dayListJson},"work")'>✓ ${cfg.hours}ч</button>
+            <button type="button" class="btn-sm" style="padding:3px 7px;font-size:10px;" onclick='markWeekDays(${dayListJson},"off")'>✕</button>
+          </span>
+        </div>
+        <div class="days-grid">${cellsHtml}</div>
+      </div>
+    `;
+  });
+  document.getElementById('weeklyCalendarContainer').innerHTML = weeksHtml;
+
+  const ex = getExtrasForMonth(state.selectedMonth || '2026-12');
+  document.getElementById('rentPaidCheckbox').checked = !!ex.rentPaid;
+  document.getElementById('rentAmountInput').value = ex.rentAmount;
+  document.getElementById('carExtraCheckbox').checked = !!ex.carExtra;
+  document.getElementById('carExtraAmountInput').value = ex.carExtraAmount;
+  document.getElementById('carExtraIsIncomeCheckbox').checked = !!ex.carExtraIsIncome;
+
+  const allStats = getAllPeopleMonthEarnings(sMonth);
+  const totalPay = allStats.reduce((a, b) => a + b.pay, 0);
+  const totalHrs = Math.round(allStats.reduce((a, b) => a + b.hours, 0) * 100) / 100;
+
+  document.getElementById('shiftsSummaryBox').innerHTML = `
+    <div><strong>Месец на смени:</strong> ${sMonth} → <strong>Изплащане в:</strong> ${payMonth}</div>
+    ${allStats.map(st => `
+      <div style="margin-top:4px;"><strong>${st.person}:</strong> <span class="c-green">${st.workDays} дни ✓</span> • <span class="c-red">${st.offDays} дни ✕</span> • <strong>${st.hours}ч</strong> × ${st.rate} Kč = <strong class="c-green">${fmtMoney(st.pay)}</strong></div>
+    `).join('')}
+    <div style="margin-top:6px;padding-top:6px;border-top:1px solid rgba(148,163,184,0.16);"><strong>Обща заработка за ${sMonth}:</strong> <strong class="c-blue">${fmtMoney(totalPay)}</strong> (${totalHrs}ч общо)</div>
+  `;
+
+  const combinedDept = {};
+  allStats.forEach(personStat => {
+    Object.entries(personStat.deptHours || {}).forEach(([dp, hrs]) => {
+      combinedDept[dp] = (combinedDept[dp] || 0) + Number(hrs || 0);
+    });
+  });
+  const deptEntries = Object.entries(combinedDept).filter(([, h]) => h > 0);
+  document.getElementById('departmentsSummaryBox').innerHTML = deptEntries.length
+    ? deptEntries.map(([dp, hrs]) => `<div>• <strong>${dp}:</strong> <span class="c-blue">${Math.round(hrs * 100) / 100}ч</span></div>`).join('')
+    : '<div class="hint">Няма отбелязани часове по отдели за избрания месец.</div>';
+}
+
+function getMonthTotals(selMonth) {
+  const prevM = prevMonthStr(selMonth);
+  document.getElementById('payCycleBadge').textContent = `Заработка от ${prevM} → Взема се ${selMonth}`;
+
+  const allPrev = getAllPeopleMonthEarnings(prevM);
+  const prevShiftPay = allPrev.reduce((a, b) => a + b.pay, 0);
+  const hasExplicitShiftIncomeInSel = state.movements.some(m => m.month === selMonth && m.autoShiftMonth === prevM);
+
+  const monthMovs = state.movements.filter(m => (m.month || (m.date || '').slice(0, 7)) === selMonth);
+  let inc = monthMovs.filter(m => m.type === 'income').reduce((a, b) => a + Number(b.amount || 0), 0);
+  if (!hasExplicitShiftIncomeInSel) {
+    inc += prevShiftPay;
+  }
+
+  let exp = monthMovs.filter(m => m.type === 'expense').reduce((a, b) => a + Number(b.amount || 0), 0);
+  const ex = getExtrasForMonth(selMonth);
+  if (ex.rentPaid) exp += Number(ex.rentAmount || 0);
+  if (ex.carExtra) {
+    if (ex.carExtraIsIncome) inc += Number(ex.carExtraAmount || 0);
+    else exp += Number(ex.carExtraAmount || 0);
+  }
+
+  return {
+    inc,
+    exp,
+    bal: inc - exp,
+    prevM,
+    prevShiftPay,
+    workDays: allPrev.reduce((a, b) => a + b.workDays, 0),
+    hours: Math.round(allPrev.reduce((a, b) => a + b.hours, 0) * 100) / 100
+  };
+}
+
+function renderKpis() {
+  const selMonth = state.selectedMonth || '2026-12';
+  const t = getMonthTotals(selMonth);
+  document.getElementById('kpiIncome').textContent = fmtMoney(t.inc);
+  document.getElementById('kpiIncomeSub').textContent = `Вкл. заработка ${t.prevM}: ${fmtMoney(t.prevShiftPay)}`;
+  document.getElementById('kpiExpense').textContent = fmtMoney(t.exp);
+  document.getElementById('kpiExpenseSub').textContent = `Разходи за ${selMonth}`;
+  document.getElementById('kpiBalance').textContent = fmtMoney(t.bal);
+  document.getElementById('kpiShifts').textContent = `${t.workDays} дни • ${t.hours}ч`;
+  document.getElementById('kpiShiftsSub').textContent = `Смени за ${t.prevM} (заплата ${selMonth})`;
+}
+
 function speakText(text) {
   const line = document.getElementById('aiStatusLine');
   if (line) line.textContent = text;
@@ -664,6 +1848,7 @@ function speakText(text) {
     const utter = new SpeechSynthesisUtterance(text);
     const l = state.lang || 'BG';
     utter.lang = l === 'CZ' ? 'cs-CZ' : (l.startsWith('EN') ? 'en-US' : (l === 'PL' ? 'pl-PL' : (l === 'DE' ? 'de-DE' : 'bg-BG')));
+    utter.rate = 0.96;
     window.speechSynthesis.speak(utter);
   } catch (e) {}
 }
@@ -678,6 +1863,7 @@ function toggleAiSpeech() {
 function toggleVoiceAI() {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   const btn = document.getElementById('aiVoiceBtn');
+  const topBtn = document.getElementById('topAiBtn');
   if (!SR) {
     runAiTextCommand();
     return;
@@ -686,13 +1872,15 @@ function toggleVoiceAI() {
     isListening = false;
     clearTimeout(listenKeepAliveTimer);
     btn.classList.remove('listening');
+    topBtn?.classList.remove('active');
     try { speechRec && speechRec.stop(); } catch (e) {}
-    speakText('AI спря слушането.');
+    speakText('Добре, спрях гласовото слушане.');
     return;
   }
   isListening = true;
   btn.classList.add('listening');
-  speakText('AI слуша непрекъснато.');
+  topBtn?.classList.add('active');
+  speakText('Слушам те. Кажи ясно какво да запиша или да сметна.');
 
   const startRec = () => {
     if (!isListening) return;
@@ -724,6 +1912,7 @@ function toggleVoiceAI() {
         listenKeepAliveTimer = setTimeout(startRec, 350);
       } else {
         btn.classList.remove('listening');
+        topBtn?.classList.remove('active');
       }
     };
     try { speechRec.start(); } catch (e) {}
@@ -739,67 +1928,183 @@ function runAiTextCommand() {
   inp.value = '';
 }
 
+function learnKeywordFromPhrase(lowText, target) {
+  const words = lowText.replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/).filter(w => w.length >= 3);
+  const stopWords = new Set(['пазар', 'липсва', 'хладилник', 'разход', 'приход', 'смяна', 'наем', 'кола', 'екстра', 'запиши', 'добави', 'платен', 'взех']);
+  const candidate = words.find(w => !stopWords.has(w) && !/^\d+$/.test(w));
+  if (!candidate) return;
+  if (!state.aiRules.some(r => r.phrase === candidate)) {
+    state.aiRules.unshift({ phrase: candidate, target });
+    if (state.aiRules.length > 25) state.aiRules.pop();
+    renderLearnedRules();
+  }
+}
+
+function teachAiRuleManual() {
+  const phrase = (document.getElementById('teachPhraseInput').value || '').trim().toLowerCase();
+  const target = document.getElementById('teachTargetSelect').value;
+  if (!phrase) return;
+  state.aiRules = state.aiRules.filter(r => r.phrase !== phrase);
+  state.aiRules.unshift({ phrase, target });
+  document.getElementById('teachPhraseInput').value = '';
+  saveState();
+  renderLearnedRules();
+  speakText(`Запомних новото правило: при думата „${phrase}“ да действа за ${target}.`);
+}
+
+function clearLearnedAiRules() {
+  state.aiRules = [];
+  saveState();
+  renderLearnedRules();
+  showToast('Изчистено');
+}
+
+function renderLearnedRules() {
+  const box = document.getElementById('learnedRulesList');
+  if (!box) return;
+  if (!state.aiRules.length) {
+    box.innerHTML = '<div class="hint">Няма записани правила. AI ще ги добавя автоматично, докато говориш.</div>';
+    return;
+  }
+  box.innerHTML = state.aiRules.map(r => `<span class="badge badge-blue" style="margin:2px;">„${r.phrase}“ → ${r.target}</span>`).join(' ');
+}
+
+function detectPersonFromText(low) {
+  const found = state.people.find(p => low.includes(p.toLowerCase()));
+  return found || state.people[0];
+}
+
 function processAiCommand(text) {
   const low = text.toLowerCase();
+  const selMonth = state.selectedMonth || '2026-12';
   const numMatch = low.match(/(\d+(?:[.,]\d+)?)/);
   const numVal = numMatch ? parseFloat(numMatch[1].replace(',', '.')) : 0;
+
+  if (low.includes('добави човек') || low.includes('нов човек')) {
+    const cleanName = text.replace(/добави човек|нов човек/gi, '').trim();
+    if (cleanName) {
+      document.getElementById('newPersonNameInput').value = cleanName;
+      addNewPerson();
+      switchTab('shifts');
+      speakText(`Добавих човек ${cleanName} към смените и заплатите.`);
+      return;
+    }
+  }
+
+  if (low.includes('наем') && (low.includes('платен') || low.includes('платих'))) {
+    const ex = getExtrasForMonth(selMonth);
+    ex.rentPaid = true;
+    if (numVal > 0) ex.rentAmount = numVal;
+    saveState(); renderShifts(); renderKpis(); renderCharts();
+    speakText(`Отбелязах, че наемът за ${selMonth} е платен (${fmtMoney(ex.rentAmount)}).`);
+    return;
+  }
+
+  if ((low.includes('кола') || low.includes('екстра')) && numVal > 0) {
+    const ex = getExtrasForMonth(selMonth);
+    ex.carExtra = true;
+    ex.carExtraAmount = numVal;
+    ex.carExtraIsIncome = low.includes('взех') || low.includes('бонус') || low.includes('приход');
+    saveState(); renderShifts(); renderKpis(); renderCharts();
+    speakText(`Записах екстра за кола ${fmtMoney(numVal)} за ${selMonth}.`);
+    return;
+  }
 
   if (low.includes('липсва') || low.includes('chybí') || low.includes('missing')) {
     const item = text.replace(/липсва|chybí|missing/gi, '').trim() || text;
     state.lists.missing.unshift({ id: 'ms_' + Date.now(), text: item, done: false });
+    learnKeywordFromPhrase(low, 'missing');
     saveState(); renderLists(); switchTab('market');
-    speakText(`Записах в Липсва: ${item}`);
+    speakText(`Добавих „${item}“ в списъка Липсва.`);
     return;
   }
+
   if (low.includes('хладилник') || low.includes('lednice') || low.includes('fridge')) {
     const item = text.replace(/хладилник|lednice|fridge/gi, '').trim() || text;
     state.lists.fridge.unshift({ id: 'fr_' + Date.now(), text: item, done: false });
+    learnKeywordFromPhrase(low, 'fridge');
     saveState(); renderLists(); switchTab('market');
-    speakText(`Записах в Хладилник: ${item}`);
+    speakText(`Записах „${item}“ в Хладилника.`);
     return;
   }
+
   if (low.includes('пазар') || low.includes('nákup') || low.includes('market') || low.includes('купи')) {
     const item = text.replace(/пазар|nákup|market|купи/gi, '').trim() || text;
     state.lists.market.unshift({ id: 'mk_' + Date.now(), text: item, done: false });
+    learnKeywordFromPhrase(low, 'market');
     saveState(); renderLists(); switchTab('market');
-    speakText(`Записах в Пазар: ${item}`);
+    speakText(`Добавих „${item}“ в списъка за Пазар.`);
     return;
   }
-  if (low.includes('смяна') || low.includes('směna') || low.includes('shift') || low.includes('венко') || low.includes('еми')) {
-    const person = low.includes('еми') ? 'Еми' : 'Венко';
-    const hrs = numVal > 0 && numVal <= 24 ? numVal : 8;
-    const rate = person === 'Венко' ? 165 : 155;
-    state.shifts.unshift({
-      id: 'sh_' + Date.now(),
-      person,
-      date: new Date().toISOString().slice(0, 10),
-      label: text,
-      hours: hrs,
-      rate,
-      bonus: 0
-    });
+
+  if (low.includes('не работи') || low.includes('почивка') || low.includes('хикс')) {
+    const day = numVal >= 1 && numVal <= 31 ? Math.floor(numVal) : new Date().getDate();
+    const person = detectPersonFromText(low);
+    const ym = state.shiftMonth || '2026-11';
+    const entries = ensureMonthPersonEntries(ym, person);
+    entries[day] = { worked: false, hours: 0, dept: '' };
+    setActiveShiftPerson(person);
     saveState(); renderShifts(); renderKpis(); switchTab('shifts');
-    speakText(`Записах смяна за ${person}: ${hrs} часа.`);
+    speakText(`Отбелязах ${day}-ти ден за ${person} като неработен с хиксче.`);
     return;
   }
-  if (numVal > 0 && (low.includes('разход') || low.includes('приход') || low.includes('платих') || low.includes('заплата') || low.includes('výdaj') || low.includes('příjem'))) {
-    const isIncome = low.includes('приход') || low.includes('заплата') || low.includes('příjem');
+
+  if (low.includes('смяна') || low.includes('работи') || state.people.some(p => low.includes(p.toLowerCase()))) {
+    const person = detectPersonFromText(low);
+    const ym = state.shiftMonth || '2026-11';
+    const entries = ensureMonthPersonEntries(ym, person);
+    const cfg = state.shiftConfigs[person] || { hours: 7.5, rate: 160, dept: state.departments[0] };
+    if (numVal > 0 && numVal <= 24 && !low.includes('ден')) {
+      cfg.hours = numVal;
+      state.shiftConfigs[person] = cfg;
+    }
+    if (numVal >= 1 && numVal <= 31 && low.includes('ден')) {
+      entries[Math.floor(numVal)] = { worked: true, hours: Number(cfg.hours || 7.5), dept: cfg.dept };
+    }
+    setActiveShiftPerson(person);
+    syncShiftInputsFromPerson();
+    saveState(); renderShifts(); renderKpis(); switchTab('shifts');
+    speakText(`Обнових смените за ${person} (${cfg.hours} часа) в месец ${ym}.`);
+    return;
+  }
+
+  const matchedRule = state.aiRules.find(r => low.includes(r.phrase));
+  if (matchedRule && numVal > 0 && (matchedRule.target === 'expense' || matchedRule.target === 'income')) {
+    state.movements.unshift({
+      id: 'tx_' + Date.now(),
+      type: matchedRule.target,
+      amount: numVal,
+      cat: matchedRule.target === 'income' ? 'Заплата / Смени' : 'Друго',
+      desc: text,
+      month: selMonth,
+      date: `${selMonth}-04`
+    });
+    saveState(); renderMovements(); renderKpis(); renderCharts();
+    speakText(`По наученото правило записах ${fmtMoney(numVal)} за ${selMonth}.`);
+    return;
+  }
+
+  if (numVal > 0 && (low.includes('разход') || low.includes('приход') || low.includes('платих') || low.includes('заплата') || low.includes('сметка'))) {
+    const isIncome = low.includes('приход') || low.includes('заплата');
+    learnKeywordFromPhrase(low, isIncome ? 'income' : 'expense');
     state.movements.unshift({
       id: 'tx_' + Date.now(),
       type: isIncome ? 'income' : 'expense',
       amount: numVal,
       cat: isIncome ? 'Заплата / Смени' : 'Пазар и храна',
       desc: text,
-      date: new Date().toISOString().slice(0, 10)
+      month: selMonth,
+      date: `${selMonth}-04`
     });
     saveState(); renderMovements(); renderKpis(); renderCharts(); switchTab('movements');
-    speakText(`Записах ${isIncome ? 'приход' : 'разход'} ${numVal}.`);
+    speakText(`Записах ${isIncome ? 'приход' : 'разход'} ${fmtMoney(numVal)} за ${selMonth}.`);
     return;
   }
 
   state.lists.market.unshift({ id: 'mk_' + Date.now(), text, done: false });
+  learnKeywordFromPhrase(low, 'market');
   saveState(); renderLists();
-  speakText(`Добавих в Пазар: ${text}`);
+  speakText(`Записах „${text}“ в Пазар и запомних думата.`);
 }
 
 function addListItem(cat, inputId) {
@@ -862,12 +2167,12 @@ function suggestDinnerFromFridge() {
   const fridgeNames = (state.lists.fridge || []).map(x => x.text).filter(Boolean);
   const base = fridgeNames.length ? fridgeNames.join(', ') : 'наличните продукти';
   const meals = [
-    `🍗 Пилешко с ориз и салата (около ${base}) — без гъби, дробчета и патладжан.`,
-    `🧀 Запеканка със сирене, яйца и пресни зеленчуци (${base}) — без гъби, дробчета и патладжан.`,
-    `🍝 Паста с доматен сос и подправки (${base}) — без гъби, дробчета и патладжан.`
+    `Пилешко с ориз и свежа салата (с ${base}) — напълно без гъби, дробчета и патладжан.`,
+    `Запеканка със сирене, яйца и зеленчуци (с ${base}) — без гъби, дробчета и патладжан.`,
+    `Паста с доматен сос и подправки (с ${base}) — без гъби, дробчета и патладжан.`
   ];
   const pick = meals[Math.floor(Math.random() * meals.length)];
-  document.getElementById('dinnerAiResult').textContent = pick;
+  document.getElementById('dinnerAiResult').textContent = '🍽️ ' + pick;
   speakText(pick);
 }
 
@@ -875,13 +2180,14 @@ function addMovement(e) {
   e.preventDefault();
   const type = document.getElementById('txType').value;
   const amount = parseFloat(document.getElementById('txAmount').value) || 0;
+  const month = document.getElementById('txMonth').value || state.selectedMonth || '2026-12';
   const cat = document.getElementById('txCat').value;
   const desc = (document.getElementById('txDesc').value || cat).trim();
   if (amount <= 0) return;
   state.movements.unshift({
     id: 'tx_' + Date.now(),
-    type, amount, cat, desc,
-    date: new Date().toISOString().slice(0, 10)
+    type, amount, cat, desc, month,
+    date: `${month}-04`
   });
   document.getElementById('txAmount').value = '';
   document.getElementById('txDesc').value = '';
@@ -896,129 +2202,52 @@ function deleteMovement(id) {
 }
 
 function renderMovements() {
+  const selMonth = state.selectedMonth || '2026-12';
+  document.getElementById('movementsMonthLabel').textContent = selMonth;
   const box = document.getElementById('movementsList');
   if (!box) return;
-  if (!state.movements.length) {
-    box.innerHTML = '<div class="hint">Няма движения.</div>';
+  const items = state.movements.filter(m => (m.month || (m.date || '').slice(0, 7)) === selMonth);
+  if (!items.length) {
+    box.innerHTML = `<div class="hint">Няма записани движения за ${selMonth}.</div>`;
     return;
   }
-  box.innerHTML = state.movements.map(tx => `
-    <div class="tx-item">
-      <div class="tx-left">
-        <span class="badge ${tx.type === 'income' ? 'badge-green' : 'badge-red'}">${tx.type === 'income' ? '+' : '-'}</span>
-        <div>
-          <div class="tx-name">${tx.desc}</div>
-          <div class="tx-meta">${tx.cat} • ${tx.date}</div>
-        </div>
-      </div>
-      <div style="display:flex;align-items:center;gap:6px;">
-        <strong class="${tx.type === 'income' ? 'c-green' : 'c-red'}">${tx.type === 'income' ? '+' : '-'}${fmtMoney(tx.amount)}</strong>
-        <button type="button" class="btn-red" onclick="deleteMovement('${tx.id}')">✕</button>
-      </div>
-    </div>
-  `).join('');
-}
-
-function setActiveShiftPerson(person) {
-  state.activeShiftPerson = person;
-  document.getElementById('pillVenko').classList.toggle('active', person === 'Венко');
-  document.getElementById('pillEmi').classList.toggle('active', person === 'Еми');
-  document.getElementById('pillAllShifts').classList.toggle('active', person === 'ALL');
-  if (person === 'Венко' || person === 'Еми') {
-    document.getElementById('shiftPerson').value = person;
-  }
-  saveState();
-  renderShifts();
-}
-
-function addShiftEntry(e) {
-  e.preventDefault();
-  const person = document.getElementById('shiftPerson').value;
-  const date = document.getElementById('shiftDate').value || new Date().toISOString().slice(0, 10);
-  const label = (document.getElementById('shiftLabel').value || 'Смяна').trim();
-  const hours = parseFloat(document.getElementById('shiftHours').value) || 0;
-  const rate = parseFloat(document.getElementById('shiftRate').value) || 0;
-  const bonus = parseFloat(document.getElementById('shiftBonus').value) || 0;
-  if (hours <= 0) return;
-  state.shifts.unshift({ id: 'sh_' + Date.now(), person, date, label, hours, rate, bonus });
-  document.getElementById('shiftLabel').value = '';
-  document.getElementById('shiftBonus').value = '0';
-  saveState();
-  renderShifts();
-  renderKpis();
-}
-
-function deleteShiftEntry(id) {
-  state.shifts = state.shifts.filter(x => x.id !== id);
-  saveState();
-  renderShifts();
-  renderKpis();
-}
-
-function renderShifts() {
-  const filter = state.activeShiftPerson;
-  const visible = filter === 'ALL' ? state.shifts : state.shifts.filter(s => s.person === filter);
-
-  const calcPerson = (p) => {
-    const arr = state.shifts.filter(s => s.person === p);
-    const hrs = arr.reduce((a, b) => a + Number(b.hours || 0), 0);
-    const pay = arr.reduce((a, b) => a + Number(b.hours || 0) * Number(b.rate || 0) + Number(b.bonus || 0), 0);
-    return { hrs, pay, count: arr.length };
-  };
-  const v = calcPerson('Венко');
-  const em = calcPerson('Еми');
-
-  document.getElementById('shiftsSummaryBox').innerHTML = `
-    <div><strong>Венко:</strong> ${v.count} смени • ${v.hrs}ч • <span class="c-green">${fmtMoney(v.pay)}</span></div>
-    <div><strong>Еми:</strong> ${em.count} смени • ${em.hrs}ч • <span class="c-green">${fmtMoney(em.pay)}</span></div>
-    <div><strong>Общо:</strong> ${v.hrs + em.hrs}ч • <strong class="c-blue">${fmtMoney(v.pay + em.pay)}</strong></div>
-  `;
-
-  const listEl = document.getElementById('shiftsList');
-  if (!visible.length) {
-    listEl.innerHTML = '<div class="hint">Няма записани смени.</div>';
-    return;
-  }
-  listEl.innerHTML = visible.map(sh => {
-    const total = Number(sh.hours || 0) * Number(sh.rate || 0) + Number(sh.bonus || 0);
+  box.innerHTML = items.map(tx => {
+    if (tx.type === 'expense' && editingTxId === tx.id) {
+      return buildInlineEditHtml(tx, false);
+    }
+    const editBtnHtml = tx.type === 'expense'
+      ? `<button type="button" class="pencil-btn" onclick="startInlineEditTx('${tx.id}', false)" title="Редактирай разхода">✏️</button>`
+      : '';
     return `
       <div class="tx-item">
-        <div>
-          <div class="tx-name"><span class="badge badge-blue">${sh.person}</span> ${sh.label}</div>
-          <div class="tx-meta">${sh.date} • ${sh.hours}ч × ${sh.rate} Kč${sh.bonus ? ' + ' + sh.bonus + ' Kč' : ''}</div>
+        <div class="tx-left">
+          <span class="badge ${tx.type === 'income' ? 'badge-green' : 'badge-red'}">${tx.type === 'income' ? '+' : '-'}</span>
+          <div>
+            <div class="tx-name">${tx.desc}</div>
+            <div class="tx-meta">${tx.cat} • ${tx.month || selMonth}</div>
+          </div>
         </div>
-        <div style="display:flex;align-items:center;gap:6px;">
-          <strong class="c-green">${fmtMoney(total)}</strong>
-          <button type="button" class="btn-red" onclick="deleteShiftEntry('${sh.id}')">✕</button>
+        <div style="display:flex;align-items:center;gap:5px;">
+          <strong class="${tx.type === 'income' ? 'c-green' : 'c-red'}">${tx.type === 'income' ? '+' : '-'}${fmtMoney(tx.amount)}</strong>
+          ${editBtnHtml}
+          <button type="button" class="btn-red" onclick="deleteMovement('${tx.id}')">✕</button>
         </div>
       </div>
     `;
   }).join('');
 }
 
-function renderKpis() {
-  const inc = state.movements.filter(m => m.type === 'income').reduce((a, b) => a + Number(b.amount || 0), 0);
-  const exp = state.movements.filter(m => m.type === 'expense').reduce((a, b) => a + Number(b.amount || 0), 0);
-  const bal = inc - exp;
-  const hrs = state.shifts.reduce((a, b) => a + Number(b.hours || 0), 0);
-  document.getElementById('kpiIncome').textContent = fmtMoney(inc);
-  document.getElementById('kpiExpense').textContent = fmtMoney(exp);
-  document.getElementById('kpiBalance').textContent = fmtMoney(bal);
-  document.getElementById('kpiShifts').textContent = `${hrs}ч (${state.shifts.length})`;
-}
-
 function renderCharts() {
   const ctx = document.getElementById('budgetChart');
   if (!ctx || typeof Chart === 'undefined') return;
-  const inc = state.movements.filter(m => m.type === 'income').reduce((a, b) => a + Number(b.amount || 0), 0);
-  const exp = state.movements.filter(m => m.type === 'expense').reduce((a, b) => a + Number(b.amount || 0), 0);
+  const t = getMonthTotals(state.selectedMonth || '2026-12');
   if (budgetChartInst) budgetChartInst.destroy();
   budgetChartInst = new Chart(ctx, {
     type: 'bar',
     data: {
       labels: ['Приходи', 'Разходи', 'Баланс'],
       datasets: [{
-        data: [inc, exp, Math.max(0, inc - exp)],
+        data: [t.inc, t.exp, Math.max(0, t.bal)],
         backgroundColor: ['#10b981', '#f43f5e', '#38bdf8'],
         borderRadius: 8
       }]
@@ -1053,6 +2282,57 @@ function renderForecast() {
   });
 }
 
+/* CALCULATOR */
+function openCalculatorModal() {
+  document.getElementById('calcModal').style.display = 'flex';
+}
+function closeCalculatorModal() {
+  document.getElementById('calcModal').style.display = 'none';
+}
+function updateCalcDisplay(valOverride) {
+  document.getElementById('calcExpr').textContent = calcExpr;
+  document.getElementById('calcVal').textContent = valOverride !== undefined ? String(valOverride) : (calcExpr || '0');
+}
+function calcInput(ch) {
+  calcExpr += ch;
+  updateCalcDisplay();
+}
+function calcBackspace() {
+  calcExpr = calcExpr.slice(0, -1);
+  updateCalcDisplay();
+}
+function calcClear() {
+  calcExpr = '';
+  updateCalcDisplay('0');
+}
+function calcEquals() {
+  if (!calcExpr.trim()) return;
+  try {
+    const clean = calcExpr.replace(/[^0-9+\-*/().]/g, '');
+    const res = Function('"use strict";return (' + clean + ')')();
+    if (typeof res === 'number' && isFinite(res)) {
+      const rounded = Math.round(res * 100) / 100;
+      updateCalcDisplay(rounded);
+      calcExpr = String(rounded);
+    }
+  } catch (e) {
+    updateCalcDisplay('Грешка');
+  }
+}
+function sendCalcResultToMovement(type) {
+  calcEquals();
+  const num = parseFloat(document.getElementById('calcVal').textContent);
+  if (!isNaN(num) && num > 0) {
+    document.getElementById('txType').value = type;
+    document.getElementById('txAmount').value = num;
+    document.getElementById('txDesc').value = 'Калкулатор';
+    closeCalculatorModal();
+    switchTab('movements');
+    showToast(`${type === 'income' ? 'Приход' : 'Разход'}: ${num}`);
+  }
+}
+
+/* PLANS & LICENSE */
 function selectPlanForCheckout(code, eur) {
   if (eur > 0) {
     document.getElementById('revolutEurAmount').value = eur.toFixed(2);
@@ -1110,11 +2390,14 @@ function copyLicenseRequestSummary() {
 }
 
 function renderAll() {
+  renderDepartmentSelects();
+  renderPeopleUI();
   renderKpis();
   renderLists();
   renderMovements();
   renderShifts();
   renderCharts();
+  renderLearnedRules();
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -1122,7 +2405,12 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('langSelect').value = state.lang || 'BG';
   document.getElementById('currencySelect').value = state.currency || 'CZK';
   document.getElementById('aiSpeakToggleBtn').textContent = state.aiSpeak ? '🔊' : '🔇';
-  document.getElementById('shiftDate').value = new Date().toISOString().slice(0, 10);
+  document.getElementById('selectedMonthInput').value = state.selectedMonth || '2026-12';
+  document.getElementById('shiftMonthInput').value = state.shiftMonth || '2026-11';
+  document.getElementById('txMonth').value = state.selectedMonth || '2026-12';
+  renderDepartmentSelects();
+  renderPeopleUI();
+  syncShiftInputsFromPerson();
   renderAll();
   refreshRevolutQr();
 });
