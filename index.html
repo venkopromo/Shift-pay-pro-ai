@@ -163,7 +163,7 @@
       color:#7dd3fc;
       border-radius:8px;
       padding:3px 7px;
-      font-size:12px;
+      font-size:11px;
       line-height:1;
       cursor:pointer;
       display:inline-flex;
@@ -249,10 +249,10 @@
 
     /* Weekly blocks */
     .week-block {
-      background:rgba(9,16,33,0.88);
+      background:rgba(9,16,33,0.92);
       border:1px solid var(--border);
       border-radius:14px;
-      padding:9px 10px;
+      padding:10px;
       margin-bottom:10px;
     }
     .week-header {
@@ -261,24 +261,51 @@
       justify-content:space-between;
       gap:6px;
       flex-wrap:wrap;
-      margin-bottom:7px;
+      margin-bottom:6px;
       font-size:12px;
       font-weight:800;
+    }
+    .week-controls {
+      display:flex;
+      align-items:center;
+      gap:6px;
+      flex-wrap:wrap;
+      background:#070d19;
+      border:1px solid rgba(148,163,184,0.14);
+      border-radius:10px;
+      padding:6px 8px;
+      margin-bottom:8px;
+    }
+    .week-controls select {
+      padding:4px 7px;
+      font-size:11px;
+      font-weight:700;
+      max-width:155px;
+    }
+    .week-controls input[type="number"] {
+      padding:4px 6px;
+      font-size:11px;
+      font-weight:700;
+      width:58px;
+      text-align:center;
     }
     .days-grid {
       display:grid;
       grid-template-columns:repeat(7, 1fr);
-      gap:6px;
+      gap:5px;
     }
     .day-cell {
       background:#0b1326;
       border:1px solid var(--border);
       border-radius:11px;
-      padding:6px 3px;
+      padding:5px 2px;
       text-align:center;
       cursor:pointer;
       user-select:none;
       transition:transform 0.08s ease, border-color 0.12s ease;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
     }
     .day-cell:active { transform:scale(0.96); }
     .day-cell.work {
@@ -295,7 +322,18 @@
     .day-cell.work .day-mark { color:var(--green); }
     .day-cell.off .day-mark { color:#fb7185; }
     .day-hrs { font-size:10px; font-weight:700; color:#7dd3fc; margin-top:1px; }
-    .day-dept { font-size:8px; color:var(--muted); margin-top:1px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .day-dept { font-size:8px; color:var(--muted); margin-top:1px; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .day-edit-mini {
+      margin-top:3px;
+      background:rgba(56,189,248,0.16);
+      border:1px solid rgba(56,189,248,0.35);
+      color:#7dd3fc;
+      border-radius:6px;
+      padding:1px 5px;
+      font-size:9px;
+      line-height:1.2;
+      cursor:pointer;
+    }
 
     /* Checkboxes & toggles */
     .check-row {
@@ -415,16 +453,20 @@
 <div class="toast" id="toast"></div>
 
 <main class="container">
-  <!-- GLOBAL MONTH SELECTOR FOR BUDGET LOGIC -->
+  <!-- GLOBAL MONTH SELECTOR -->
   <div class="card" style="padding:10px 14px;">
     <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <strong style="font-size:12px;">📅 Избран месец за сметки и разходи:</strong>
+        <strong style="font-size:12px;">📅 Избран месец:</strong>
         <input type="month" id="selectedMonthInput" value="2026-12" onchange="onSelectedMonthChange(this.value)" />
-        <span class="badge badge-blue" id="payCycleBadge">Заработка от 2026-11 → Взема се 2026-12</span>
+        <span class="badge badge-blue" id="payCycleBadge">Смени: 2026-12 • Заплата в: 2027-01</span>
+        <label style="display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);cursor:pointer;">
+          <input type="checkbox" id="includePrevMonthSalaryChk" checked onchange="toggleSalaryMode(this.checked)" />
+          <span>Заплатата е от предходния месец (напр. ноември → декември)</span>
+        </label>
       </div>
       <div class="hint" id="cycleHintText">
-        Логика: заработката от предходния месец (напр. ноември) се смята като приход в избрания месец (декември), а разходите са за избрания месец.
+        Избери месец — таблото, смените, приходите и разходите се обновяват автоматично.
       </div>
     </div>
   </div>
@@ -434,24 +476,24 @@
     <div class="kpi-grid">
       <div class="kpi">
         <div class="kpi-label">
-          <span>Приходи (вкл. предходен мес.)</span>
-          <button type="button" class="pencil-btn" onclick="switchTab('movements')" title="Корекция на приходи">✏️</button>
+          <span>Приходи за месеца</span>
+          <button type="button" class="pencil-btn" onclick="openQuickTxModal('income')" title="Добави приход">➕</button>
         </div>
         <div class="kpi-val c-green" id="kpiIncome">0 Kč</div>
-        <div class="kpi-sub" id="kpiIncomeSub">Заработка от предходния месец + приходи</div>
+        <div class="kpi-sub" id="kpiIncomeSub">Заработка + приходи</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">
-          <span>Разходи (избран месец)</span>
-          <button type="button" class="pencil-btn" onclick="openExpensesEditModal()" title="Корекция на разходи">✏️</button>
+          <span>Разходи за месеца</span>
+          <button type="button" class="pencil-btn" onclick="openExpensesEditModal()" title="Корекция на разходи и наем">✏️</button>
         </div>
         <div class="kpi-val c-red" id="kpiExpense">0 Kč</div>
-        <div class="kpi-sub" id="kpiExpenseSub">Разходи + наем/екстри за месеца</div>
+        <div class="kpi-sub" id="kpiExpenseSub">Разходи + наем/екстри</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">
           <span>Баланс за месеца</span>
-          <button type="button" class="pencil-btn" onclick="openExpensesEditModal()" title="Корекция на разходи и наем">✏️</button>
+          <button type="button" class="pencil-btn" onclick="openExpensesEditModal()" title="Корекция">✏️</button>
         </div>
         <div class="kpi-val c-blue" id="kpiBalance">0 Kč</div>
         <div class="kpi-sub" id="kpiBalanceSub">Приходи минус разходи</div>
@@ -459,10 +501,32 @@
       <div class="kpi">
         <div class="kpi-label">
           <span>Отработени дни / часове</span>
-          <button type="button" class="pencil-btn" onclick="switchTab('shifts')" title="Корекция на смени">✏️</button>
+          <button type="button" class="pencil-btn" onclick="switchTab('shifts')" title="Към смените">✏️</button>
         </div>
         <div class="kpi-val c-amber" id="kpiShifts">0 дни • 0ч</div>
-        <div class="kpi-sub" id="kpiShiftsSub">По избрания месец за смени</div>
+        <div class="kpi-sub" id="kpiShiftsSub">По избрания месец</div>
+      </div>
+    </div>
+
+    <!-- DIRECT INCOME & EXPENSES ON DASHBOARD -->
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">💰 Приходи за <span id="dashIncMonthTag">2026-12</span></h3>
+          <button type="button" class="btn-sm" onclick="openQuickTxModal('income')">+ Приход</button>
+        </div>
+        <div id="dashboardIncomeList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">💸 Разходи за <span id="dashExpMonthTag">2026-12</span></h3>
+          <div style="display:flex;gap:5px;">
+            <button type="button" class="btn-sm" onclick="openQuickTxModal('expense')">+ Разход</button>
+            <button type="button" class="pencil-btn" onclick="openExpensesEditModal()" title="Наем и бърза корекция">✏️ Наем</button>
+          </div>
+        </div>
+        <div id="dashboardExpenseList"></div>
       </div>
     </div>
 
@@ -608,7 +672,7 @@
 
     <div class="card" style="padding:11px 14px;">
       <div class="card-header" style="margin-bottom:8px;">
-        <h3 class="card-title">👥 Добавяне и корекция на хора, часове, ставки и отдели</h3>
+        <h3 class="card-title">👥 Хора, ставки и позиции (отдели)</h3>
         <span class="badge badge-green" id="editingPersonBadge">Редакция: Венко</span>
       </div>
       <div class="form-grid" style="margin-bottom:8px;">
@@ -617,7 +681,7 @@
           <input type="text" id="newPersonNameInput" placeholder="напр. Иван / Мария" onkeydown="if(event.key==='Enter'){event.preventDefault();addNewPerson();}" />
         </div>
         <div class="field">
-          <label>Начална ставка (CZK/ч)</label>
+          <label>Ставка (CZK/ч)</label>
           <input type="number" step="1" id="newPersonRateInput" value="160" />
         </div>
         <div class="field">
@@ -625,21 +689,14 @@
           <input type="number" step="0.5" id="newPersonHoursInput" value="7.5" />
         </div>
         <div class="field">
-          <label>Отдел по подразбиране</label>
-          <select id="newPersonDeptInput">
-            <option value="Injection Shop">Injection Shop</option>
-            <option value="Paint Shop">Paint Shop</option>
-            <option value="Assembly">Assembly</option>
-            <option value="Headlamp housing">Headlamp housing</option>
-            <option value="Logistics">Logistics</option>
-            <option value="CNC / Производство">CNC / Производство</option>
-          </select>
+          <label>Позиция / Отдел</label>
+          <select id="newPersonDeptInput"></select>
         </div>
         <div class="full" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
           <button type="button" class="btn-green" onclick="addNewPerson()">+ Добави човек</button>
           <span style="margin-left:auto;display:flex;align-items:center;gap:6px;">
             <label style="font-size:11px;color:var(--muted);font-weight:700;">Месец на смени:</label>
-            <input type="month" id="shiftMonthInput" value="2026-11" onchange="onShiftMonthChange(this.value)" />
+            <input type="month" id="shiftMonthInput" value="2026-12" onchange="onShiftMonthChange(this.value)" />
           </span>
         </div>
       </div>
@@ -649,19 +706,19 @@
     <div class="grid-2">
       <div class="card">
         <div class="card-header">
-          <h3 class="card-title">🗓️ Седмично разделен календар (с отметки)</h3>
+          <h3 class="card-title">🗓️ Седмично разпределение по позиции и часове</h3>
           <div style="display:flex;gap:5px;flex-wrap:wrap;">
             <button type="button" class="btn-sm" onclick="markAllMonthDays('work')">✓ Всички работил</button>
-            <button type="button" class="btn-sm" onclick="markAllMonthDays('off')">✕ Всички почивка</button>
+            <button type="button" class="btn-sm" onclick="markAllMonthDays('off')">✕ Изчисти месеца</button>
           </div>
         </div>
         <p class="hint" style="margin:0 0 8px;">
-          Избери часове (напр. <strong>7.5</strong> или друг брой), ставка и отдел — при цъкване върху ден от седмицата директно отбелязва деня и коригира всичко надолу.
+          За <strong>всяка седмица</strong> избери позицията и часовете и натисни <strong>✓ Пн–Пт</strong> за бързо попълване. За корекция на отделен ден цъкни върху него или използвай <strong>✏️</strong>.
         </p>
 
         <div class="form-grid" style="margin-bottom:8px;">
           <div class="field">
-            <label>Часове за цъкнат ден (напр. 7.5 или 8)</label>
+            <label>Часове по подразбиране (при цъкване)</label>
             <input type="number" step="0.5" id="defaultShiftHours" value="7.5" onchange="updateShiftConfig()" />
           </div>
           <div class="field">
@@ -669,38 +726,30 @@
             <input type="number" step="1" id="defaultShiftRate" value="165" onchange="updateShiftConfig()" />
           </div>
           <div class="field">
-            <label>Отдел за новите отбелязани дни</label>
-            <select id="defaultShiftDept" onchange="updateShiftConfig()">
-              <option value="Injection Shop">Injection Shop</option>
-              <option value="Paint Shop">Paint Shop</option>
-              <option value="Assembly">Assembly</option>
-              <option value="Headlamp housing">Headlamp housing</option>
-              <option value="Logistics">Logistics</option>
-              <option value="CNC / Производство">CNC / Производство</option>
-            </select>
+            <label>Основна позиция / отдел</label>
+            <select id="defaultShiftDept" onchange="updateShiftConfig()"></select>
           </div>
           <div class="field">
-            <label>Или нов собствен отдел</label>
+            <label>Добави нова позиция / отдел</label>
             <div style="display:flex;gap:4px;">
-              <input type="text" id="customDeptInput" placeholder="Нов отдел..." style="flex:1;min-width:0;" />
+              <input type="text" id="customDeptInput" placeholder="Нова позиция..." style="flex:1;min-width:0;" />
               <button type="button" class="btn-sm" onclick="addCustomDepartment()">+</button>
             </div>
           </div>
         </div>
 
-        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;">
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px;">
           <button type="button" class="btn-sm" id="preset75" onclick="setQuickHoursPreset(7.5)">⏱️ 7.5 ч</button>
           <button type="button" class="btn-sm" id="preset80" onclick="setQuickHoursPreset(8)">⏱️ 8 ч</button>
           <button type="button" class="btn-sm" id="preset120" onclick="setQuickHoursPreset(12)">⏱️ 12 ч</button>
           <button type="button" class="btn-sm" onclick="applyHoursToAllWorkedDays()">↻ Приложи часовете на всички ✓ дни</button>
-          <button type="button" class="btn-sm" onclick="clearDayToOff()">✕ Хиксче за деня</button>
         </div>
 
         <div id="weeklyCalendarContainer"></div>
       </div>
 
       <div class="card">
-        <div class="card-header"><h3 class="card-title">💰 Заплата, Отдели, Наем и Екстра за кола</h3></div>
+        <div class="card-header"><h3 class="card-title">💰 Заплата, Позиции, Наем и Екстра за кола</h3></div>
 
         <div class="check-row">
           <label class="check-label">
@@ -728,7 +777,7 @@
         <div id="shiftsSummaryBox" class="kv-box" style="margin-bottom:10px;"></div>
 
         <div class="card-header" style="margin-bottom:6px;">
-          <h4 class="card-title" style="font-size:13px;">🏭 Разбивка по отдели (автоматично)</h4>
+          <h4 class="card-title" style="font-size:13px;">🏭 Разбивка по позиции / отдели</h4>
         </div>
         <div id="departmentsSummaryBox" class="kv-box" style="margin-bottom:10px;"></div>
 
@@ -767,7 +816,7 @@
           <div class="plan-price">0.00 €</div>
           <ul class="plan-list">
             <li>✓ Пазар, липсва, хладилник и AI</li>
-            <li>✓ Седмичен календар смени + 7.5 ч и отдели</li>
+            <li>✓ Седмичен календар смени + позиции и часове</li>
             <li>✓ Калкулатор, наем, екстра кола и 2050</li>
           </ul>
         </div>
@@ -781,7 +830,7 @@
           <ul class="plan-list">
             <li>✓ Месечен план за двама и повече хора</li>
             <li>✓ Самообучаващ се гласов AI по категории</li>
-            <li>✓ Заработка ноември → декември и отметки</li>
+            <li>✓ Заработка по седмици и отметки</li>
           </ul>
         </div>
         <button type="button" class="btn-primary" onclick="selectPlanForCheckout('PRO-MONTHLY', 3.99)">PRO MONTHLY • 3.99 €</button>
@@ -873,6 +922,51 @@
   </section>
 </main>
 
+<!-- QUICK ADD INCOME/EXPENSE MODAL FROM DASHBOARD -->
+<div id="quickTxModal" style="display:none;position:fixed;inset:0;z-index:220;background:rgba(3,7,18,0.78);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:14px;" onclick="if(event.target===this)closeQuickTxModal()">
+  <div class="card" style="width:100%;max-width:380px;margin:0;border-color:rgba(56,189,248,0.45);">
+    <div class="card-header">
+      <h3 class="card-title" id="quickTxModalTitle">+ Ново движение</h3>
+      <button type="button" class="btn-red" onclick="closeQuickTxModal()">✕</button>
+    </div>
+    <div class="form-grid">
+      <div class="field">
+        <label>Тип</label>
+        <select id="qTxType">
+          <option value="expense">Разход (-)</option>
+          <option value="income">Приход (+)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Сума (CZK)</label>
+        <input type="number" step="0.01" id="qTxAmount" placeholder="500" />
+      </div>
+      <div class="field">
+        <label>Месец</label>
+        <input type="month" id="qTxMonth" />
+      </div>
+      <div class="field">
+        <label>Категория</label>
+        <select id="qTxCat">
+          <option value="Пазар и храна">Пазар и храна</option>
+          <option value="Наем и сметки">Наем и сметки</option>
+          <option value="Екстра за кола">Екстра за кола</option>
+          <option value="Транспорт и кола">Транспорт и кола</option>
+          <option value="Заплата / Смени">Заплата / Смени</option>
+          <option value="Друго">Друго</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label>Описание</label>
+        <input type="text" id="qTxDesc" placeholder="Описание..." />
+      </div>
+      <div class="full">
+        <button type="button" class="btn-green" style="width:100%;" onclick="saveQuickTxModal()">💾 Запиши</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- QUICK EXPENSES & RENT EDIT MODAL (PENCIL) -->
 <div id="editExpensesModal" style="display:none;position:fixed;inset:0;z-index:215;background:rgba(3,7,18,0.78);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:14px;" onclick="if(event.target===this)closeExpensesEditModal()">
   <div class="card" style="width:100%;max-width:410px;margin:0;border-color:rgba(56,189,248,0.45);">
@@ -933,12 +1027,12 @@
         <input type="number" step="0.5" id="modalDayHours" value="7.5" />
       </div>
       <div class="field">
-        <label>Отдел</label>
+        <label>Позиция / Отдел</label>
         <select id="modalDayDept"></select>
       </div>
       <div class="full" style="display:flex;gap:6px;margin-top:4px;">
         <button type="button" class="btn-green" style="flex:1;" onclick="saveModalDayEdit()">💾 Запази деня</button>
-        <button type="button" class="btn-red" onclick="setModalDayOff()">✕ Хикс</button>
+        <button type="button" class="btn-red" onclick="setModalDayOff()">✕ Почивка</button>
       </div>
     </div>
   </div>
@@ -1015,7 +1109,7 @@ function nextMonthStr(ym) {
 }
 
 function daysInMonth(ym) {
-  const [y, m] = (ym || '2026-11').split('-').map(Number);
+  const [y, m] = (ym || '2026-12').split('-').map(Number);
   return new Date(y, m, 0).getDate();
 }
 
@@ -1024,7 +1118,8 @@ let state = {
   currency: 'CZK',
   aiSpeak: true,
   selectedMonth: '2026-12',
-  shiftMonth: '2026-11',
+  shiftMonth: '2026-12',
+  includePrevMonthSalary: true,
   people: ['Венко', 'Еми'],
   activeShiftPerson: 'Венко',
   departments: ['Injection Shop', 'Paint Shop', 'Assembly', 'Headlamp housing', 'Logistics', 'CNC / Производство'],
@@ -1032,6 +1127,7 @@ let state = {
     'Венко': { hours: 7.5, rate: 165, dept: 'Injection Shop' },
     'Еми': { hours: 7.5, rate: 155, dept: 'Assembly' }
   },
+  weekConfigs: {},
   dayEntries: {},
   monthlyExtras: {},
   aiRules: [
@@ -1063,26 +1159,27 @@ let speechRec = null;
 let isListening = false;
 let listenKeepAliveTimer = null;
 let calcExpr = '';
-let forceNextClickOff = false;
 let modalEditDayNum = null;
 let editingTxId = null;
 
 function saveState() {
-  try { localStorage.setItem('shiftpay_pro_v13_state', JSON.stringify(state)); } catch (e) {}
+  try { localStorage.setItem('shiftpay_pro_v14_state', JSON.stringify(state)); } catch (e) {}
 }
 
 function loadState() {
   try {
-    const raw = localStorage.getItem('shiftpay_pro_v13_state') || localStorage.getItem('shiftpay_pro_v12_state') || localStorage.getItem('shiftpay_pro_v11_state');
+    const raw = localStorage.getItem('shiftpay_pro_v14_state') || localStorage.getItem('shiftpay_pro_v13_state') || localStorage.getItem('shiftpay_pro_v12_state');
     if (!raw) return;
     const parsed = JSON.parse(raw);
     const peopleList = Array.isArray(parsed.people) && parsed.people.length ? parsed.people : ['Венко', 'Еми'];
     state = {
       ...state,
       ...parsed,
+      includePrevMonthSalary: parsed.includePrevMonthSalary !== undefined ? !!parsed.includePrevMonthSalary : true,
       people: peopleList,
       departments: Array.isArray(parsed.departments) && parsed.departments.length ? parsed.departments : state.departments,
       shiftConfigs: { ...state.shiftConfigs, ...(parsed.shiftConfigs || {}) },
+      weekConfigs: parsed.weekConfigs || {},
       dayEntries: parsed.dayEntries || {},
       monthlyExtras: parsed.monthlyExtras || {},
       aiRules: Array.isArray(parsed.aiRules) ? parsed.aiRules : state.aiRules,
@@ -1149,12 +1246,18 @@ function switchTab(tabId) {
   if (tabId === 'dashboard') renderCharts();
 }
 
+function toggleSalaryMode(checked) {
+  state.includePrevMonthSalary = !!checked;
+  saveState();
+  renderAll();
+}
+
 function onSelectedMonthChange(val) {
   if (!val) return;
   editingTxId = null;
   state.selectedMonth = val;
-  state.shiftMonth = prevMonthStr(val);
-  document.getElementById('shiftMonthInput').value = state.shiftMonth;
+  state.shiftMonth = val;
+  document.getElementById('shiftMonthInput').value = val;
   document.getElementById('txMonth').value = val;
   saveState();
   renderAll();
@@ -1162,80 +1265,118 @@ function onSelectedMonthChange(val) {
 
 function onShiftMonthChange(val) {
   if (!val) return;
-  state.shiftMonth = val;
-  saveState();
-  renderShifts();
-  renderKpis();
-}
-
-/* INLINE ROW EDITING FOR EXPENSES */
-function startInlineEditTx(id, fromModal = false) {
-  editingTxId = id;
-  if (fromModal) {
-    renderModalExpensesList();
-  } else {
-    renderMovements();
-  }
-}
-
-function cancelInlineEditTx(fromModal = false) {
   editingTxId = null;
-  if (fromModal) {
-    renderModalExpensesList();
-  } else {
-    renderMovements();
-  }
+  state.shiftMonth = val;
+  state.selectedMonth = val;
+  document.getElementById('selectedMonthInput').value = val;
+  document.getElementById('txMonth').value = val;
+  saveState();
+  renderAll();
 }
 
-function saveInlineEditTx(id, fromModal = false) {
+/* INLINE ROW EDITING FOR INCOME & EXPENSES */
+function startInlineEditTx(id, scope = 'mov') {
+  editingTxId = id;
+  if (scope === 'modal') renderModalExpensesList();
+  else if (scope === 'dash') renderDashboardTransactions();
+  else renderMovements();
+}
+
+function cancelInlineEditTx(scope = 'mov') {
+  editingTxId = null;
+  if (scope === 'modal') renderModalExpensesList();
+  else if (scope === 'dash') renderDashboardTransactions();
+  else renderMovements();
+}
+
+function saveInlineEditTx(id, scope = 'mov') {
   const tx = state.movements.find(m => m.id === id);
   if (!tx) return;
-  const prefix = fromModal ? 'm_' : 'row_';
-  const amtEl = document.getElementById(`${prefix}amt_${id}`);
-  const descEl = document.getElementById(`${prefix}desc_${id}`);
-  const catEl = document.getElementById(`${prefix}cat_${id}`);
+  const amtEl = document.getElementById(`${scope}_amt_${id}`);
+  const descEl = document.getElementById(`${scope}_desc_${id}`);
+  const catEl = document.getElementById(`${scope}_cat_${id}`);
   const newAmt = parseFloat(amtEl?.value);
   if (isNaN(newAmt) || newAmt <= 0) {
     showToast('Въведи валидна сума');
     return;
   }
   tx.amount = newAmt;
-  tx.desc = (descEl?.value || tx.cat || 'Разход').trim();
+  tx.desc = (descEl?.value || tx.cat || 'Движение').trim();
   if (catEl && catEl.value) tx.cat = catEl.value;
   editingTxId = null;
   saveState();
   renderAll();
-  if (fromModal) renderModalExpensesList();
+  if (scope === 'modal') renderModalExpensesList();
   showToast('Редът е обновен');
 }
 
-function buildInlineEditHtml(tx, fromModal) {
-  const prefix = fromModal ? 'm_' : 'row_';
+function buildInlineEditHtml(tx, scope) {
   const cats = TX_CATEGORIES.includes(tx.cat) ? TX_CATEGORIES : [tx.cat, ...TX_CATEGORIES];
   return `
     <div class="inline-edit-box">
       <div class="form-grid">
         <div class="field">
           <label>Сума (CZK)</label>
-          <input type="number" step="0.01" id="${prefix}amt_${tx.id}" value="${Number(tx.amount)}" />
+          <input type="number" step="0.01" id="${scope}_amt_${tx.id}" value="${Number(tx.amount)}" />
         </div>
         <div class="field">
           <label>Категория</label>
-          <select id="${prefix}cat_${tx.id}">
+          <select id="${scope}_cat_${tx.id}">
             ${cats.map(c => `<option value="${c}" ${c === tx.cat ? 'selected' : ''}>${c}</option>`).join('')}
           </select>
         </div>
         <div class="field full">
           <label>Описание</label>
-          <input type="text" id="${prefix}desc_${tx.id}" value="${tx.desc.replace(/"/g, '&quot;')}" />
+          <input type="text" id="${scope}_desc_${tx.id}" value="${tx.desc.replace(/"/g, '&quot;')}" />
         </div>
         <div class="full" style="display:flex;gap:6px;">
-          <button type="button" class="btn-green" style="padding:6px 10px;font-size:11px;" onclick="saveInlineEditTx('${tx.id}', ${fromModal})">💾 Запази</button>
-          <button type="button" class="btn-sm" style="padding:6px 10px;font-size:11px;" onclick="cancelInlineEditTx(${fromModal})">Отказ</button>
+          <button type="button" class="btn-green" style="padding:6px 10px;font-size:11px;" onclick="saveInlineEditTx('${tx.id}', '${scope}')">💾 Запази</button>
+          <button type="button" class="btn-sm" style="padding:6px 10px;font-size:11px;" onclick="cancelInlineEditTx('${scope}')">Отказ</button>
         </div>
       </div>
     </div>
   `;
+}
+
+/* QUICK ADD MODAL FROM DASHBOARD */
+function openQuickTxModal(type) {
+  const selMonth = state.selectedMonth || '2026-12';
+  document.getElementById('qTxType').value = type;
+  document.getElementById('quickTxModalTitle').textContent = type === 'income' ? '💰 Добави приход' : '💸 Добави разход';
+  document.getElementById('qTxAmount').value = '';
+  document.getElementById('qTxDesc').value = '';
+  document.getElementById('qTxMonth').value = selMonth;
+  document.getElementById('qTxCat').value = type === 'income' ? 'Заплата / Смени' : 'Пазар и храна';
+  document.getElementById('quickTxModal').style.display = 'flex';
+}
+
+function closeQuickTxModal() {
+  document.getElementById('quickTxModal').style.display = 'none';
+}
+
+function saveQuickTxModal() {
+  const type = document.getElementById('qTxType').value;
+  const amount = parseFloat(document.getElementById('qTxAmount').value) || 0;
+  const month = document.getElementById('qTxMonth').value || state.selectedMonth || '2026-12';
+  const cat = document.getElementById('qTxCat').value;
+  const desc = (document.getElementById('qTxDesc').value || cat).trim();
+  if (amount <= 0) {
+    showToast('Въведи сума');
+    return;
+  }
+  state.movements.unshift({
+    id: 'tx_' + Date.now(),
+    type,
+    amount,
+    cat,
+    desc,
+    month,
+    date: `${month}-04`
+  });
+  saveState();
+  closeQuickTxModal();
+  renderAll();
+  showToast(type === 'income' ? 'Приходът е добавен' : 'Разходът е добавен');
 }
 
 /* QUICK EXPENSES & RENT PENCIL MODAL */
@@ -1247,7 +1388,7 @@ function renderModalExpensesList() {
   box.innerHTML = expList.length
     ? expList.map(tx => {
       if (editingTxId === tx.id) {
-        return buildInlineEditHtml(tx, true);
+        return buildInlineEditHtml(tx, 'modal');
       }
       return `
         <div class="tx-item">
@@ -1257,7 +1398,7 @@ function renderModalExpensesList() {
           </div>
           <div style="display:flex;align-items:center;gap:5px;">
             <strong class="c-red">-${fmtMoney(tx.amount)}</strong>
-            <button type="button" class="pencil-btn" onclick="startInlineEditTx('${tx.id}', true)" title="Редактирай този разход">✏️</button>
+            <button type="button" class="pencil-btn" onclick="startInlineEditTx('${tx.id}', 'modal')" title="Редактирай този разход">✏️</button>
             <button type="button" class="btn-red" onclick="deleteExpenseFromModal('${tx.id}')">✕</button>
           </div>
         </div>
@@ -1280,7 +1421,7 @@ function openExpensesEditModal() {
 function closeExpensesEditModal() {
   editingTxId = null;
   document.getElementById('editExpensesModal').style.display = 'none';
-  renderMovements();
+  renderAll();
 }
 
 function saveExpensesEditModal() {
@@ -1337,6 +1478,93 @@ function ensureMonthPersonEntries(ym, person) {
   return state.dayEntries[ym][person];
 }
 
+function getWeekConfig(ym, person, weekIdx) {
+  const key = `${ym}|${person}|${weekIdx}`;
+  const cfg = state.shiftConfigs[person] || { hours: 7.5, rate: 160, dept: state.departments[0] || 'Injection Shop' };
+  if (!state.weekConfigs[key]) {
+    state.weekConfigs[key] = {
+      dept: cfg.dept || state.departments[0] || 'Injection Shop',
+      hours: Number(cfg.hours || 7.5)
+    };
+  }
+  return state.weekConfigs[key];
+}
+
+function onWeekDeptChange(weekIdx, newDept) {
+  const ym = state.shiftMonth || '2026-12';
+  const p = state.activeShiftPerson === 'ALL' ? state.people[0] : state.activeShiftPerson;
+  const wkCfg = getWeekConfig(ym, p, weekIdx);
+  wkCfg.dept = newDept;
+  const entries = ensureMonthPersonEntries(ym, p);
+  const weeks = getMonthWeeks(ym);
+  const wkDays = weeks[weekIdx] || [];
+  wkDays.forEach(d => {
+    if (entries[d] && entries[d].worked) {
+      entries[d].dept = newDept;
+    }
+  });
+  saveState();
+  renderShifts();
+  renderKpis();
+}
+
+function onWeekHoursChange(weekIdx, newHrsRaw) {
+  const ym = state.shiftMonth || '2026-12';
+  const p = state.activeShiftPerson === 'ALL' ? state.people[0] : state.activeShiftPerson;
+  const wkCfg = getWeekConfig(ym, p, weekIdx);
+  const hrs = Math.max(0.5, parseFloat(newHrsRaw) || 7.5);
+  wkCfg.hours = hrs;
+  const entries = ensureMonthPersonEntries(ym, p);
+  const weeks = getMonthWeeks(ym);
+  const wkDays = weeks[weekIdx] || [];
+  wkDays.forEach(d => {
+    if (entries[d] && entries[d].worked) {
+      entries[d].hours = hrs;
+    }
+  });
+  saveState();
+  renderShifts();
+  renderKpis();
+}
+
+function fillWeekWorkdays(weekIdx, includeWeekends = false) {
+  const ym = state.shiftMonth || '2026-12';
+  const p = state.activeShiftPerson === 'ALL' ? state.people[0] : state.activeShiftPerson;
+  const wkCfg = getWeekConfig(ym, p, weekIdx);
+  const entries = ensureMonthPersonEntries(ym, p);
+  const weeks = getMonthWeeks(ym);
+  const wkDays = weeks[weekIdx] || [];
+  const [y, m] = ym.split('-').map(Number);
+
+  wkDays.forEach(d => {
+    const dow = new Date(y, m - 1, d).getDay();
+    const isWeekend = (dow === 0 || dow === 6);
+    if (includeWeekends || !isWeekend) {
+      entries[d] = { worked: true, hours: Number(wkCfg.hours || 7.5), dept: wkCfg.dept };
+    } else {
+      entries[d] = { worked: false, hours: 0, dept: '' };
+    }
+  });
+  saveState();
+  renderShifts();
+  renderKpis();
+  showToast(`Седмица ${weekIdx + 1}: ${wkCfg.dept} (${wkCfg.hours}ч)`);
+}
+
+function clearWeekDays(weekIdx) {
+  const ym = state.shiftMonth || '2026-12';
+  const p = state.activeShiftPerson === 'ALL' ? state.people[0] : state.activeShiftPerson;
+  const entries = ensureMonthPersonEntries(ym, p);
+  const weeks = getMonthWeeks(ym);
+  const wkDays = weeks[weekIdx] || [];
+  wkDays.forEach(d => {
+    entries[d] = { worked: false, hours: 0, dept: '' };
+  });
+  saveState();
+  renderShifts();
+  renderKpis();
+}
+
 function getExtrasForMonth(ym) {
   if (!state.monthlyExtras[ym]) {
     state.monthlyExtras[ym] = {
@@ -1372,7 +1600,7 @@ function addCustomDepartment() {
   renderDepartmentSelects();
   document.getElementById('defaultShiftDept').value = val;
   updateShiftConfig();
-  showToast(`Отдел: ${val}`);
+  showToast(`Позиция: ${val}`);
 }
 
 function renderPeopleUI() {
@@ -1493,15 +1721,9 @@ function highlightPresetBtn(hrs) {
 }
 
 function setQuickHoursPreset(hrs) {
-  forceNextClickOff = false;
   document.getElementById('defaultShiftHours').value = hrs;
   updateShiftConfig();
-  showToast(`Избрани ${hrs} ч за следващ клик`);
-}
-
-function clearDayToOff() {
-  forceNextClickOff = true;
-  showToast('Следващият клик ще сложи хиксче ✕');
+  showToast(`Избрани ${hrs} ч`);
 }
 
 function updateShiftConfig() {
@@ -1519,14 +1741,13 @@ function updateShiftConfig() {
 }
 
 function applyHoursToAllWorkedDays() {
-  const ym = state.shiftMonth || '2026-11';
+  const ym = state.shiftMonth || '2026-12';
   const p = state.activeShiftPerson === 'ALL' ? state.people[0] : state.activeShiftPerson;
   const cfg = state.shiftConfigs[p] || { hours: 7.5, rate: 160, dept: state.departments[0] };
   const entries = ensureMonthPersonEntries(ym, p);
   Object.keys(entries).forEach(d => {
     if (entries[d] && entries[d].worked) {
       entries[d].hours = Number(cfg.hours || 7.5);
-      entries[d].dept = cfg.dept;
     }
   });
   saveState();
@@ -1535,22 +1756,45 @@ function applyHoursToAllWorkedDays() {
   showToast(`Приложени ${cfg.hours}ч на всички ✓ дни`);
 }
 
+function getMonthWeeks(ym) {
+  const totalDays = daysInMonth(ym);
+  const [y, m] = ym.split('-').map(Number);
+  const weeks = [];
+  let curWeek = [];
+  for (let d = 1; d <= totalDays; d++) {
+    curWeek.push(d);
+    const dow = new Date(y, m - 1, d).getDay();
+    if (dow === 0 || d === totalDays) {
+      weeks.push(curWeek);
+      curWeek = [];
+    }
+  }
+  return weeks;
+}
+
+function findWeekIndexForDay(ym, day) {
+  const weeks = getMonthWeeks(ym);
+  const idx = weeks.findIndex(w => w.includes(day));
+  return idx >= 0 ? idx : 0;
+}
+
+/* FIXED DAY TOGGLE: CLEAN WORK <-> OFF USING THAT WEEK'S POSITION & HOURS */
 function toggleDayEntry(day) {
-  const ym = state.shiftMonth || '2026-11';
+  const ym = state.shiftMonth || '2026-12';
   const p = state.activeShiftPerson === 'ALL' ? state.people[0] : state.activeShiftPerson;
-  const cfg = state.shiftConfigs[p] || { hours: 7.5, rate: 160, dept: state.departments[0] || 'Injection Shop' };
+  const wkIdx = findWeekIndexForDay(ym, day);
+  const wkCfg = getWeekConfig(ym, p, wkIdx);
   const entries = ensureMonthPersonEntries(ym, p);
   const cur = entries[day] || { worked: false, hours: 0, dept: '' };
 
-  if (forceNextClickOff) {
+  if (cur.worked) {
     entries[day] = { worked: false, hours: 0, dept: '' };
-    forceNextClickOff = false;
-  } else if (!cur.worked) {
-    entries[day] = { worked: true, hours: Number(cfg.hours || 7.5), dept: cfg.dept };
-  } else if (Number(cur.hours) !== Number(cfg.hours) || (cur.dept && cur.dept !== cfg.dept)) {
-    entries[day] = { worked: true, hours: Number(cfg.hours || 7.5), dept: cfg.dept };
   } else {
-    entries[day] = { worked: false, hours: 0, dept: '' };
+    entries[day] = {
+      worked: true,
+      hours: Number(wkCfg.hours || 7.5),
+      dept: wkCfg.dept || state.departments[0]
+    };
   }
 
   saveState();
@@ -1560,17 +1804,18 @@ function toggleDayEntry(day) {
 
 function openEditDayModal(day, event) {
   if (event) event.stopPropagation();
-  const ym = state.shiftMonth || '2026-11';
+  const ym = state.shiftMonth || '2026-12';
   const p = state.activeShiftPerson === 'ALL' ? state.people[0] : state.activeShiftPerson;
-  const cfg = state.shiftConfigs[p] || { hours: 7.5, rate: 160, dept: state.departments[0] };
+  const wkIdx = findWeekIndexForDay(ym, day);
+  const wkCfg = getWeekConfig(ym, p, wkIdx);
   const entries = ensureMonthPersonEntries(ym, p);
-  const cur = entries[day] || { worked: false, hours: cfg.hours, dept: cfg.dept };
+  const cur = entries[day] || { worked: false, hours: wkCfg.hours, dept: wkCfg.dept };
   modalEditDayNum = day;
   document.getElementById('editDayModalTitle').textContent = `Ден ${day} (${p} • ${ym})`;
   document.getElementById('modalDayWorked').value = cur.worked ? '1' : '0';
-  document.getElementById('modalDayHours').value = cur.worked ? cur.hours : cfg.hours;
+  document.getElementById('modalDayHours').value = cur.worked ? cur.hours : wkCfg.hours;
   renderDepartmentSelects();
-  document.getElementById('modalDayDept').value = cur.dept || cfg.dept || state.departments[0];
+  document.getElementById('modalDayDept').value = cur.dept || wkCfg.dept || state.departments[0];
   document.getElementById('editDayModal').style.display = 'flex';
 }
 
@@ -1581,7 +1826,7 @@ function closeEditDayModal() {
 
 function saveModalDayEdit() {
   if (!modalEditDayNum) return;
-  const ym = state.shiftMonth || '2026-11';
+  const ym = state.shiftMonth || '2026-12';
   const p = state.activeShiftPerson === 'ALL' ? state.people[0] : state.activeShiftPerson;
   const entries = ensureMonthPersonEntries(ym, p);
   const worked = document.getElementById('modalDayWorked').value === '1';
@@ -1599,30 +1844,16 @@ function setModalDayOff() {
   saveModalDayEdit();
 }
 
-function markWeekDays(dayList, mode) {
-  const ym = state.shiftMonth || '2026-11';
-  const p = state.activeShiftPerson === 'ALL' ? state.people[0] : state.activeShiftPerson;
-  const cfg = state.shiftConfigs[p] || { hours: 7.5, rate: 160, dept: state.departments[0] };
-  const entries = ensureMonthPersonEntries(ym, p);
-  dayList.forEach(d => {
-    entries[d] = mode === 'work'
-      ? { worked: true, hours: Number(cfg.hours || 7.5), dept: cfg.dept }
-      : { worked: false, hours: 0, dept: '' };
-  });
-  saveState();
-  renderShifts();
-  renderKpis();
-}
-
 function markAllMonthDays(mode) {
-  const ym = state.shiftMonth || '2026-11';
+  const ym = state.shiftMonth || '2026-12';
   const p = state.activeShiftPerson === 'ALL' ? state.people[0] : state.activeShiftPerson;
-  const cfg = state.shiftConfigs[p] || { hours: 7.5, rate: 160, dept: state.departments[0] };
   const total = daysInMonth(ym);
   const map = {};
   for (let d = 1; d <= total; d++) {
+    const wkIdx = findWeekIndexForDay(ym, d);
+    const wkCfg = getWeekConfig(ym, p, wkIdx);
     map[d] = mode === 'work'
-      ? { worked: true, hours: Number(cfg.hours || 7.5), dept: cfg.dept }
+      ? { worked: true, hours: Number(wkCfg.hours || 7.5), dept: wkCfg.dept }
       : { worked: false, hours: 0, dept: '' };
   }
   state.dayEntries[ym] = state.dayEntries[ym] || {};
@@ -1630,7 +1861,7 @@ function markAllMonthDays(mode) {
   saveState();
   renderShifts();
   renderKpis();
-  showToast(mode === 'work' ? `${p}: всички дни ✓ (${cfg.hours}ч)` : `${p}: всички дни ✕`);
+  showToast(mode === 'work' ? `${p}: всички дни ✓` : `${p}: всички дни ✕`);
 }
 
 function updateMonthlyExtras() {
@@ -1642,9 +1873,7 @@ function updateMonthlyExtras() {
   ex.carExtraAmount = Math.max(0, parseFloat(document.getElementById('carExtraAmountInput').value) || 0);
   ex.carExtraIsIncome = !!document.getElementById('carExtraIsIncomeCheckbox').checked;
   saveState();
-  renderKpis();
-  renderCharts();
-  renderShifts();
+  renderAll();
 }
 
 function calcPersonMonthEarnings(ym, person) {
@@ -1665,7 +1894,7 @@ function calcPersonMonthEarnings(ym, person) {
       offDays++;
     }
   });
-  const pay = hours * Number(cfg.rate || 0);
+  const pay = Math.round(hours * Number(cfg.rate || 0) * 100) / 100;
   return { person, workDays, offDays, hours: Math.round(hours * 100) / 100, pay, rate: cfg.rate, deptHours };
 }
 
@@ -1674,7 +1903,7 @@ function getAllPeopleMonthEarnings(ym) {
 }
 
 function applyEarnedSalaryToNextMonth() {
-  const sMonth = state.shiftMonth || '2026-11';
+  const sMonth = state.shiftMonth || '2026-12';
   const payMonth = nextMonthStr(sMonth);
   const allStats = getAllPeopleMonthEarnings(sMonth);
   const totalPay = allStats.reduce((a, b) => a + b.pay, 0);
@@ -1695,7 +1924,9 @@ function applyEarnedSalaryToNextMonth() {
   if (existingIdx >= 0) state.movements[existingIdx] = entry;
   else state.movements.unshift(entry);
   state.selectedMonth = payMonth;
+  state.shiftMonth = payMonth;
   document.getElementById('selectedMonthInput').value = payMonth;
+  document.getElementById('shiftMonthInput').value = payMonth;
   document.getElementById('txMonth').value = payMonth;
   saveState();
   renderAll();
@@ -1705,30 +1936,20 @@ function applyEarnedSalaryToNextMonth() {
 }
 
 function renderShifts() {
-  const sMonth = state.shiftMonth || '2026-11';
+  const sMonth = state.shiftMonth || '2026-12';
   const payMonth = nextMonthStr(sMonth);
   const p = state.activeShiftPerson === 'ALL' ? state.people[0] : state.activeShiftPerson;
   const entries = ensureMonthPersonEntries(sMonth, p);
-  const totalDays = daysInMonth(sMonth);
   const [y, m] = sMonth.split('-').map(Number);
   const wkNames = ['Нд', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
-  const cfg = state.shiftConfigs[p] || { hours: 7.5, rate: 160, dept: state.departments[0] };
-
-  const weeks = [];
-  let curWeek = [];
-  for (let d = 1; d <= totalDays; d++) {
-    curWeek.push(d);
-    const dow = new Date(y, m - 1, d).getDay();
-    if (dow === 0 || d === totalDays) {
-      weeks.push(curWeek);
-      curWeek = [];
-    }
-  }
+  const weeks = getMonthWeeks(sMonth);
 
   let weeksHtml = '';
   weeks.forEach((wkDays, idx) => {
+    const wkCfg = getWeekConfig(sMonth, p, idx);
     let wkHrs = 0;
     let wkWork = 0;
+
     const cellsHtml = wkDays.map(d => {
       const it = entries[d] || { worked: false, hours: 0, dept: '' };
       const dow = new Date(y, m - 1, d).getDay();
@@ -1737,25 +1958,33 @@ function renderShifts() {
         wkWork++;
       }
       return `
-        <div class="day-cell ${it.worked ? 'work' : 'off'}" onclick="toggleDayEntry(${d})" ondblclick="openEditDayModal(${d}, event)" title="Клик: отметка | Двоен клик: редакция">
+        <div class="day-cell ${it.worked ? 'work' : 'off'}" onclick="toggleDayEntry(${d})" title="Клик: Вкл/Изкл работен ден">
           <div class="day-wk">${wkNames[dow]}</div>
           <div class="day-num">${d}</div>
           <div class="day-mark">${it.worked ? '✓' : '✕'}</div>
-          <div class="day-hrs">${it.worked ? it.hours + 'ч' : '✕'}</div>
+          <div class="day-hrs">${it.worked ? it.hours + 'ч' : 'Почивка'}</div>
           <div class="day-dept">${it.worked ? (it.dept || '') : ''}</div>
+          <button type="button" class="day-edit-mini" onclick="openEditDayModal(${d}, event)" title="Редактирай деня">✏️</button>
         </div>
       `;
     }).join('');
 
-    const dayListJson = JSON.stringify(wkDays);
+    const deptOptionsHtml = state.departments.map(dp => `<option value="${dp}" ${dp === wkCfg.dept ? 'selected' : ''}>${dp}</option>`).join('');
+
     weeksHtml += `
       <div class="week-block">
         <div class="week-header">
-          <span>Седмица ${idx + 1} (дни ${wkDays[0]}–${wkDays[wkDays.length - 1]}) • <span class="c-blue">${Math.round(wkHrs * 100) / 100}ч</span> (${wkWork}д)</span>
-          <span style="display:flex;gap:4px;">
-            <button type="button" class="btn-sm" style="padding:3px 7px;font-size:10px;" onclick='markWeekDays(${dayListJson},"work")'>✓ ${cfg.hours}ч</button>
-            <button type="button" class="btn-sm" style="padding:3px 7px;font-size:10px;" onclick='markWeekDays(${dayListJson},"off")'>✕</button>
-          </span>
+          <span>Седмица ${idx + 1} (дни ${wkDays[0]}–${wkDays[wkDays.length - 1]})</span>
+          <span class="c-blue">${Math.round(wkHrs * 100) / 100}ч • ${wkWork} дни</span>
+        </div>
+        <div class="week-controls">
+          <span style="font-size:11px;color:var(--muted);font-weight:700;">Позиция:</span>
+          <select onchange="onWeekDeptChange(${idx}, this.value)">${deptOptionsHtml}</select>
+          <span style="font-size:11px;color:var(--muted);font-weight:700;">Часове:</span>
+          <input type="number" step="0.5" value="${wkCfg.hours}" onchange="onWeekHoursChange(${idx}, this.value)" />
+          <button type="button" class="btn-sm" style="padding:4px 8px;font-size:11px;background:rgba(16,185,129,0.18);border-color:rgba(16,185,129,0.45);color:#6ee7b7;" onclick="fillWeekWorkdays(${idx}, false)">✓ Пн–Пт</button>
+          <button type="button" class="btn-sm" style="padding:4px 7px;font-size:11px;" onclick="fillWeekWorkdays(${idx}, true)" title="Всички 7 дни">✓ 7д</button>
+          <button type="button" class="btn-red" style="padding:4px 7px;font-size:11px;" onclick="clearWeekDays(${idx})" title="Изчисти седмицата">✕</button>
         </div>
         <div class="days-grid">${cellsHtml}</div>
       </div>
@@ -1791,21 +2020,24 @@ function renderShifts() {
   const deptEntries = Object.entries(combinedDept).filter(([, h]) => h > 0);
   document.getElementById('departmentsSummaryBox').innerHTML = deptEntries.length
     ? deptEntries.map(([dp, hrs]) => `<div>• <strong>${dp}:</strong> <span class="c-blue">${Math.round(hrs * 100) / 100}ч</span></div>`).join('')
-    : '<div class="hint">Няма отбелязани часове по отдели за избрания месец.</div>';
+    : '<div class="hint">Няма отбелязани часове по позиции за избрания месец.</div>';
 }
 
 function getMonthTotals(selMonth) {
-  const prevM = prevMonthStr(selMonth);
-  document.getElementById('payCycleBadge').textContent = `Заработка от ${prevM} → Взема се ${selMonth}`;
+  const sourceShiftMonth = state.includePrevMonthSalary ? prevMonthStr(selMonth) : selMonth;
+  const payTargetMonth = nextMonthStr(selMonth);
+  document.getElementById('payCycleBadge').textContent = state.includePrevMonthSalary
+    ? `Заработка от ${sourceShiftMonth} → Взема се в ${selMonth}`
+    : `Смени и бюджет за ${selMonth} (заплата ${payTargetMonth})`;
 
-  const allPrev = getAllPeopleMonthEarnings(prevM);
-  const prevShiftPay = allPrev.reduce((a, b) => a + b.pay, 0);
-  const hasExplicitShiftIncomeInSel = state.movements.some(m => m.month === selMonth && m.autoShiftMonth === prevM);
+  const allShiftStats = getAllPeopleMonthEarnings(sourceShiftMonth);
+  const shiftPay = allShiftStats.reduce((a, b) => a + b.pay, 0);
+  const hasExplicitShiftIncomeInSel = state.movements.some(m => m.month === selMonth && m.autoShiftMonth === sourceShiftMonth);
 
   const monthMovs = state.movements.filter(m => (m.month || (m.date || '').slice(0, 7)) === selMonth);
   let inc = monthMovs.filter(m => m.type === 'income').reduce((a, b) => a + Number(b.amount || 0), 0);
   if (!hasExplicitShiftIncomeInSel) {
-    inc += prevShiftPay;
+    inc += shiftPay;
   }
 
   let exp = monthMovs.filter(m => m.type === 'expense').reduce((a, b) => a + Number(b.amount || 0), 0);
@@ -1816,27 +2048,148 @@ function getMonthTotals(selMonth) {
     else exp += Number(ex.carExtraAmount || 0);
   }
 
+  const currentMonthShiftStats = getAllPeopleMonthEarnings(selMonth);
+
   return {
     inc,
     exp,
     bal: inc - exp,
-    prevM,
-    prevShiftPay,
-    workDays: allPrev.reduce((a, b) => a + b.workDays, 0),
-    hours: Math.round(allPrev.reduce((a, b) => a + b.hours, 0) * 100) / 100
+    sourceShiftMonth,
+    shiftPay,
+    hasExplicitShiftIncomeInSel,
+    workDays: currentMonthShiftStats.reduce((a, b) => a + b.workDays, 0),
+    hours: Math.round(currentMonthShiftStats.reduce((a, b) => a + b.hours, 0) * 100) / 100
   };
+}
+
+function renderDashboardTransactions() {
+  const selMonth = state.selectedMonth || '2026-12';
+  document.getElementById('dashIncMonthTag').textContent = selMonth;
+  document.getElementById('dashExpMonthTag').textContent = selMonth;
+
+  const t = getMonthTotals(selMonth);
+  const ex = getExtrasForMonth(selMonth);
+  const monthMovs = state.movements.filter(m => (m.month || (m.date || '').slice(0, 7)) === selMonth);
+
+  const incItems = monthMovs.filter(m => m.type === 'income');
+  let incHtml = '';
+  if (!t.hasExplicitShiftIncomeInSel && t.shiftPay > 0) {
+    incHtml += `
+      <div class="tx-item">
+        <div class="tx-left">
+          <span class="badge badge-blue">⏱️</span>
+          <div>
+            <div class="tx-name">Заработка смени (${t.sourceShiftMonth})</div>
+            <div class="tx-meta">Автоматично изчислена от графика</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:5px;">
+          <strong class="c-green">+${fmtMoney(t.shiftPay)}</strong>
+          <button type="button" class="pencil-btn" onclick="switchTab('shifts')" title="Редактирай смените">✏️</button>
+        </div>
+      </div>
+    `;
+  }
+  if (ex.carExtra && ex.carExtraIsIncome && ex.carExtraAmount > 0) {
+    incHtml += `
+      <div class="tx-item">
+        <div class="tx-left">
+          <span class="badge badge-green">+</span>
+          <div>
+            <div class="tx-name">Екстра за кола (бонус)</div>
+            <div class="tx-meta">Месечна отметка</div>
+          </div>
+        </div>
+        <strong class="c-green">+${fmtMoney(ex.carExtraAmount)}</strong>
+      </div>
+    `;
+  }
+  incHtml += incItems.map(tx => {
+    if (editingTxId === tx.id) return buildInlineEditHtml(tx, 'dash');
+    return `
+      <div class="tx-item">
+        <div class="tx-left">
+          <span class="badge badge-green">+</span>
+          <div>
+            <div class="tx-name">${tx.desc}</div>
+            <div class="tx-meta">${tx.cat}</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:5px;">
+          <strong class="c-green">+${fmtMoney(tx.amount)}</strong>
+          <button type="button" class="pencil-btn" onclick="startInlineEditTx('${tx.id}', 'dash')" title="Редактирай">✏️</button>
+          <button type="button" class="btn-red" onclick="deleteMovement('${tx.id}')">✕</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+  document.getElementById('dashboardIncomeList').innerHTML = incHtml || `<div class="hint">Няма приходи за ${selMonth}.</div>`;
+
+  const expItems = monthMovs.filter(m => m.type === 'expense');
+  let expHtml = '';
+  if (ex.rentPaid && ex.rentAmount > 0) {
+    expHtml += `
+      <div class="tx-item">
+        <div class="tx-left">
+          <span class="badge badge-amber">🏠</span>
+          <div>
+            <div class="tx-name">Наем (${selMonth})</div>
+            <div class="tx-meta">Платен наем</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:5px;">
+          <strong class="c-red">-${fmtMoney(ex.rentAmount)}</strong>
+          <button type="button" class="pencil-btn" onclick="openExpensesEditModal()" title="Коригирай наема">✏️</button>
+        </div>
+      </div>
+    `;
+  }
+  if (ex.carExtra && !ex.carExtraIsIncome && ex.carExtraAmount > 0) {
+    expHtml += `
+      <div class="tx-item">
+        <div class="tx-left">
+          <span class="badge badge-red">🚗</span>
+          <div>
+            <div class="tx-name">Екстра за кола</div>
+            <div class="tx-meta">Месечен разход</div>
+          </div>
+        </div>
+        <strong class="c-red">-${fmtMoney(ex.carExtraAmount)}</strong>
+      </div>
+    `;
+  }
+  expHtml += expItems.map(tx => {
+    if (editingTxId === tx.id) return buildInlineEditHtml(tx, 'dash');
+    return `
+      <div class="tx-item">
+        <div class="tx-left">
+          <span class="badge badge-red">-</span>
+          <div>
+            <div class="tx-name">${tx.desc}</div>
+            <div class="tx-meta">${tx.cat}</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:5px;">
+          <strong class="c-red">-${fmtMoney(tx.amount)}</strong>
+          <button type="button" class="pencil-btn" onclick="startInlineEditTx('${tx.id}', 'dash')" title="Редактирай разхода">✏️</button>
+          <button type="button" class="btn-red" onclick="deleteMovement('${tx.id}')">✕</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+  document.getElementById('dashboardExpenseList').innerHTML = expHtml || `<div class="hint">Няма разходи за ${selMonth}.</div>`;
 }
 
 function renderKpis() {
   const selMonth = state.selectedMonth || '2026-12';
   const t = getMonthTotals(selMonth);
   document.getElementById('kpiIncome').textContent = fmtMoney(t.inc);
-  document.getElementById('kpiIncomeSub').textContent = `Вкл. заработка ${t.prevM}: ${fmtMoney(t.prevShiftPay)}`;
+  document.getElementById('kpiIncomeSub').textContent = `Вкл. смени ${t.sourceShiftMonth}: ${fmtMoney(t.shiftPay)}`;
   document.getElementById('kpiExpense').textContent = fmtMoney(t.exp);
   document.getElementById('kpiExpenseSub').textContent = `Разходи за ${selMonth}`;
   document.getElementById('kpiBalance').textContent = fmtMoney(t.bal);
   document.getElementById('kpiShifts').textContent = `${t.workDays} дни • ${t.hours}ч`;
-  document.getElementById('kpiShiftsSub').textContent = `Смени за ${t.prevM} (заплата ${selMonth})`;
+  document.getElementById('kpiShiftsSub').textContent = `Отработени в ${selMonth}`;
 }
 
 function speakText(text) {
@@ -1995,7 +2348,7 @@ function processAiCommand(text) {
     const ex = getExtrasForMonth(selMonth);
     ex.rentPaid = true;
     if (numVal > 0) ex.rentAmount = numVal;
-    saveState(); renderShifts(); renderKpis(); renderCharts();
+    saveState(); renderAll();
     speakText(`Отбелязах, че наемът за ${selMonth} е платен (${fmtMoney(ex.rentAmount)}).`);
     return;
   }
@@ -2005,7 +2358,7 @@ function processAiCommand(text) {
     ex.carExtra = true;
     ex.carExtraAmount = numVal;
     ex.carExtraIsIncome = low.includes('взех') || low.includes('бонус') || low.includes('приход');
-    saveState(); renderShifts(); renderKpis(); renderCharts();
+    saveState(); renderAll();
     speakText(`Записах екстра за кола ${fmtMoney(numVal)} за ${selMonth}.`);
     return;
   }
@@ -2040,18 +2393,18 @@ function processAiCommand(text) {
   if (low.includes('не работи') || low.includes('почивка') || low.includes('хикс')) {
     const day = numVal >= 1 && numVal <= 31 ? Math.floor(numVal) : new Date().getDate();
     const person = detectPersonFromText(low);
-    const ym = state.shiftMonth || '2026-11';
+    const ym = state.shiftMonth || '2026-12';
     const entries = ensureMonthPersonEntries(ym, person);
     entries[day] = { worked: false, hours: 0, dept: '' };
     setActiveShiftPerson(person);
-    saveState(); renderShifts(); renderKpis(); switchTab('shifts');
-    speakText(`Отбелязах ${day}-ти ден за ${person} като неработен с хиксче.`);
+    saveState(); renderAll(); switchTab('shifts');
+    speakText(`Отбелязах ${day}-ти ден за ${person} като неработен.`);
     return;
   }
 
   if (low.includes('смяна') || low.includes('работи') || state.people.some(p => low.includes(p.toLowerCase()))) {
     const person = detectPersonFromText(low);
-    const ym = state.shiftMonth || '2026-11';
+    const ym = state.shiftMonth || '2026-12';
     const entries = ensureMonthPersonEntries(ym, person);
     const cfg = state.shiftConfigs[person] || { hours: 7.5, rate: 160, dept: state.departments[0] };
     if (numVal > 0 && numVal <= 24 && !low.includes('ден')) {
@@ -2059,12 +2412,14 @@ function processAiCommand(text) {
       state.shiftConfigs[person] = cfg;
     }
     if (numVal >= 1 && numVal <= 31 && low.includes('ден')) {
-      entries[Math.floor(numVal)] = { worked: true, hours: Number(cfg.hours || 7.5), dept: cfg.dept };
+      const dNum = Math.floor(numVal);
+      const wkCfg = getWeekConfig(ym, person, findWeekIndexForDay(ym, dNum));
+      entries[dNum] = { worked: true, hours: Number(wkCfg.hours || cfg.hours || 7.5), dept: wkCfg.dept };
     }
     setActiveShiftPerson(person);
     syncShiftInputsFromPerson();
-    saveState(); renderShifts(); renderKpis(); switchTab('shifts');
-    speakText(`Обнових смените за ${person} (${cfg.hours} часа) в месец ${ym}.`);
+    saveState(); renderAll(); switchTab('shifts');
+    speakText(`Обнових смените за ${person} в месец ${ym}.`);
     return;
   }
 
@@ -2079,7 +2434,7 @@ function processAiCommand(text) {
       month: selMonth,
       date: `${selMonth}-04`
     });
-    saveState(); renderMovements(); renderKpis(); renderCharts();
+    saveState(); renderAll();
     speakText(`По наученото правило записах ${fmtMoney(numVal)} за ${selMonth}.`);
     return;
   }
@@ -2096,7 +2451,7 @@ function processAiCommand(text) {
       month: selMonth,
       date: `${selMonth}-04`
     });
-    saveState(); renderMovements(); renderKpis(); renderCharts(); switchTab('movements');
+    saveState(); renderAll();
     speakText(`Записах ${isIncome ? 'приход' : 'разход'} ${fmtMoney(numVal)} за ${selMonth}.`);
     return;
   }
@@ -2212,12 +2567,9 @@ function renderMovements() {
     return;
   }
   box.innerHTML = items.map(tx => {
-    if (tx.type === 'expense' && editingTxId === tx.id) {
-      return buildInlineEditHtml(tx, false);
+    if (editingTxId === tx.id) {
+      return buildInlineEditHtml(tx, 'mov');
     }
-    const editBtnHtml = tx.type === 'expense'
-      ? `<button type="button" class="pencil-btn" onclick="startInlineEditTx('${tx.id}', false)" title="Редактирай разхода">✏️</button>`
-      : '';
     return `
       <div class="tx-item">
         <div class="tx-left">
@@ -2229,7 +2581,7 @@ function renderMovements() {
         </div>
         <div style="display:flex;align-items:center;gap:5px;">
           <strong class="${tx.type === 'income' ? 'c-green' : 'c-red'}">${tx.type === 'income' ? '+' : '-'}${fmtMoney(tx.amount)}</strong>
-          ${editBtnHtml}
+          <button type="button" class="pencil-btn" onclick="startInlineEditTx('${tx.id}', 'mov')" title="Редактирай">✏️</button>
           <button type="button" class="btn-red" onclick="deleteMovement('${tx.id}')">✕</button>
         </div>
       </div>
@@ -2393,6 +2745,7 @@ function renderAll() {
   renderDepartmentSelects();
   renderPeopleUI();
   renderKpis();
+  renderDashboardTransactions();
   renderLists();
   renderMovements();
   renderShifts();
@@ -2406,8 +2759,9 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('currencySelect').value = state.currency || 'CZK';
   document.getElementById('aiSpeakToggleBtn').textContent = state.aiSpeak ? '🔊' : '🔇';
   document.getElementById('selectedMonthInput').value = state.selectedMonth || '2026-12';
-  document.getElementById('shiftMonthInput').value = state.shiftMonth || '2026-11';
+  document.getElementById('shiftMonthInput').value = state.shiftMonth || state.selectedMonth || '2026-12';
   document.getElementById('txMonth').value = state.selectedMonth || '2026-12';
+  document.getElementById('includePrevMonthSalaryChk').checked = !!state.includePrevMonthSalary;
   renderDepartmentSelects();
   renderPeopleUI();
   syncShiftInputsFromPerson();

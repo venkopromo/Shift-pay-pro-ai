@@ -1,7 +1,7 @@
 {
   "name": "ShiftPay Pro",
   "short_name": "ShiftPay Pro",
-  "description": "ShiftPay Pro — Inline row pencil edit for expenses, single payment tab, people, shifts & self-learning AI.",
+  "description": "ShiftPay Pro — Weekly department & hours selector, dashboard income/expenses, people & self-learning AI.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
