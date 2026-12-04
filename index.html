@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0b0f19" />
   <link rel="manifest" href="manifest.json" />
-  <title>ShiftPay Pro v21 • AES-256 Encrypted</title>
+  <title>ShiftPay Pro v22 • AES-256 Encrypted</title>
   <style>
     :root {
       --bg: #090d16;
@@ -93,7 +93,7 @@
     .brand-title { font-size: 18.5px; font-weight: 800; letter-spacing: -0.3px; }
     .brand-sub { font-size: 11px; color: var(--muted); }
 
-    /* TOP NORMAL-SIZED SUMMARY STRIP (NO FORCED JUMP TO ANOTHER TAB) */
+    /* TOP NORMAL-SIZED SUMMARY STRIP */
     .top-summary-strip {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -641,7 +641,7 @@
 <div class="lock-screen" id="lockScreen">
   <div class="lock-card">
     <div class="lock-shield">🔐</div>
-    <h2 style="margin:0 0 6px;font-size:20px;">ShiftPay Pro <span style="color:#34d399;">v21</span></h2>
+    <h2 style="margin:0 0 6px;font-size:20px;">ShiftPay Pro <span style="color:#34d399;">v22</span></h2>
     <p id="lockDesc" style="font-size:12.5px;color:var(--muted);margin:0 0 14px;">
       Данните се криптират локално с <b>AES-256-GCM</b> + PBKDF2 SHA-256.
     </p>
@@ -667,8 +667,8 @@
     <div class="brand">
       <div class="brand-logo">⚡</div>
       <div>
-        <div class="brand-title">ShiftPay Pro <span style="font-size:11px;color:#34d399;">v21 • AES-256</span></div>
-        <div class="brand-sub">Аванс 1 500 Kč • Смяна + къде е работено по седмица • Графики и прогноза</div>
+        <div class="brand-title">ShiftPay Pro <span style="font-size:11px;color:#34d399;">v22 • AES-256</span></div>
+        <div class="brand-sub">Аванс 1 500 Kč • Смяна и отдел по седмица • Графики и прогноза</div>
       </div>
     </div>
     <div style="display:flex;gap:6px;">
@@ -681,7 +681,7 @@
     </div>
   </div>
 
-  <!-- TOP NORMAL SUMMARY STRIP (NO AUTO-REDIRECT ON CLICK) -->
+  <!-- TOP NORMAL SUMMARY STRIP -->
   <div class="top-summary-strip" id="topSummaryStrip"></div>
 
   <div class="controls-row">
@@ -692,7 +692,7 @@
     <button class="icon-btn-top" id="btnOpenVaultModal">🛡️ Архив</button>
   </div>
 
-  <!-- MAIN NAVIGATION TABS (CLICKING A TAB STAYS ONLY ON THAT TAB) -->
+  <!-- MAIN NAVIGATION TABS -->
   <div class="nav-tabs" id="navTabs">
     <button type="button" class="nav-tab active" data-tab="shifts">📅<span class="lbl">Смени</span></button>
     <button type="button" class="nav-tab" data-tab="money">💸<span class="lbl">Движения</span></button>
@@ -715,10 +715,10 @@
   <!-- TAB 1: SHIFTS -->
   <div id="tab-shifts" class="tab-pane">
     <div class="card">
-      <div class="card-title"><span>👥 Хора, месторабота, НЕТО ставка и Екстра за кола (на месец)</span></div>
+      <div class="card-title"><span>👥 Хора, фирма, НЕТО ставка и Екстра за кола (на месец)</span></div>
       <div class="grid-2" style="margin-bottom:8px;">
         <div class="field"><label>Име</label><input type="text" id="inpPersonName" placeholder="Венко / Еми" /></div>
-        <div class="field"><label>Къде работи (по подразбиране)</label><input type="text" id="inpPersonWorkplace" placeholder="Plakor Czech s.r.o." /></div>
+        <div class="field"><label>Фирма / Обект</label><input type="text" id="inpPersonWorkplace" placeholder="Plakor Czech s.r.o." /></div>
       </div>
       <div class="grid-2" style="margin-bottom:8px;">
         <div class="field"><label>Нето ставка (CZK/ч)</label><input type="number" id="inpPersonRate" value="165" step="0.5" /></div>
@@ -726,7 +726,7 @@
       </div>
       <div class="grid-2" style="margin-bottom:10px;">
         <div class="field"><label>🚗 Екстра за кола (CZK / месец на човек)</label><input type="number" id="inpPersonCarBonus" value="1000" step="50" /></div>
-        <div class="field"><label>Звено / Отдел</label><input type="text" id="inpPersonDept" value="Injection Shop" /></div>
+        <div class="field"><label>Отдел по подразбиране</label><input type="text" id="inpPersonDept" value="Injection Shop" /></div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button type="button" class="btn btn-green" id="btnSavePerson">+ Добави / Запази</button>
@@ -736,7 +736,7 @@
     </div>
 
     <div class="card">
-      <div class="card-title"><span>📅 График по седмици, смяна и къде е работено</span></div>
+      <div class="card-title"><span>📅 График по седмици, смяна и отдел</span></div>
 
       <div class="ym-selector-bar">
         <div class="field">
@@ -899,7 +899,7 @@
     </div>
   </div>
 
-  <!-- TAB 5: FORECAST & OVERVIEW (NO UNEXPECTED TAB JUMPS) -->
+  <!-- TAB 5: FORECAST & OVERVIEW -->
   <div id="tab-forecast" class="tab-pane hidden">
     <div class="card">
       <div class="card-title"><span>🏠 Главна страница: Приходи, Похарчено, Спестени и Графика</span></div>
@@ -915,12 +915,8 @@
         </div>
       </div>
 
-      <!-- CLEAR 4-CARD OVERVIEW: ПРИХОДИ / ПОХАРЧЕНО / СПЕСТЕНИ / ОСТАТЪК -->
       <div class="kpi-grid" id="overviewFourCards"></div>
-
-      <!-- PER PERSON SUMMARY (CLICK ONLY EXPANDS DETAILS IN PLACE, NEVER SWITCHES TAB) -->
       <div id="interactivePeopleBreakdown"></div>
-
       <div class="summary-box" id="householdBudgetCard" style="margin-bottom:12px;"></div>
 
       <div style="background:#0a0f1c;border:1px solid var(--border);border-radius:12px;padding:10px;margin-bottom:8px;">
@@ -1008,7 +1004,7 @@
   </div>
 </div>
 
-<!-- EDIT DAY MODAL (INCLUDING WHERE WORKED) -->
+<!-- EDIT DAY MODAL -->
 <div class="modal-backdrop" id="editDayModal">
   <div class="modal-card">
     <div class="card-title">
@@ -1035,11 +1031,11 @@
     </div>
     <div class="grid-2" style="margin-bottom:8px;">
       <div class="field"><label>Часове</label><input type="number" id="editDayHours" step="0.5" /></div>
-      <div class="field"><label>Звено / Отдел</label><input type="text" id="editDayDept" /></div>
+      <div class="field"><label>Отдел</label><input type="text" id="editDayDept" placeholder="Injection Shop / Paint Shop / Assembly" /></div>
     </div>
     <div class="field" style="margin-bottom:10px;">
-      <label>Къде е работено (обект / фирма)</label>
-      <input type="text" id="editDayPlace" placeholder="Plakor Czech s.r.o. / Mošnov" />
+      <label>Фирма / Обект</label>
+      <input type="text" id="editDayPlace" placeholder="Plakor Czech s.r.o." />
     </div>
     <div style="display:flex;gap:8px;">
       <button type="button" class="btn btn-green" style="flex:1;" id="btnSaveDayShift">✓ Запази</button>
@@ -1069,7 +1065,7 @@
 (function() {
   "use strict";
 
-  const VAULT_KEY = "shiftpay_pro_v21_vault";
+  const VAULT_KEY = "shiftpay_pro_v22_vault";
   const EUR_RATE = 25.2;
   const DEFAULT_ADVANCE = 1500;
   let activePassword = null;
@@ -1124,6 +1120,7 @@
     const existing = state.weekConfigs[k] || {};
     return {
       shift: existing.shift || "1",
+      dept: existing.dept || person.dept || "Injection Shop",
       place: existing.place || person.workplace || "Plakor Czech s.r.o.",
       advTaken: !!existing.advTaken,
       advAmount: existing.advAmount !== undefined ? Number(existing.advAmount) : DEFAULT_ADVANCE
@@ -1145,7 +1142,7 @@
     const iv = crypto.getRandomValues(new Uint8Array(12));
     const key = await deriveKey(pass, salt);
     const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, enc.encode(JSON.stringify(obj)));
-    return JSON.stringify({ v: 21, alg: "AES-256-GCM", salt: b64e(salt), iv: b64e(iv), data: b64e(ct) });
+    return JSON.stringify({ v: 22, alg: "AES-256-GCM", salt: b64e(salt), iv: b64e(iv), data: b64e(ct) });
   }
 
   async function decryptObj(str, pass) {
@@ -1311,7 +1308,7 @@
       <div class="person-row ${p.id === state.editingPersonId ? "editing" : ""}" data-ed-p="${p.id}">
         <div>
           <div style="font-weight:800;font-size:13.5px;">${escapeHtml(p.name)} <span style="color:#34d399;">(${p.rate} Kč/ч)</span> <span style="color:#fbbf24;font-size:12px;">• 🚗 +${Number(p.carBonusMonthly ?? 1000)} Kč/мес.</span></div>
-          <div style="font-size:11.5px;color:var(--muted);">🏭 ${escapeHtml(p.workplace)} • ${escapeHtml(p.dept)} • ${p.hours}ч</div>
+          <div style="font-size:11.5px;color:var(--muted);">🏭 ${escapeHtml(p.workplace)} • 🧩 ${escapeHtml(p.dept)} • ${p.hours}ч</div>
         </div>
         <div style="display:flex;gap:5px;">
           <button type="button" class="circle-btn" data-ed-p="${p.id}">✏️</button>
@@ -1353,7 +1350,7 @@
     const rate = parseFloat(document.getElementById("inpPersonRate").value) || 160;
     const hours = parseFloat(document.getElementById("inpPersonHours").value) || 7.5;
     const carBonusMonthly = parseFloat(document.getElementById("inpPersonCarBonus").value) ?? 1000;
-    const dept = document.getElementById("inpPersonDept").value.trim() || "Производство";
+    const dept = document.getElementById("inpPersonDept").value.trim() || "Injection Shop";
     if (!name) return;
     if (state.editingPersonId) {
       const idx = state.people.findIndex(p => p.id === state.editingPersonId);
@@ -1525,7 +1522,7 @@
             </div>
           </div>
 
-          <!-- PER-WEEK SHIFT + WHERE WORKED SELECTORS + 1500 ADVANCE -->
+          <!-- PER-WEEK SHIFT + DEPARTMENT SELECTORS + 1500 ADVANCE -->
           <div class="week-controls-box">
             <div class="week-select-row">
               <div class="w-mini-field">
@@ -1537,8 +1534,8 @@
                 </select>
               </div>
               <div class="w-mini-field">
-                <label>🏭 Къде е работено (седмица ${wIdx + 1})</label>
-                <input type="text" data-wk-place-inp="${wIdx}" value="${escapeHtml(wcfg.place)}" placeholder="Фирма / обект..." />
+                <label>🧩 Отдел за седмица ${wIdx + 1}</label>
+                <input type="text" data-wk-dept-inp="${wIdx}" value="${escapeHtml(wcfg.dept)}" placeholder="Отдел..." />
               </div>
             </div>
 
@@ -1566,8 +1563,8 @@
               const checkSymbol = isOk ? "✓" : (isOff ? "✕" : "");
               const sc = it.rec ? (it.rec.shift || wcfg.shift) : wcfg.shift;
               const h = it.rec ? (it.rec.hours || person.hours) : person.hours;
-              const place = it.rec ? (it.rec.place || wcfg.place) : wcfg.place;
-              const dept = it.rec ? (it.rec.dept || person.dept) : person.dept;
+              const dept = it.rec ? (it.rec.dept || wcfg.dept) : wcfg.dept;
+              const place = it.rec ? (it.rec.place || person.workplace) : person.workplace;
 
               return `
                 <div class="day-row-card ${cls}" data-day="${it.dateStr}" data-widx="${wIdx}">
@@ -1575,7 +1572,7 @@
                     <span class="day-checkbox">${checkSymbol}</span>
                     <div>
                       <div class="day-row-title">${it.d}.${String(m).padStart(2, "0")} (${dayNames[it.dow]}) • ${shiftLbl(sc)}</div>
-                      <div class="day-row-sub">🏭 ${escapeHtml(place)} • ${escapeHtml(dept)} (${h}ч)</div>
+                      <div class="day-row-sub">🧩 ${escapeHtml(dept)} • 🏭 ${escapeHtml(place)} (${h}ч)</div>
                     </div>
                   </div>
                   <div class="day-row-right">
@@ -1628,15 +1625,15 @@
       return;
     }
 
-    const placeInp = e.target.closest("[data-wk-place-inp]");
-    if (placeInp) {
-      const wIdx = Number(placeInp.dataset.wkPlaceInp);
+    const deptInp = e.target.closest("[data-wk-dept-inp]");
+    if (deptInp) {
+      const wIdx = Number(deptInp.dataset.wkDeptInp);
       const k = `${person.id}|${ymStr}|w${wIdx}`;
       const cur = getWeekConfig(person, ymStr, wIdx);
-      cur.place = placeInp.value.trim() || person.workplace;
+      cur.dept = deptInp.value.trim() || person.dept;
       state.weekConfigs[k] = cur;
       (window._wks[wIdx] || []).forEach(it => {
-        if (state.shifts[it.key] && state.shifts[it.key].status === "ok") state.shifts[it.key].place = cur.place;
+        if (state.shifts[it.key] && state.shifts[it.key].status === "ok") state.shifts[it.key].dept = cur.dept;
       });
       saveEncryptedVault();
       renderAll();
@@ -1656,7 +1653,7 @@
   });
 
   document.getElementById("weeklyShiftsContainer").addEventListener("click", e => {
-    if (e.target.closest("[data-adv-amt]") || e.target.closest("[data-wk-place-inp]") || e.target.closest("[data-wk-shift-sel]")) {
+    if (e.target.closest("[data-adv-amt]") || e.target.closest("[data-wk-dept-inp]") || e.target.closest("[data-wk-shift-sel]")) {
       e.stopPropagation();
       return;
     }
@@ -1683,7 +1680,7 @@
       const idx = Number(fw.dataset.fillWk);
       const wcfg = getWeekConfig(person, ymStr, idx);
       (window._wks[idx] || []).forEach(it => {
-        if (it.isWk) state.shifts[it.key] = { status: "ok", shift: wcfg.shift, place: wcfg.place, hours: person.hours, dept: person.dept };
+        if (it.isWk) state.shifts[it.key] = { status: "ok", shift: wcfg.shift, dept: wcfg.dept, hours: person.hours, place: person.workplace };
       });
       saveEncryptedVault();
       renderAll();
@@ -1715,8 +1712,8 @@
       document.getElementById("editDayStatus").value = rec.status || "ok";
       document.getElementById("editDayShift").value = rec.shift || wcfg.shift;
       document.getElementById("editDayHours").value = rec.hours || person.hours;
-      document.getElementById("editDayDept").value = rec.dept || person.dept;
-      document.getElementById("editDayPlace").value = rec.place || wcfg.place;
+      document.getElementById("editDayDept").value = rec.dept || wcfg.dept;
+      document.getElementById("editDayPlace").value = rec.place || person.workplace;
       document.getElementById("editDayModal").classList.add("open");
       return;
     }
@@ -1733,9 +1730,9 @@
         state.shifts[key] = {
           status: "ok",
           shift: wcfg.shift,
-          place: prev.place || wcfg.place,
+          dept: prev.dept || wcfg.dept,
           hours: prev.hours || person.hours,
-          dept: prev.dept || person.dept
+          place: prev.place || person.workplace
         };
         saveEncryptedVault();
         renderAll();
@@ -2108,7 +2105,7 @@
     const encStr = await encryptObj(state, activePassword);
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([encStr], { type: "application/json" }));
-    a.download = `ShiftPay_v21_${new Date().toISOString().slice(0,10)}.enc.json`;
+    a.download = `ShiftPay_v22_${new Date().toISOString().slice(0,10)}.enc.json`;
     a.click();
   });
   document.getElementById("inpImportEncrypted").addEventListener("change", async e => {
