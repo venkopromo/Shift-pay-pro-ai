@@ -3,24 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0b0f19" />
+  <meta name="theme-color" content="#070b14" />
   <link rel="manifest" href="manifest.json" />
-  <title>ShiftPay Pro v22 • AES-256 Encrypted</title>
+  <title>ShiftPay Pro v23 • AES-256 & Admin/User Roles</title>
   <style>
     :root {
-      --bg: #090d16;
-      --surface: #111827;
-      --surface-2: #1a2336;
-      --border: #2b3956;
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #18233d;
+      --border: #28385c;
       --text: #f8fafc;
       --muted: #94a3b8;
       --blue: #3b82f6;
+      --cyan: #06b6d4;
       --green: #10b981;
       --green-bg: rgba(16, 185, 129, 0.16);
-      --green-border: rgba(16, 185, 129, 0.6);
+      --green-border: rgba(16, 185, 129, 0.65);
       --red: #ef4444;
       --red-bg: rgba(239, 68, 68, 0.16);
-      --red-border: rgba(239, 68, 68, 0.6);
+      --red-border: rgba(239, 68, 129, 0.65);
       --amber: #f59e0b;
       --amber-bg: rgba(245, 158, 11, 0.18);
       --amber-border: rgba(245, 158, 11, 0.75);
@@ -31,122 +32,128 @@
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: radial-gradient(circle at top, #111b33 0%, var(--bg) 60%);
+      background: radial-gradient(circle at 50% -10%, rgba(16,185,129,0.14), transparent 45%), radial-gradient(circle at 85% 10%, rgba(59,130,246,0.16), transparent 45%), var(--bg);
       color: var(--text);
       padding: 12px 12px 76px;
       line-height: 1.4;
+      min-height: 100vh;
     }
-    .app-wrap { max-width: 760px; margin: 0 auto; }
+    .app-wrap { max-width: 780px; margin: 0 auto; }
 
-    /* Lock Screen */
+    /* Innovative Startup & Crypto Lock Screen */
     .lock-screen {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at top, #131f3a 0%, #060911 75%);
+      background: radial-gradient(circle at 50% 15%, rgba(16,185,129,0.22), transparent 42%), radial-gradient(circle at 15% 85%, rgba(59,130,246,0.2), transparent 45%), #050811;
       z-index: 9999;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
+      overflow-y: auto;
     }
     .lock-card {
       width: 100%;
-      max-width: 400px;
-      background: var(--surface);
+      max-width: 430px;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(14px);
       border: 1px solid #334155;
-      border-radius: 22px;
+      border-radius: 24px;
       padding: 24px 20px;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.7);
+      box-shadow: 0 28px 70px rgba(0,0,0,0.78), 0 0 0 1px rgba(16,185,129,0.12);
+      text-align: center;
+      position: relative;
+    }
+    .pulse-ring {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 12px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #10b981, #06b6d4, #3b82f6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      box-shadow: 0 0 28px rgba(16, 185, 129, 0.4);
+      animation: floatPulse 3s ease-in-out infinite;
+    }
+    @keyframes floatPulse {
+      0%, 100% { transform: translateY(0px); box-shadow: 0 0 24px rgba(16,185,129,0.35); }
+      50% { transform: translateY(-4px); box-shadow: 0 0 36px rgba(59,130,246,0.5); }
+    }
+    .badge-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.3px;
+    }
+    .startup-features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin: 12px 0 14px;
       text-align: center;
     }
-    .lock-shield {
-      width: 62px;
-      height: 62px;
-      margin: 0 auto 12px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, #10b981, #2563eb);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 30px;
+    .sf-item {
+      background: #090e1a;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 7px 5px;
+      font-size: 10.5px;
+      color: #cbd5e1;
+      font-weight: 700;
     }
+    .sf-item span { display: block; font-size: 15px; margin-bottom: 2px; }
 
-    /* Header */
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
+    /* Topbar & Role Switcher */
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
     .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-logo {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
-      background: linear-gradient(135deg, #10b981, #3b82f6);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 21px;
-    }
-    .brand-title { font-size: 18.5px; font-weight: 800; letter-spacing: -0.3px; }
+    .brand-logo { width: 42px; height: 42px; border-radius: 13px; background: linear-gradient(135deg, #10b981, #3b82f6); display: flex; align-items: center; justify-content: center; font-size: 21px; }
+    .brand-title { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
     .brand-sub { font-size: 11px; color: var(--muted); }
 
-    /* TOP NORMAL-SIZED SUMMARY STRIP */
-    .top-summary-strip {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 9px 11px;
-      margin-bottom: 10px;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 7px;
-    }
-    @media (min-width: 540px) {
-      .top-summary-strip { grid-template-columns: repeat(4, 1fr); }
-    }
-    .tss-box {
-      background: #0a0f1c;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 6px 9px;
-    }
-    .tss-lbl { font-size: 10px; color: var(--muted); font-weight: 600; }
-    .tss-val { font-size: 13px; font-weight: 800; margin-top: 1px; }
-
-    .controls-row {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-    select, input, button { font-family: inherit; color: var(--text); }
+    .controls-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 10px; }
+    select, input, button, textarea { font-family: inherit; color: var(--text); }
     .pill-select, .icon-btn-top {
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 11px;
       padding: 7px 10px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
-
-    /* Nav Tabs */
-    .nav-tabs {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
+    .role-pill {
+      display: inline-flex;
+      align-items: center;
       gap: 6px;
-      margin-bottom: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      border: 1px solid var(--border);
     }
+    .role-pill.admin { background: rgba(139, 92, 246, 0.22); border-color: #a78bfa; color: #ede9fe; }
+    .role-pill.user { background: rgba(16, 185, 129, 0.18); border-color: #34d399; color: #a7f3d0; }
+
+    /* Navigation Tabs */
+    .nav-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+    @media (min-width: 640px) { .nav-tabs { grid-template-columns: repeat(8, 1fr); } }
     .nav-tab {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 13px;
-      padding: 9px 4px;
-      font-size: 16px;
+      padding: 8px 4px;
+      font-size: 15px;
       font-weight: 700;
       cursor: pointer;
       display: flex;
@@ -155,48 +162,35 @@
       gap: 2px;
     }
     .nav-tab span.lbl { font-size: 10px; color: var(--muted); }
-    .nav-tab.active {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      border-color: #60a5fa;
-    }
+    .nav-tab.active { background: linear-gradient(135deg, #2563eb, #1d4ed8); border-color: #60a5fa; }
     .nav-tab.active span.lbl { color: #fff; }
 
-    /* AI Box */
-    .ai-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 9px;
-      margin-bottom: 12px;
-    }
+    .ai-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 9px; margin-bottom: 12px; }
     .ai-input-row { display: flex; gap: 6px; }
-    .ai-input {
-      flex: 1;
-      background: #0a0f1c;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 11px;
-      font-size: 13px;
-      outline: none;
-    }
-    .ai-btn {
-      background: var(--blue);
-      border: none;
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-weight: 800;
-      cursor: pointer;
-    }
+    .ai-input { flex: 1; background: #090e1a; border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; font-size: 13px; outline: none; }
+    .ai-btn { background: var(--blue); border: none; border-radius: 10px; padding: 9px 14px; font-weight: 800; cursor: pointer; }
     .ai-status { font-size: 11px; color: var(--muted); margin-top: 5px; }
 
-    /* Person Pills */
-    .person-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    /* User Selector Bar - clicking switches active user & applies personal isolated view */
+    .person-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 9px 11px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .person-pills { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
     .person-pill {
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 8px 16px;
-      font-size: 13px;
+      padding: 7px 14px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -206,1957 +200,1398 @@
       color: #022c22;
     }
 
-    /* Cards & Forms */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-    .card-title {
-      font-size: 15px;
-      font-weight: 800;
-      margin: 0 0 10px 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 12px; }
+    .card-title { font-size: 15px; font-weight: 800; margin: 0 0 10px 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    @media (max-width: 520px) { .grid-3 { grid-template-columns: 1fr; } }
     .field label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 3px; font-weight: 600; }
-    .field input, .field select {
-      width: 100%;
-      background: #0a0f1c;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 13px;
-      outline: none;
-    }
-    .btn {
-      border: none;
-      border-radius: 11px;
-      padding: 9px 14px;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-    }
+    .field input, .field select, .field textarea { width: 100%; background: #090e1a; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 13px; outline: none; }
+    .btn { border: none; border-radius: 11px; padding: 9px 14px; font-size: 13px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
     .btn-green { background: var(--green); color: #022c22; }
     .btn-blue { background: var(--blue); color: #fff; }
+    .btn-purple { background: linear-gradient(135deg, #7c3aed, #4f46e5); color: #fff; }
     .btn-dark { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
     .btn-amber { background: #78350f; color: #fde68a; border: 1px solid #f59e0b; }
     .btn-sm { padding: 6px 10px; font-size: 11.5px; border-radius: 9px; }
 
-    /* People List */
     .people-list { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; }
-    .person-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: #0a0f1c;
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 10px 12px;
-      cursor: pointer;
-    }
+    .person-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #090e1a; border: 1px solid var(--border); border-radius: 13px; padding: 10px 12px; cursor: pointer; }
     .person-row.editing { border-color: var(--green); background: rgba(16, 185, 129, 0.08); }
-    .circle-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      cursor: pointer;
-    }
+    .circle-btn { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface-2); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; cursor: pointer; }
 
-    .ym-selector-bar {
-      display: grid;
-      grid-template-columns: 1fr 1.3fr;
-      gap: 8px;
-      background: #0a0f1c;
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 10px;
-      margin-bottom: 10px;
-    }
-
-    /* Normal-sized KPI Stats inside Shifts */
+    .ym-selector-bar { display: grid; grid-template-columns: 1fr 1.3fr; gap: 8px; background: #090e1a; border: 1px solid var(--border); border-radius: 13px; padding: 10px; margin-bottom: 10px; }
     .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
-    @media (min-width: 520px) { .kpi-grid { grid-template-columns: repeat(3, 1fr); } }
-    .kpi-box { background: #0a0f1c; border: 1px solid var(--border); border-radius: 12px; padding: 9px 10px; }
+    @media (min-width: 540px) { .kpi-grid { grid-template-columns: repeat(3, 1fr); } }
+    .kpi-box { background: #090e1a; border: 1px solid var(--border); border-radius: 12px; padding: 9px 10px; }
     .kpi-lbl { font-size: 10.5px; color: var(--muted); font-weight: 600; }
     .kpi-val { font-size: 13.5px; font-weight: 800; margin-top: 2px; }
-    .kpi-sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
 
-    /* Weekly Block + Side-by-Side / Clean Bordered Rows for Days */
-    .week-block {
-      background: #0a0f1c;
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 11px;
-      margin-bottom: 12px;
-    }
-    .week-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      padding-bottom: 8px;
-      margin-bottom: 9px;
-      border-bottom: 1px solid var(--border);
-    }
+    .week-block { background: #090e1a; border: 1px solid var(--border); border-radius: 15px; padding: 11px; margin-bottom: 12px; }
+    .week-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding-bottom: 8px; margin-bottom: 9px; border-bottom: 1px solid var(--border); }
     .week-title { font-size: 13.5px; font-weight: 800; color: #93c5fd; }
+    .week-controls-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 9px 10px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .week-select-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 480px) { .week-select-row { grid-template-columns: 1fr; } }
+    .w-mini-field label { display: block; font-size: 10.5px; color: var(--muted); font-weight: 700; margin-bottom: 3px; }
+    .w-mini-field select, .w-mini-field input { width: 100%; background: #090e1a; border: 1px solid var(--border); border-radius: 9px; padding: 6px 8px; font-size: 12px; font-weight: 700; }
 
-    .week-controls-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 10px;
-      margin-bottom: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .week-select-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-    @media (max-width: 480px) {
-      .week-select-row { grid-template-columns: 1fr; }
-    }
-    .w-mini-field label {
-      display: block;
-      font-size: 10.5px;
-      color: var(--muted);
-      font-weight: 700;
-      margin-bottom: 3px;
-    }
-    .w-mini-field select, .w-mini-field input {
-      width: 100%;
-      background: #0a0f1c;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 6px 8px;
-      font-size: 12px;
-      font-weight: 700;
-    }
+    .advance-row-pill { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: #070b14; border: 1.5px solid var(--border); border-radius: 10px; padding: 6px 10px; cursor: pointer; }
+    .advance-row-pill.taken { background: var(--amber-bg); border-color: var(--amber-border); }
+    .advance-check { width: 18px; height: 18px; border-radius: 5px; border: 2px solid #64748b; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 900; color: transparent; }
+    .advance-row-pill.taken .advance-check { background: var(--amber); border-color: #fde68a; color: #1f1300; }
+    .advance-amt-input { width: 84px !important; background: #0f172a !important; border: 1px solid #475569 !important; border-radius: 7px !important; padding: 4px 6px !important; font-size: 12px !important; font-weight: 800; color: #fde68a !important; text-align: right; }
 
-    .advance-row-pill {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      background: #090d16;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      padding: 6px 10px;
-      cursor: pointer;
-    }
-    .advance-row-pill.taken {
-      background: var(--amber-bg);
-      border-color: var(--amber-border);
-    }
-    .advance-check {
-      width: 18px;
-      height: 18px;
-      border-radius: 5px;
-      border: 2px solid #64748b;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      font-weight: 900;
-      color: transparent;
-    }
-    .advance-row-pill.taken .advance-check {
-      background: var(--amber);
-      border-color: #fde68a;
-      color: #1f1300;
-    }
-    .advance-amt-input {
-      width: 82px !important;
-      background: #111827 !important;
-      border: 1px solid #475569 !important;
-      border-radius: 7px !important;
-      padding: 4px 6px !important;
-      font-size: 12px !important;
-      font-weight: 800;
-      color: #fde68a !important;
-      text-align: right;
-    }
-
-    /* Bordered Rows (Side-by-side info on left & right, neatly framed) */
-    .week-rows-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .day-row-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 11px;
-      cursor: pointer;
-      user-select: none;
-    }
+    .week-rows-list { display: flex; flex-direction: column; gap: 6px; }
+    .day-row-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 8px 11px; cursor: pointer; user-select: none; }
     .day-row-card.weekend { opacity: 0.72; border-style: dashed; }
     .day-row-card.status-ok { background: var(--green-bg); border-color: var(--green-border); opacity: 1; }
     .day-row-card.status-off { background: var(--red-bg); border-color: var(--red-border); opacity: 1; }
-
-    .day-row-left {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
-    }
-    .day-checkbox {
-      width: 20px;
-      height: 20px;
-      border-radius: 6px;
-      border: 2px solid #64748b;
-      background: #090d16;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      font-weight: 900;
-      color: transparent;
-      flex-shrink: 0;
-    }
+    .day-row-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .day-checkbox { width: 20px; height: 20px; border-radius: 6px; border: 2px solid #64748b; background: #070b14; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900; color: transparent; flex-shrink: 0; }
     .day-row-card.status-ok .day-checkbox { background: var(--green); border-color: #6ee7b7; color: #022c22; }
     .day-row-card.status-off .day-checkbox { background: var(--red); border-color: #fca5a5; color: #fff; }
-
     .day-row-title { font-size: 12.5px; font-weight: 800; }
     .day-row-sub { font-size: 11px; color: var(--muted); }
-
-    .day-row-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      text-align: right;
-      flex-shrink: 0;
-    }
+    .day-row-right { display: flex; align-items: center; gap: 8px; text-align: right; flex-shrink: 0; }
     .day-row-money { font-size: 12.5px; font-weight: 800; color: #34d399; }
-    .day-status-badge {
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: var(--surface-2);
-    }
+    .day-status-badge { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: var(--surface-2); }
     .day-row-card.status-ok .day-status-badge { background: var(--green); color: #022c22; }
     .day-row-card.status-off .day-status-badge { background: var(--red); color: #fff; }
-    .row-ed-btn {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 4px 7px;
-      font-size: 11px;
-      cursor: pointer;
-    }
+    .row-ed-btn { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 4px 7px; font-size: 11px; cursor: pointer; }
 
-    .summary-box {
-      background: #0a0f1c;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      margin-top: 10px;
-    }
-    .summary-line {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 5px 0;
-      border-bottom: 1px dashed #22304d;
-      font-size: 12.5px;
-    }
+    .summary-box { background: #090e1a; border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-top: 10px; }
+    .summary-line { display: flex; align-items: center; justify-content: space-between; padding: 5px 0; border-bottom: 1px dashed #22304d; font-size: 12.5px; }
     .summary-line:last-child { border-bottom: none; padding-bottom: 0; }
 
-    /* Handheld Calculator */
-    .calc-pad-wrap {
-      background: #0a0f1c;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
-    }
-    .calc-display {
-      width: 100%;
-      background: #060911;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 22px;
-      font-weight: 800;
-      text-align: right;
-      color: #34d399;
-      margin-bottom: 10px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      overflow-x: auto;
-    }
+    .calc-pad-wrap { background: #090e1a; border: 1px solid var(--border); border-radius: 16px; padding: 12px; }
+    .calc-display { width: 100%; background: #050811; border: 1px solid #334155; border-radius: 12px; padding: 12px 14px; font-size: 22px; font-weight: 800; text-align: right; color: #34d399; margin-bottom: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; overflow-x: auto; }
     .calc-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
-    .calc-key {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 12px 6px;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-    }
+    .calc-key { background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; padding: 12px 6px; font-size: 15px; font-weight: 800; cursor: pointer; }
     .calc-key.op { background: rgba(59, 130, 246, 0.22); border-color: #3b82f6; color: #93c5fd; }
     .calc-key.eq { background: var(--green); border-color: #6ee7b7; color: #022c22; }
     .calc-key.clr { background: rgba(239, 68, 68, 0.22); border-color: #ef4444; color: #fca5a5; }
 
-    /* Lists & Badges */
     .item-list { display: flex; flex-direction: column; gap: 7px; }
-    .list-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: #0a0f1c;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 11px;
-    }
-    .owner-badge {
-      display: inline-block;
-      background: rgba(59, 130, 246, 0.2);
-      border: 1px solid rgba(59, 130, 246, 0.45);
-      color: #93c5fd;
-      border-radius: 999px;
-      padding: 2px 8px;
-      font-size: 10.5px;
-      font-weight: 700;
-    }
+    .list-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #090e1a; border: 1px solid var(--border); border-radius: 12px; padding: 9px 11px; }
+    .owner-badge { display: inline-block; background: rgba(59, 130, 246, 0.2); border: 1px solid rgba(59, 130, 246, 0.45); color: #93c5fd; border-radius: 999px; padding: 2px 8px; font-size: 10.5px; font-weight: 700; margin-left: 4px; }
     .owner-badge.emi { background: rgba(236, 72, 153, 0.2); border-color: rgba(236, 72, 153, 0.45); color: #f9a8d4; }
     .owner-badge.shared { background: rgba(16, 185, 129, 0.2); border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7; }
-    .forecast-tag {
-      display: inline-block;
-      background: rgba(139, 92, 246, 0.22);
-      border: 1px solid rgba(139, 92, 246, 0.5);
-      color: #ddd6fe;
-      border-radius: 999px;
-      padding: 2px 8px;
-      font-size: 10.5px;
-      font-weight: 700;
-    }
+    .forecast-tag { display: inline-block; background: rgba(139, 92, 246, 0.22); border: 1px solid rgba(139, 92, 246, 0.5); color: #ddd6fe; border-radius: 999px; padding: 2px 8px; font-size: 10.5px; font-weight: 700; margin-left: 4px; }
 
     .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-bottom: 10px; }
-    .cat-btn {
-      background: #0a0f1c;
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 9px;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 12px;
-      font-weight: 700;
-    }
+    .cat-btn { background: #090e1a; border: 1px solid var(--border); border-radius: 11px; padding: 9px; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; }
     .cat-btn.active { background: rgba(59, 130, 246, 0.22); border-color: var(--blue); }
     .prod-catalog { max-height: 290px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
-    .mini-add {
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      border-radius: 8px;
-      padding: 4px 7px;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .mini-add { border: 1px solid var(--border); background: var(--surface-2); border-radius: 8px; padding: 4px 7px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
 
     .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); margin-top: 10px; }
     table { width: 100%; border-collapse: collapse; font-size: 11.5px; text-align: right; }
     th, td { padding: 7px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
-    th { background: #0a0f1c; color: var(--muted); }
+    th { background: #090e1a; color: var(--muted); }
     th:first-child, td:first-child { text-align: left; font-weight: 700; }
 
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.82);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      z-index: 999;
+    .license-box {
+      background: linear-gradient(135deg, rgba(16,185,129,0.12), rgba(59,130,246,0.12));
+      border: 1px solid rgba(16,185,129,0.45);
+      border-radius: 15px;
+      padding: 13px;
+      margin-bottom: 12px;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal-card {
-      background: var(--surface);
+    .creator-card {
+      background: #090e1a;
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      width: 100%;
-      max-width: 440px;
-      max-height: 88vh;
-      overflow-y: auto;
+      border-radius: 14px;
+      padding: 12px;
+      line-height: 1.6;
     }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.84); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 999; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px; width: 100%; max-width: 440px; max-height: 88vh; overflow-y: auto; }
     .hidden { display: none !important; }
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #10b981;
-      color: #022c22;
-      font-weight: 800;
-      font-size: 12.5px;
-      padding: 9px 16px;
-      border-radius: 999px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-      z-index: 1200;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s;
-    }
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #10b981; color: #022c22; font-weight: 800; font-size: 12.5px; padding: 9px 16px; border-radius: 999px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); z-index: 1200; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
     .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
 
-<!-- AES-256 LOCK SCREEN -->
-<div class="lock-screen" id="lockScreen">
-  <div class="lock-card">
-    <div class="lock-shield">🔐</div>
-    <h2 style="margin:0 0 6px;font-size:20px;">ShiftPay Pro <span style="color:#34d399;">v22</span></h2>
-    <p id="lockDesc" style="font-size:12.5px;color:var(--muted);margin:0 0 14px;">
-      Данните се криптират локално с <b>AES-256-GCM</b> + PBKDF2 SHA-256.
-    </p>
-    <div class="field" style="text-align:left;margin-bottom:10px;">
-      <label id="passLabel1">Парола за криптиране</label>
-      <input type="password" id="lockPassInput" placeholder="Въведи парола..." />
-    </div>
-    <div class="field hidden" id="passConfirmWrap" style="text-align:left;margin-bottom:12px;">
-      <label>Потвърди паролата</label>
-      <input type="password" id="lockPassConfirm" placeholder="Повтори паролата..." />
-    </div>
-    <div id="lockError" style="color:#fca5a5;font-size:12px;margin-bottom:10px;"></div>
-    <button class="btn btn-green" style="width:100%;padding:12px;" id="btnUnlockApp">🔓 Отключи приложението</button>
-    <div style="margin-top:14px;">
-      <button type="button" class="btn btn-dark btn-sm" id="btnResetVault">Нулирай хранилището</button>
-    </div>
-  </div>
-</div>
+  <!-- INNOVATIVE STARTUP & CRYPTO LOCK SCREEN -->
+  <div class="lock-screen" id="lockScreen">
+    <div class="lock-card">
+      <div class="badge-chip">⚡ SHIFTWORK INTELLIGENCE • v23</div>
+      <div class="pulse-ring">🛡️</div>
+      <h2 style="margin:0 0 4px;font-size:21px;font-weight:900;">ShiftPay Pro <span style="color:#34d399;">v23</span></h2>
+      <div style="font-size:11.5px;color:#93c5fd;font-weight:700;margin-bottom:8px;">Създаден от Венелин Николаев Колев (Венко)</div>
+      <p id="lockDesc" style="font-size:12px;color:var(--muted);margin:0 0 10px;">
+        Локално криптиране с <b>AES-256-GCM</b> + PBKDF2 SHA-256, роли <b>Администратор / Потребител</b> и личен изглед за всеки.
+      </p>
 
-<!-- MAIN APP -->
-<div class="app-wrap hidden" id="mainAppContainer">
-  <div class="topbar">
-    <div class="brand">
-      <div class="brand-logo">⚡</div>
-      <div>
-        <div class="brand-title">ShiftPay Pro <span style="font-size:11px;color:#34d399;">v22 • AES-256</span></div>
-        <div class="brand-sub">Аванс 1 500 Kč • Смяна и отдел по седмица • Графики и прогноза</div>
-      </div>
-    </div>
-    <div style="display:flex;gap:6px;">
-      <select id="currSelect" class="pill-select">
-        <option value="CZK">CZK Kč</option>
-        <option value="EUR">EUR €</option>
-      </select>
-      <button class="icon-btn-top" id="btnOpenCalcModal" title="Бърз калкулатор">🧮</button>
-      <button class="icon-btn-top" id="btnLockNow" title="Заключи">🔒</button>
-    </div>
-  </div>
-
-  <!-- TOP NORMAL SUMMARY STRIP -->
-  <div class="top-summary-strip" id="topSummaryStrip"></div>
-
-  <div class="controls-row">
-    <button class="icon-btn-top" id="btnQuickIncome">💰 +Приход</button>
-    <button class="icon-btn-top" id="btnQuickExpense">💸 +Разход</button>
-    <button class="icon-btn-top" id="btnQuickForecast">🔮 +Прогноза</button>
-    <button class="icon-btn-top" id="btnOpenCalcModal2">🧮 Калкулатор</button>
-    <button class="icon-btn-top" id="btnOpenVaultModal">🛡️ Архив</button>
-  </div>
-
-  <!-- MAIN NAVIGATION TABS -->
-  <div class="nav-tabs" id="navTabs">
-    <button type="button" class="nav-tab active" data-tab="shifts">📅<span class="lbl">Смени</span></button>
-    <button type="button" class="nav-tab" data-tab="money">💸<span class="lbl">Движения</span></button>
-    <button type="button" class="nav-tab" data-tab="shop">🛒<span class="lbl">Пазар</span></button>
-    <button type="button" class="nav-tab" data-tab="calc">🧮<span class="lbl">Калкулатор</span></button>
-    <button type="button" class="nav-tab" data-tab="forecast">📈<span class="lbl">Прогнози</span></button>
-    <button type="button" class="nav-tab" data-tab="goals">💎<span class="lbl">Цели</span></button>
-  </div>
-
-  <div class="ai-box">
-    <div class="ai-input-row">
-      <input type="text" id="aiInput" class="ai-input" placeholder="AI: прогноза приход 28000 заплата Венко / разход 500 храна Еми..." />
-      <button type="button" class="ai-btn" id="aiSendBtn">↵</button>
-    </div>
-    <div class="ai-status" id="aiStatus">AI асистент готов — авансът по подразбиране е 1 500 Kč, екстра за кола 1 000 Kč/мес. на човек.</div>
-  </div>
-
-  <div class="person-pills" id="globalPersonPills"></div>
-
-  <!-- TAB 1: SHIFTS -->
-  <div id="tab-shifts" class="tab-pane">
-    <div class="card">
-      <div class="card-title"><span>👥 Хора, фирма, НЕТО ставка и Екстра за кола (на месец)</span></div>
-      <div class="grid-2" style="margin-bottom:8px;">
-        <div class="field"><label>Име</label><input type="text" id="inpPersonName" placeholder="Венко / Еми" /></div>
-        <div class="field"><label>Фирма / Обект</label><input type="text" id="inpPersonWorkplace" placeholder="Plakor Czech s.r.o." /></div>
-      </div>
-      <div class="grid-2" style="margin-bottom:8px;">
-        <div class="field"><label>Нето ставка (CZK/ч)</label><input type="number" id="inpPersonRate" value="165" step="0.5" /></div>
-        <div class="field"><label>Часове на смяна</label><input type="number" id="inpPersonHours" value="7.5" step="0.5" /></div>
-      </div>
-      <div class="grid-2" style="margin-bottom:10px;">
-        <div class="field"><label>🚗 Екстра за кола (CZK / месец на човек)</label><input type="number" id="inpPersonCarBonus" value="1000" step="50" /></div>
-        <div class="field"><label>Отдел по подразбиране</label><input type="text" id="inpPersonDept" value="Injection Shop" /></div>
-      </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button type="button" class="btn btn-green" id="btnSavePerson">+ Добави / Запази</button>
-        <button type="button" class="btn btn-dark hidden" id="btnCancelEditPerson">Отказ</button>
-      </div>
-      <div class="people-list" id="peopleListContainer"></div>
-    </div>
-
-    <div class="card">
-      <div class="card-title"><span>📅 График по седмици, смяна и отдел</span></div>
-
-      <div class="ym-selector-bar">
-        <div class="field">
-          <label>📆 Избери Година</label>
-          <select id="shiftYearSelect"></select>
-        </div>
-        <div class="field">
-          <label>🗓️ Избери Месец</label>
-          <select id="shiftMonthSelect">
-            <option value="01">Януари (01)</option>
-            <option value="02">Февруари (02)</option>
-            <option value="03">Март (03)</option>
-            <option value="04">Април (04)</option>
-            <option value="05">Май (05)</option>
-            <option value="06">Юни (06)</option>
-            <option value="07">Юли (07)</option>
-            <option value="08">Август (08)</option>
-            <option value="09">Септември (09)</option>
-            <option value="10">Октомври (10)</option>
-            <option value="11">Ноември (11)</option>
-            <option value="12">Декември (12)</option>
-          </select>
-        </div>
+      <div class="startup-features">
+        <div class="sf-item"><span>🔐</span>AES-256 Vault</div>
+        <div class="sf-item"><span>👑/👤</span>Роли и изглед</div>
+        <div class="sf-item"><span>🧩</span>Смяна & Отдел</div>
       </div>
 
-      <div class="kpi-grid" id="shiftKpiGrid"></div>
-      <div id="weeklyShiftsContainer"></div>
+      <div class="field" style="text-align:left;margin-bottom:10px;">
+        <label id="passLabel1">Крипто парола за достъп</label>
+        <input type="password" id="lockPassInput" placeholder="Въведи крипто парола..." />
+      </div>
+      <div class="field hidden" id="passConfirmWrap" style="text-align:left;margin-bottom:12px;">
+        <label>Потвърди крипто паролата</label>
+        <input type="password" id="lockPassConfirm" placeholder="Повтори паролата..." />
+      </div>
+      <div id="lockError" style="color:#fca5a5;font-size:12px;margin-bottom:10px;"></div>
+      <button type="button" class="btn btn-green" style="width:100%;padding:12px;font-size:14px;" id="btnUnlockApp">🚀 Стартирай и отключи</button>
 
-      <div class="summary-box" id="monthClosingCard"></div>
-
-      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
-        <button type="button" class="btn btn-blue" id="btnTransferMonthToForecast">📤 Прехвърли месечните данни в Прогнози</button>
+      <div style="margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+        <button type="button" class="btn btn-dark btn-sm" id="btnLockBuyInfo">🛒 Купи лиценз</button>
+        <button type="button" class="btn btn-dark btn-sm" id="btnLockContactInfo">📩 Контакти</button>
+        <button type="button" class="btn btn-dark btn-sm" id="btnResetVault">Нулирай</button>
       </div>
     </div>
   </div>
 
-  <!-- TAB 2: MONEY -->
-  <div id="tab-money" class="tab-pane hidden">
-    <div class="card">
-      <div class="card-title"><span>💸 Приходи, разходи, спестявания и прогнози</span></div>
-      <div class="grid-3" style="margin-bottom:8px;">
-        <div class="field">
-          <label>Статус</label>
-          <select id="txStatus">
-            <option value="actual">✅ Реално</option>
-            <option value="forecast">🔮 Прогнозно</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>Тип</label>
-          <select id="txType">
-            <option value="income">💰 Приход (+)</option>
-            <option value="expense">💸 Разход (-)</option>
-            <option value="saving">💎 Спестяване</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>На кого е</label>
-          <select id="txOwner"></select>
-        </div>
-      </div>
-      <div class="grid-2" style="margin-bottom:8px;">
-        <div class="field"><label>Сума</label><input type="number" id="txAmount" placeholder="12000" /></div>
-        <div class="field"><label>Описание</label><input type="text" id="txNote" placeholder="Наем / Храна / Ток / Заплата" /></div>
-      </div>
-      <div class="grid-2" style="margin-bottom:10px;">
-        <div class="field"><label>Дата</label><input type="date" id="txDate" /></div>
-        <div class="field" style="display:flex;align-items:flex-end;">
-          <button type="button" class="btn btn-green" style="width:100%;" id="btnAddTx">+ Запиши движение</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-title">
-        <span>📜 Реални и прогнозни движения</span>
-        <div style="display:flex;gap:5px;flex-wrap:wrap;">
-          <select id="txFilterStatus" class="pill-select" style="font-size:11.5px;">
-            <option value="ALL">Всички</option>
-            <option value="actual">✅ Реални</option>
-            <option value="forecast">🔮 Прогнозни</option>
-          </select>
-          <select id="txFilterOwner" class="pill-select" style="font-size:11.5px;">
-            <option value="ALL">Всички хора</option>
-          </select>
-        </div>
-      </div>
-      <div class="kpi-grid" id="moneyKpiGrid"></div>
-      <div class="item-list" id="txListContainer"></div>
-    </div>
-  </div>
-
-  <!-- TAB 3: SHOP -->
-  <div id="tab-shop" class="tab-pane hidden">
-    <div class="card">
-      <div class="card-title"><span>🛒 Каталог „Пазар“ (8 × 210 = 1 680 продукта)</span></div>
-      <div class="field" style="margin-bottom:9px;">
-        <input type="text" id="shopSearchInput" placeholder="Търси продукт (напр. мляко, пиле, хляб)..." />
-      </div>
-      <div class="cat-grid" id="shopCategoryButtons"></div>
-      <div class="prod-catalog" id="shopProductCatalog"></div>
-    </div>
-    <div class="card">
-      <div class="card-title">
-        <span>📋 Списъци</span>
-        <div style="display:flex;gap:4px;">
-          <button type="button" class="btn btn-blue btn-sm" data-shoplist="cart">🛒 Пазар</button>
-          <button type="button" class="btn btn-amber btn-sm" data-shoplist="missing">⚠️ Липсва</button>
-          <button type="button" class="btn btn-dark btn-sm" data-shoplist="fridge">❄️ Хладилник</button>
-        </div>
-      </div>
-      <div class="item-list" id="activeShopListContainer"></div>
-    </div>
-  </div>
-
-  <!-- TAB 4: CALCULATOR -->
-  <div id="tab-calc" class="tab-pane hidden">
-    <div class="card">
-      <div class="card-title"><span>🧮 Бърз калкулатор</span></div>
-      <div class="calc-pad-wrap">
-        <div class="calc-display" id="handheldCalcDisplay">0</div>
-        <div class="calc-keys" id="handheldCalcKeys">
-          <button type="button" class="calc-key clr" data-ck="C">C</button>
-          <button type="button" class="calc-key op" data-ck="DEL">⌫</button>
-          <button type="button" class="calc-key op" data-ck="%">%</button>
-          <button type="button" class="calc-key op" data-ck="/">÷</button>
-
-          <button type="button" class="calc-key" data-ck="7">7</button>
-          <button type="button" class="calc-key" data-ck="8">8</button>
-          <button type="button" class="calc-key" data-ck="9">9</button>
-          <button type="button" class="calc-key op" data-ck="*">×</button>
-
-          <button type="button" class="calc-key" data-ck="4">4</button>
-          <button type="button" class="calc-key" data-ck="5">5</button>
-          <button type="button" class="calc-key" data-ck="6">6</button>
-          <button type="button" class="calc-key op" data-ck="-">−</button>
-
-          <button type="button" class="calc-key" data-ck="1">1</button>
-          <button type="button" class="calc-key" data-ck="2">2</button>
-          <button type="button" class="calc-key" data-ck="3">3</button>
-          <button type="button" class="calc-key op" data-ck="+">+</button>
-
-          <button type="button" class="calc-key" data-ck="0">0</button>
-          <button type="button" class="calc-key" data-ck="00">00</button>
-          <button type="button" class="calc-key" data-ck=".">.</button>
-          <button type="button" class="calc-key eq" data-ck="=">=</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-title"><span>⏱️ Калкулатор Нето заплата + Екстра кола</span></div>
-      <div class="grid-3" style="margin-bottom:10px;">
-        <div class="field"><label>Часове</label><input type="number" id="calcHours" value="165" /></div>
-        <div class="field"><label>Нето ставка</label><input type="number" id="calcRate" value="165" /></div>
-        <div class="field"><label>🚗 Екстра кола / мес.</label><input type="number" id="calcBonus" value="1000" /></div>
-      </div>
-      <button type="button" class="btn btn-blue" style="width:100%;margin-bottom:10px;" id="btnRecalcSalary">Изчисли заплата</button>
-      <div id="salaryCalcOutput" class="kpi-grid"></div>
-    </div>
-  </div>
-
-  <!-- TAB 5: FORECAST & OVERVIEW -->
-  <div id="tab-forecast" class="tab-pane hidden">
-    <div class="card">
-      <div class="card-title"><span>🏠 Главна страница: Приходи, Похарчено, Спестени и Графика</span></div>
-
-      <div class="grid-2" style="margin-bottom:10px;">
-        <div class="field">
-          <label>💎 Спестовен дял от чистия остатък (%)</label>
-          <input type="number" id="savingsSharePct" value="30" min="0" max="100" step="5" />
-        </div>
-        <div class="field">
-          <label>📅 Избран месец</label>
-          <div style="background:#0a0f1c;border:1px solid var(--border);border-radius:10px;padding:8px 10px;font-weight:800;color:#93c5fd;" id="analyticsYmLabel"></div>
-        </div>
-      </div>
-
-      <div class="kpi-grid" id="overviewFourCards"></div>
-      <div id="interactivePeopleBreakdown"></div>
-      <div class="summary-box" id="householdBudgetCard" style="margin-bottom:12px;"></div>
-
-      <div style="background:#0a0f1c;border:1px solid var(--border);border-radius:12px;padding:10px;margin-bottom:8px;">
-        <canvas id="monthlyAnalyticsCanvas" width="600" height="225" style="width:100%;height:205px;display:block;"></canvas>
-      </div>
-      <div id="monthlyAnalyticsLegend" style="font-size:11.5px;color:#cbd5e1;line-height:1.6;"></div>
-    </div>
-
-    <div class="card">
-      <div class="card-title"><span>📈 Дългосрочна прогноза 2026 – 2050 г.</span></div>
-      <div class="grid-2" style="margin-bottom:8px;">
-        <div class="field"><label>Начален капитал</label><input type="number" id="fcStartCapital" value="50000" /></div>
-        <div class="field"><label>Мес. приходи / бюджет</label><input type="number" id="fcMonthlyIncome" value="62000" /></div>
-      </div>
-      <div class="grid-2" style="margin-bottom:10px;">
-        <div class="field"><label>Мес. похарчено / разходи</label><input type="number" id="fcMonthlyExpense" value="35000" /></div>
-        <div class="field" style="display:flex;align-items:flex-end;">
-          <button type="button" class="btn btn-blue" style="width:100%;" id="btnSyncForecastFromMonth">🔄 Зареди от Смени и Движения</button>
-        </div>
-      </div>
-      <button type="button" class="btn btn-green" style="width:100%;margin-bottom:10px;" id="btnUpdateForecast">Обнови прогноза 2050</button>
-      <div style="background:#0a0f1c;border:1px solid var(--border);border-radius:12px;padding:8px;">
-        <canvas id="forecastCanvas" width="600" height="205" style="width:100%;height:185px;display:block;"></canvas>
-      </div>
-      <div class="table-wrap" style="max-height:250px;">
-        <table>
-          <thead><tr><th>Година</th><th>Приходи</th><th>Похарчено</th><th>Чисто</th><th>Спестени</th><th>Натрупано</th></tr></thead>
-          <tbody id="forecastTableBody"></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <!-- TAB 6: GOALS -->
-  <div id="tab-goals" class="tab-pane hidden">
-    <div class="card">
-      <div class="card-title"><span>💎 Спестовни цели</span></div>
-      <div class="grid-3" style="margin-bottom:9px;">
-        <div class="field"><label>Цел</label><input type="text" id="goalTitle" placeholder="7-местен SUV" /></div>
-        <div class="field"><label>Сума</label><input type="number" id="goalTarget" placeholder="220000" /></div>
-        <div class="field"><label>Събрани</label><input type="number" id="goalSaved" placeholder="55000" /></div>
-      </div>
-      <button type="button" class="btn btn-green" style="width:100%;margin-bottom:10px;" id="btnAddGoal">+ Добави цел</button>
-      <div class="item-list" id="goalsListContainer"></div>
-    </div>
-  </div>
-</div>
-
-<!-- QUICK CALCULATOR MODAL -->
-<div class="modal-backdrop" id="quickCalcModal">
-  <div class="modal-card">
-    <div class="card-title">
-      <span>🧮 Бърз калкулатор</span>
-      <button type="button" class="btn btn-dark btn-sm" id="btnCloseQuickCalc">✕</button>
-    </div>
-    <div class="calc-pad-wrap">
-      <div class="calc-display" id="modalCalcDisplay">0</div>
-      <div class="calc-keys" id="modalCalcKeys">
-        <button type="button" class="calc-key clr" data-mck="C">C</button>
-        <button type="button" class="calc-key op" data-mck="DEL">⌫</button>
-        <button type="button" class="calc-key op" data-mck="%">%</button>
-        <button type="button" class="calc-key op" data-mck="/">÷</button>
-
-        <button type="button" class="calc-key" data-mck="7">7</button>
-        <button type="button" class="calc-key" data-mck="8">8</button>
-        <button type="button" class="calc-key" data-mck="9">9</button>
-        <button type="button" class="calc-key op" data-mck="*">×</button>
-
-        <button type="button" class="calc-key" data-mck="4">4</button>
-        <button type="button" class="calc-key" data-mck="5">5</button>
-        <button type="button" class="calc-key" data-mck="6">6</button>
-        <button type="button" class="calc-key op" data-mck="-">−</button>
-
-        <button type="button" class="calc-key" data-mck="1">1</button>
-        <button type="button" class="calc-key" data-mck="2">2</button>
-        <button type="button" class="calc-key" data-mck="3">3</button>
-        <button type="button" class="calc-key op" data-mck="+">+</button>
-
-        <button type="button" class="calc-key" data-mck="0">0</button>
-        <button type="button" class="calc-key" data-mck="00">00</button>
-        <button type="button" class="calc-key" data-mck=".">.</button>
-        <button type="button" class="calc-key eq" data-mck="=">=</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- EDIT DAY MODAL -->
-<div class="modal-backdrop" id="editDayModal">
-  <div class="modal-card">
-    <div class="card-title">
-      <span id="editDayTitle">📅 Ден</span>
-      <button type="button" class="btn btn-dark btn-sm" id="btnCloseEditDay">✕</button>
-    </div>
-    <input type="hidden" id="editDayKey" />
-    <div class="grid-2" style="margin-bottom:8px;">
-      <div class="field">
-        <label>Статус</label>
-        <select id="editDayStatus">
-          <option value="ok">☑️ Работен (ОК)</option>
-          <option value="off">❌ Почивен (Х)</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>Смяна</label>
-        <select id="editDayShift">
-          <option value="1">1-ва Първа ☀️</option>
-          <option value="2">2-ра Втора 🌆</option>
-          <option value="3">3-та Нощна 🌙</option>
-        </select>
-      </div>
-    </div>
-    <div class="grid-2" style="margin-bottom:8px;">
-      <div class="field"><label>Часове</label><input type="number" id="editDayHours" step="0.5" /></div>
-      <div class="field"><label>Отдел</label><input type="text" id="editDayDept" placeholder="Injection Shop / Paint Shop / Assembly" /></div>
-    </div>
-    <div class="field" style="margin-bottom:10px;">
-      <label>Фирма / Обект</label>
-      <input type="text" id="editDayPlace" placeholder="Plakor Czech s.r.o." />
-    </div>
-    <div style="display:flex;gap:8px;">
-      <button type="button" class="btn btn-green" style="flex:1;" id="btnSaveDayShift">✓ Запази</button>
-      <button type="button" class="btn btn-dark" id="btnClearDayShift">Изчисти</button>
-    </div>
-  </div>
-</div>
-
-<!-- VAULT BACKUP MODAL -->
-<div class="modal-backdrop" id="vaultModal">
-  <div class="modal-card">
-    <div class="card-title">
-      <span>🛡️ AES-256 Криптиран архив</span>
-      <button type="button" class="btn btn-dark btn-sm" id="btnCloseVaultModal">✕</button>
-    </div>
-    <button type="button" class="btn btn-green" style="width:100%;margin-bottom:10px;" id="btnExportEncrypted">⬇️ Изтегли криптиран .enc.json</button>
-    <div class="field">
-      <label>Възстанови от .enc.json</label>
-      <input type="file" id="inpImportEncrypted" accept=".json" />
-    </div>
-  </div>
-</div>
-
-<div class="toast" id="toastBox">Готово!</div>
-
-<script>
-(function() {
-  "use strict";
-
-  const VAULT_KEY = "shiftpay_pro_v22_vault";
-  const EUR_RATE = 25.2;
-  const DEFAULT_ADVANCE = 1500;
-  let activePassword = null;
-  let clickTimer = null;
-  let expandedPersonAnalyticsId = null;
-
-  const defaultState = {
-    currency: "CZK",
-    selectedPersonId: "p_venko",
-    editingPersonId: null,
-    selectedYear: new Date().getFullYear(),
-    selectedMonth: String(new Date().getMonth() + 1).padStart(2, "0"),
-    savingsSharePct: 30,
-    weekConfigs: {},
-    people: [
-      { id: "p_venko", name: "Венко", workplace: "Plakor Czech s.r.o.", hours: 7.5, rate: 165, carBonusMonthly: 1000, dept: "Injection Shop" },
-      { id: "p_emi", name: "Еми", workplace: "Plakor Czech s.r.o.", hours: 7.5, rate: 155, carBonusMonthly: 1000, dept: "Assembly" }
-    ],
-    shifts: {},
-    transactions: [],
-    shopLists: { cart: [], missing: [], fridge: [] },
-    activeShopView: "cart",
-    activeCategoryIdx: 0,
-    goals: []
-  };
-
-  let state = JSON.parse(JSON.stringify(defaultState));
-
-  function showToast(msg) {
-    const el = document.getElementById("toastBox");
-    el.textContent = msg;
-    el.classList.add("show");
-    clearTimeout(window._toastT);
-    window._toastT = setTimeout(() => el.classList.remove("show"), 2000);
-  }
-
-  function escapeHtml(s) {
-    return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-  }
-
-  function formatMoney(v) {
-    const n = Number(v) || 0;
-    return state.currency === "EUR" ? (n / EUR_RATE).toFixed(2) + " €" : Math.round(n).toLocaleString("bg-BG") + " Kč";
-  }
-
-  function getActivePerson() {
-    return state.people.find(p => p.id === state.selectedPersonId) || state.people[0];
-  }
-
-  function getWeekConfig(person, ymStr, wIdx) {
-    const k = `${person.id}|${ymStr}|w${wIdx}`;
-    const existing = state.weekConfigs[k] || {};
-    return {
-      shift: existing.shift || "1",
-      dept: existing.dept || person.dept || "Injection Shop",
-      place: existing.place || person.workplace || "Plakor Czech s.r.o.",
-      advTaken: !!existing.advTaken,
-      advAmount: existing.advAmount !== undefined ? Number(existing.advAmount) : DEFAULT_ADVANCE
-    };
-  }
-
-  // AES-256-GCM
-  const enc = new TextEncoder(), dec = new TextDecoder();
-  function b64e(b) { return btoa(String.fromCharCode(...new Uint8Array(b))); }
-  function b64d(s) { return Uint8Array.from(atob(s), c => c.charCodeAt(0)); }
-
-  async function deriveKey(pass, salt) {
-    const km = await crypto.subtle.importKey("raw", enc.encode(pass), "PBKDF2", false, ["deriveKey"]);
-    return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: 120000, hash: "SHA-256" }, km, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
-  }
-
-  async function encryptObj(obj, pass) {
-    const salt = crypto.getRandomValues(new Uint8Array(16));
-    const iv = crypto.getRandomValues(new Uint8Array(12));
-    const key = await deriveKey(pass, salt);
-    const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, enc.encode(JSON.stringify(obj)));
-    return JSON.stringify({ v: 22, alg: "AES-256-GCM", salt: b64e(salt), iv: b64e(iv), data: b64e(ct) });
-  }
-
-  async function decryptObj(str, pass) {
-    const p = JSON.parse(str);
-    const key = await deriveKey(pass, b64d(p.salt));
-    const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64d(p.iv) }, key, b64d(p.data));
-    return JSON.parse(dec.decode(pt));
-  }
-
-  async function saveEncryptedVault() {
-    if (!activePassword) return;
-    localStorage.setItem(VAULT_KEY, await encryptObj(state, activePassword));
-  }
-
-  function initLockUI() {
-    const hasVault = !!localStorage.getItem(VAULT_KEY);
-    document.getElementById("passConfirmWrap").classList.toggle("hidden", hasVault);
-    document.getElementById("passLabel1").textContent = hasVault ? "Парола за отключване" : "Създай парола (AES-256)";
-  }
-
-  document.getElementById("btnUnlockApp").addEventListener("click", async () => {
-    const p1 = document.getElementById("lockPassInput").value;
-    const p2 = document.getElementById("lockPassConfirm").value;
-    const err = document.getElementById("lockError");
-    err.textContent = "";
-    if (!p1 || p1.length < 4) { err.textContent = "Минимум 4 символа."; return; }
-    const existing = localStorage.getItem(VAULT_KEY);
-    if (!existing) {
-      if (p1 !== p2) { err.textContent = "Паролите не съвпадат."; return; }
-      activePassword = p1;
-      await saveEncryptedVault();
-    } else {
-      try {
-        const loaded = await decryptObj(existing, p1);
-        state = Object.assign(JSON.parse(JSON.stringify(defaultState)), loaded);
-        state.people.forEach(p => { if (p.carBonusMonthly === undefined) p.carBonusMonthly = 1000; });
-        activePassword = p1;
-      } catch (e) {
-        err.textContent = "Грешна парола!";
-        return;
-      }
-    }
-    document.getElementById("lockScreen").classList.add("hidden");
-    document.getElementById("mainAppContainer").classList.remove("hidden");
-    document.getElementById("savingsSharePct").value = state.savingsSharePct ?? 30;
-    populateYearSelect();
-    renderAll();
-  });
-
-  document.getElementById("btnLockNow").addEventListener("click", () => {
-    activePassword = null;
-    document.getElementById("lockPassInput").value = "";
-    document.getElementById("mainAppContainer").classList.add("hidden");
-    document.getElementById("lockScreen").classList.remove("hidden");
-    initLockUI();
-  });
-
-  document.getElementById("btnResetVault").addEventListener("click", () => {
-    if (confirm("Изтриване на всички криптирани данни?")) {
-      localStorage.removeItem(VAULT_KEY);
-      initLockUI();
-    }
-  });
-
-  function populateYearSelect() {
-    const ySel = document.getElementById("shiftYearSelect");
-    let opts = "";
-    for (let y = 2024; y <= 2050; y++) opts += `<option value="${y}">${y} г.</option>`;
-    ySel.innerHTML = opts;
-    ySel.value = String(state.selectedYear || new Date().getFullYear());
-    document.getElementById("shiftMonthSelect").value = String(state.selectedMonth || "01").padStart(2, "0");
-  }
-
-  document.getElementById("shiftYearSelect").addEventListener("change", e => {
-    state.selectedYear = Number(e.target.value);
-    saveEncryptedVault();
-    renderAll();
-  });
-
-  document.getElementById("shiftMonthSelect").addEventListener("change", e => {
-    state.selectedMonth = e.target.value;
-    saveEncryptedVault();
-    renderAll();
-  });
-
-  function switchTab(tab) {
-    document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-    document.querySelectorAll(".tab-pane").forEach(p => p.classList.toggle("hidden", p.id !== "tab-" + tab));
-    if (tab === "forecast") { renderMonthlyAnalytics(); renderForecast(); }
-    if (tab === "money") renderTransactions();
-    if (tab === "shop") renderShopping();
-  }
-
-  document.getElementById("navTabs").addEventListener("click", e => {
-    const b = e.target.closest(".nav-tab");
-    if (b) {
-      e.preventDefault();
-      switchTab(b.dataset.tab);
-    }
-  });
-
-  document.getElementById("currSelect").addEventListener("change", e => { state.currency = e.target.value; saveEncryptedVault(); renderAll(); });
-  document.getElementById("btnQuickIncome").addEventListener("click", () => { switchTab("money"); document.getElementById("txStatus").value = "actual"; document.getElementById("txType").value = "income"; });
-  document.getElementById("btnQuickExpense").addEventListener("click", () => { switchTab("money"); document.getElementById("txStatus").value = "actual"; document.getElementById("txType").value = "expense"; });
-  document.getElementById("btnQuickForecast").addEventListener("click", () => { switchTab("forecast"); });
-
-  // Handheld Calculator
-  function wireCalculator(displayId, keysId, attrName) {
-    let expr = "";
-    const disp = document.getElementById(displayId);
-    document.getElementById(keysId).addEventListener("click", e => {
-      const btn = e.target.closest(`[${attrName}]`);
-      if (!btn) return;
-      const k = btn.getAttribute(attrName);
-      if (k === "C") { expr = ""; disp.textContent = "0"; }
-      else if (k === "DEL") { expr = expr.slice(0, -1); disp.textContent = expr || "0"; }
-      else if (k === "=") {
-        try {
-          const sanitized = expr.replace(/%/g, "/100");
-          if (!/^[0-9+\-*/().\s]+$/.test(sanitized)) return;
-          const res = Function('"use strict";return (' + sanitized + ')')();
-          expr = Number.isFinite(res) ? String(Math.round(res * 10000) / 10000) : "0";
-          disp.textContent = expr;
-        } catch (err) {
-          disp.textContent = "Грешка";
-          expr = "";
-        }
-      } else {
-        expr += k;
-        disp.textContent = expr;
-      }
-    });
-  }
-  wireCalculator("handheldCalcDisplay", "handheldCalcKeys", "data-ck");
-  wireCalculator("modalCalcDisplay", "modalCalcKeys", "data-mck");
-
-  document.getElementById("btnOpenCalcModal").addEventListener("click", () => document.getElementById("quickCalcModal").classList.add("open"));
-  document.getElementById("btnOpenCalcModal2").addEventListener("click", () => document.getElementById("quickCalcModal").classList.add("open"));
-  document.getElementById("btnCloseQuickCalc").addEventListener("click", () => document.getElementById("quickCalcModal").classList.remove("open"));
-
-  // People
-  function renderPersonPills() {
-    document.getElementById("globalPersonPills").innerHTML = state.people.map(p => `
-      <button type="button" class="person-pill ${p.id === state.selectedPersonId ? "active" : ""}" data-sel-p="${p.id}">
-        👤 ${escapeHtml(p.name)} • ${p.rate} Kč/ч + 🚗 ${Number(p.carBonusMonthly ?? 1000)} Kč/мес.
-      </button>
-    `).join("");
-    const opts = state.people.map(p => `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)}</option>`).join("") + `<option value="Общо">Общо</option>`;
-    document.getElementById("txOwner").innerHTML = opts;
-    document.getElementById("txFilterOwner").innerHTML = `<option value="ALL">Всички хора</option>` + opts;
-  }
-
-  document.getElementById("globalPersonPills").addEventListener("click", e => {
-    const b = e.target.closest("[data-sel-p]");
-    if (!b) return;
-    state.selectedPersonId = b.dataset.selP;
-    saveEncryptedVault();
-    renderAll();
-  });
-
-  function renderPeopleList() {
-    document.getElementById("peopleListContainer").innerHTML = state.people.map(p => `
-      <div class="person-row ${p.id === state.editingPersonId ? "editing" : ""}" data-ed-p="${p.id}">
+  <!-- MAIN APPLICATION -->
+  <div class="app-wrap hidden" id="mainAppContainer">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-logo">⚡</div>
         <div>
-          <div style="font-weight:800;font-size:13.5px;">${escapeHtml(p.name)} <span style="color:#34d399;">(${p.rate} Kč/ч)</span> <span style="color:#fbbf24;font-size:12px;">• 🚗 +${Number(p.carBonusMonthly ?? 1000)} Kč/мес.</span></div>
-          <div style="font-size:11.5px;color:var(--muted);">🏭 ${escapeHtml(p.workplace)} • 🧩 ${escapeHtml(p.dept)} • ${p.hours}ч</div>
-        </div>
-        <div style="display:flex;gap:5px;">
-          <button type="button" class="circle-btn" data-ed-p="${p.id}">✏️</button>
-          ${state.people.length > 1 ? `<button type="button" class="circle-btn" data-del-p="${p.id}">🗑️</button>` : ""}
+          <div class="brand-title">ShiftPay Pro <span style="font-size:11px;color:#34d399;">v23</span></div>
+          <div class="brand-sub">Автор: Венелин Николаев Колев (Венко) • AES-256</div>
         </div>
       </div>
-    `).join("");
-  }
-
-  document.getElementById("peopleListContainer").addEventListener("click", e => {
-    const delBtn = e.target.closest("[data-del-p]");
-    if (delBtn) {
-      e.stopPropagation();
-      const id = delBtn.dataset.delP;
-      state.people = state.people.filter(p => p.id !== id);
-      if (state.selectedPersonId === id) state.selectedPersonId = state.people[0].id;
-      saveEncryptedVault();
-      renderAll();
-      return;
-    }
-    const row = e.target.closest("[data-ed-p]");
-    if (!row) return;
-    const p = state.people.find(x => x.id === row.dataset.edP);
-    if (!p) return;
-    state.editingPersonId = p.id;
-    document.getElementById("inpPersonName").value = p.name;
-    document.getElementById("inpPersonWorkplace").value = p.workplace;
-    document.getElementById("inpPersonRate").value = p.rate;
-    document.getElementById("inpPersonHours").value = p.hours;
-    document.getElementById("inpPersonCarBonus").value = p.carBonusMonthly ?? 1000;
-    document.getElementById("inpPersonDept").value = p.dept;
-    document.getElementById("btnCancelEditPerson").classList.remove("hidden");
-    renderPeopleList();
-  });
-
-  document.getElementById("btnSavePerson").addEventListener("click", () => {
-    const name = document.getElementById("inpPersonName").value.trim();
-    const workplace = document.getElementById("inpPersonWorkplace").value.trim() || "Plakor Czech s.r.o.";
-    const rate = parseFloat(document.getElementById("inpPersonRate").value) || 160;
-    const hours = parseFloat(document.getElementById("inpPersonHours").value) || 7.5;
-    const carBonusMonthly = parseFloat(document.getElementById("inpPersonCarBonus").value) ?? 1000;
-    const dept = document.getElementById("inpPersonDept").value.trim() || "Injection Shop";
-    if (!name) return;
-    if (state.editingPersonId) {
-      const idx = state.people.findIndex(p => p.id === state.editingPersonId);
-      if (idx !== -1) state.people[idx] = { id: state.editingPersonId, name, workplace, rate, hours, carBonusMonthly, dept };
-      state.editingPersonId = null;
-      document.getElementById("btnCancelEditPerson").classList.add("hidden");
-    } else {
-      const id = "p_" + Date.now();
-      state.people.push({ id, name, workplace, rate, hours, carBonusMonthly, dept });
-      state.selectedPersonId = id;
-    }
-    document.getElementById("inpPersonName").value = "";
-    saveEncryptedVault();
-    renderAll();
-    showToast("Профилът е запазен!");
-  });
-
-  document.getElementById("btnCancelEditPerson").addEventListener("click", () => {
-    state.editingPersonId = null;
-    document.getElementById("inpPersonName").value = "";
-    document.getElementById("btnCancelEditPerson").classList.add("hidden");
-    renderPeopleList();
-  });
-
-  function computeMonthShiftMetrics(person, y, m) {
-    const ymStr = `${y}-${String(m).padStart(2, "0")}`;
-    const daysInMonth = new Date(y, m, 0).getDate();
-    const weeks = [];
-    let cur = [];
-    let calMonFri = 0, workedDays = 0, workedMonFri = 0, explicitOffDays = 0;
-    let hrsTotal = 0, workNetTotal = 0;
-
-    for (let d = 1; d <= daysInMonth; d++) {
-      const dt = new Date(y, m - 1, d);
-      const dow = dt.getDay();
-      const isWk = dow >= 1 && dow <= 5;
-      if (isWk) calMonFri++;
-      const dateStr = `${ymStr}-${String(d).padStart(2, "0")}`;
-      const key = `${person.id}|${dateStr}`;
-      const rec = state.shifts[key];
-      if (rec && rec.status === "ok") {
-        workedDays++;
-        if (isWk) workedMonFri++;
-        const h = Number(rec.hours || person.hours);
-        hrsTotal += h;
-        workNetTotal += h * Number(person.rate);
-      } else if (rec && rec.status === "off") {
-        explicitOffDays++;
-      }
-      cur.push({ d, dow, isWk, dateStr, key, rec });
-      if (dow === 0 || d === daysInMonth) { weeks.push(cur); cur = []; }
-    }
-
-    let advancesTakenCount = 0, advancesTotal = 0;
-    weeks.forEach((_, wIdx) => {
-      const wcfg = getWeekConfig(person, ymStr, wIdx);
-      if (wcfg.advTaken) {
-        advancesTakenCount++;
-        advancesTotal += Number(wcfg.advAmount || 0);
-      }
-    });
-
-    const carExtraTotal = Number(person.carBonusMonthly ?? 1000);
-    const nonWorkingDays = Math.max(0, calMonFri - workedMonFri);
-    const grossEarnedWithCar = workNetTotal + carExtraTotal;
-    const netRemainingAfterAdvances = grossEarnedWithCar - advancesTotal;
-
-    return {
-      ymStr, weeks, calMonFri, workedDays, workedMonFri, explicitOffDays,
-      nonWorkingDays, hrsTotal, workNetTotal, carExtraTotal,
-      advancesTakenCount, advancesTotal, grossEarnedWithCar, netRemainingAfterAdvances
-    };
-  }
-
-  function computeHouseholdMonthSummary() {
-    const y = Number(state.selectedYear);
-    const m = Number(state.selectedMonth);
-    const ymStr = `${y}-${String(m).padStart(2, "0")}`;
-
-    const perPerson = state.people.map(p => ({
-      person: p,
-      metrics: computeMonthShiftMetrics(p, y, m)
-    }));
-
-    const totalWorkNet = perPerson.reduce((s, x) => s + x.metrics.workNetTotal, 0);
-    const totalCarExtra = perPerson.reduce((s, x) => s + x.metrics.carExtraTotal, 0);
-    const totalAdvances = perPerson.reduce((s, x) => s + x.metrics.advancesTotal, 0);
-    const totalNetToReceive = perPerson.reduce((s, x) => s + x.metrics.netRemainingAfterAdvances, 0);
-    const totalGrossFromShifts = totalWorkNet + totalCarExtra;
-
-    let monthExpenses = 0, monthExtraIncome = 0, monthLoggedSavings = 0;
-    state.transactions.forEach(t => {
-      if ((t.date || "").startsWith(ymStr)) {
-        if (t.type === "expense") monthExpenses += Number(t.amount || 0);
-        if (t.type === "income") monthExtraIncome += Number(t.amount || 0);
-        if (t.type === "saving") monthLoggedSavings += Number(t.amount || 0);
-      }
-    });
-
-    const totalIncome = totalGrossFromShifts + monthExtraIncome;
-    const netAfterExpenses = totalIncome - monthExpenses;
-    const savPct = Math.max(0, Math.min(100, Number(state.savingsSharePct ?? 30)));
-    const plannedSavingsShare = Math.max(0, netAfterExpenses * (savPct / 100));
-    const totalSavedCombined = plannedSavingsShare + monthLoggedSavings;
-
-    return {
-      y, m, ymStr, perPerson,
-      totalWorkNet, totalCarExtra, totalAdvances, totalNetToReceive,
-      totalIncome, monthExpenses, netAfterExpenses,
-      savPct, plannedSavingsShare, monthLoggedSavings, totalSavedCombined
-    };
-  }
-
-  function renderTopSummaryStrip() {
-    const activeP = getActivePerson();
-    const activeMet = computeMonthShiftMetrics(activeP, Number(state.selectedYear), Number(state.selectedMonth));
-    const hh = computeHouseholdMonthSummary();
-
-    document.getElementById("topSummaryStrip").innerHTML = `
-      <div class="tss-box">
-        <div class="tss-lbl">👤 ${escapeHtml(activeP.name)} чисто</div>
-        <div class="tss-val" style="color:#34d399;">${formatMoney(activeMet.netRemainingAfterAdvances)}</div>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+        <button type="button" class="role-pill admin" id="btnToggleRole" title="Превключи между Администратор и Потребител">👑 Админ</button>
+        <select id="currSelect" class="pill-select">
+          <option value="CZK">CZK Kč</option>
+          <option value="EUR">EUR €</option>
+        </select>
+        <button type="button" class="icon-btn-top" id="btnOpenCalcModal" title="Калкулатор">🧮</button>
+        <button type="button" class="icon-btn-top" id="btnLockNow" title="Заключи">🔒</button>
       </div>
-      <div class="tss-box">
-        <div class="tss-lbl">💰 Приходи (${hh.ymStr})</div>
-        <div class="tss-val" style="color:#60a5fa;">${formatMoney(hh.totalIncome)}</div>
+    </div>
+
+    <div class="controls-row">
+      <button type="button" class="icon-btn-top" id="btnQuickIncome">💰 +Приход</button>
+      <button type="button" class="icon-btn-top" id="btnQuickExpense">💸 +Разход</button>
+      <button type="button" class="icon-btn-top" id="btnQuickForecast">🔮 +Прогноза</button>
+      <button type="button" class="icon-btn-top" id="btnOpenVaultModal">🛡️ Архив</button>
+      <span id="licenseBadgeTop" class="badge-chip" style="margin:0;padding:5px 10px;">⭐ Pro Лиценз Активен</span>
+    </div>
+
+    <!-- 8 Tabs (clean, no salary/expense clutter pinned above every sub-menu) -->
+    <div class="nav-tabs" id="navTabs">
+      <button type="button" class="nav-tab active" data-tab="shifts">📅<span class="lbl">Смени</span></button>
+      <button type="button" class="nav-tab" data-tab="money">💸<span class="lbl">Движения</span></button>
+      <button type="button" class="nav-tab" data-tab="shop">🛒<span class="lbl">Пазар</span></button>
+      <button type="button" class="nav-tab" data-tab="calc">🧮<span class="lbl">Калкулатор</span></button>
+      <button type="button" class="nav-tab" data-tab="forecast">📈<span class="lbl">Прогнози</span></button>
+      <button type="button" class="nav-tab" data-tab="goals">💎<span class="lbl">Цели</span></button>
+      <button type="button" class="nav-tab" data-tab="buy">🛒<span class="lbl">Купи</span></button>
+      <button type="button" class="nav-tab" data-tab="contact">📩<span class="lbl">Контакти</span></button>
+    </div>
+
+    <div class="ai-box">
+      <div class="ai-input-row">
+        <input type="text" id="aiInput" class="ai-input" placeholder="AI: прогноза приход 28000 заплата Венко / разход 500 храна Еми..." />
+        <button type="button" class="ai-btn" id="aiSendBtn">↵</button>
       </div>
-      <div class="tss-box">
-        <div class="tss-lbl">💸 Похарчено</div>
-        <div class="tss-val" style="color:#f87171;">${formatMoney(hh.monthExpenses)}</div>
+      <div class="ai-status" id="aiStatus">AI асистент готов • При клик на потребител всеки вижда само своите данни, а Админ вижда всички.</div>
+    </div>
+
+    <!-- User Switcher: clicking a user switches to their isolated personal view -->
+    <div class="person-bar">
+      <div class="person-pills" id="globalPersonPills"></div>
+      <div id="viewScopeHint" style="font-size:11px;color:#93c5fd;font-weight:700;"></div>
+    </div>
+
+    <!-- TAB 1: SHIFTS -->
+    <div id="tab-shifts" class="tab-pane">
+      <div class="card" id="adminPeopleCard">
+        <div class="card-title"><span>👥 Хора, фирма, НЕТО ставка и Екстра за кола (на месец)</span></div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <div class="field"><label>Име</label><input type="text" id="inpPersonName" placeholder="Венко / Еми" /></div>
+          <div class="field"><label>Фирма / Обект</label><input type="text" id="inpPersonWorkplace" placeholder="Plakor Czech s.r.o." /></div>
+        </div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <div class="field"><label>Нето ставка (CZK/ч)</label><input type="number" id="inpPersonRate" value="165" step="0.5" /></div>
+          <div class="field"><label>Часове на смяна</label><input type="number" id="inpPersonHours" value="7.5" step="0.5" /></div>
+        </div>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div class="field"><label>🚗 Екстра за кола (CZK / месец на човек)</label><input type="number" id="inpPersonCarBonus" value="1000" step="50" /></div>
+          <div class="field"><label>Отдел по подразбиране</label><input type="text" id="inpPersonDept" value="Injection Shop" /></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-green" id="btnSavePerson">+ Добави / Запази</button>
+          <button type="button" class="btn btn-dark hidden" id="btnCancelEditPerson">Отказ</button>
+        </div>
+        <div class="people-list" id="peopleListContainer"></div>
       </div>
-      <div class="tss-box">
-        <div class="tss-lbl">💎 Спестени (${hh.savPct}%)</div>
-        <div class="tss-val" style="color:#c4b5fd;">${formatMoney(hh.totalSavedCombined)}</div>
-      </div>
-    `;
-  }
 
-  function shiftLbl(c) {
-    return c === "2" ? "2-ра Втора 🌆" : (c === "3" ? "3-та Нощна 🌙" : "1-ва Първа ☀️");
-  }
-
-  function renderWeeklyShifts() {
-    const person = getActivePerson();
-    const y = Number(state.selectedYear);
-    const m = Number(state.selectedMonth);
-    const dayNames = ["Нд", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
-    const met = computeMonthShiftMetrics(person, y, m);
-
-    document.getElementById("shiftKpiGrid").innerHTML = `
-      <div class="kpi-box"><div class="kpi-lbl">☑️ Работни дни</div><div class="kpi-val" style="color:#34d399;">${met.workedDays} дни (${met.hrsTotal.toFixed(1)} ч)</div></div>
-      <div class="kpi-box"><div class="kpi-lbl">❌ Неработни (Пн–Пт)</div><div class="kpi-val" style="color:#f87171;">${met.nonWorkingDays} дни</div></div>
-      <div class="kpi-box"><div class="kpi-lbl">🚗 Екстра кола / мес.</div><div class="kpi-val" style="color:#fbbf24;">+${formatMoney(met.carExtraTotal)}</div></div>
-      <div class="kpi-box"><div class="kpi-lbl">💵 Взети аванси</div><div class="kpi-val" style="color:#f59e0b;">-${formatMoney(met.advancesTotal)}</div></div>
-      <div class="kpi-box"><div class="kpi-lbl">💼 Общо с кола</div><div class="kpi-val" style="color:#60a5fa;">${formatMoney(met.grossEarnedWithCar)}</div></div>
-      <div class="kpi-box"><div class="kpi-lbl">💰 Чисто за получаване</div><div class="kpi-val" style="color:#34d399;">${formatMoney(met.netRemainingAfterAdvances)}</div></div>
-    `;
-
-    document.getElementById("weeklyShiftsContainer").innerHTML = met.weeks.map((wk, wIdx) => {
-      const wcfg = getWeekConfig(person, met.ymStr, wIdx);
-
-      return `
-        <div class="week-block">
-          <div class="week-header">
-            <div class="week-title">📆 Седмица ${wIdx + 1} (${wk[0].d} – ${wk[wk.length - 1].d}.${String(m).padStart(2, "0")}.${y})</div>
-            <div style="display:flex;gap:5px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-green btn-sm" data-fill-wk="${wIdx}">⚡ Попълни Пн–Пт</button>
-              <button type="button" class="btn btn-dark btn-sm" data-clr-wk="${wIdx}">Изчисти</button>
-            </div>
-          </div>
-
-          <!-- PER-WEEK SHIFT + DEPARTMENT SELECTORS + 1500 ADVANCE -->
-          <div class="week-controls-box">
-            <div class="week-select-row">
-              <div class="w-mini-field">
-                <label>🔄 Смяна за седмица ${wIdx + 1}</label>
-                <select data-wk-shift-sel="${wIdx}">
-                  <option value="1" ${wcfg.shift === "1" ? "selected" : ""}>1-ва Първа ☀️</option>
-                  <option value="2" ${wcfg.shift === "2" ? "selected" : ""}>2-ра Втора 🌆</option>
-                  <option value="3" ${wcfg.shift === "3" ? "selected" : ""}>3-та Нощна 🌙</option>
-                </select>
-              </div>
-              <div class="w-mini-field">
-                <label>🧩 Отдел за седмица ${wIdx + 1}</label>
-                <input type="text" data-wk-dept-inp="${wIdx}" value="${escapeHtml(wcfg.dept)}" placeholder="Отдел..." />
-              </div>
-            </div>
-
-            <div class="advance-row-pill ${wcfg.advTaken ? "taken" : ""}" data-adv-toggle="${wIdx}">
-              <div style="display:flex;align-items:center;gap:7px;">
-                <span class="advance-check">${wcfg.advTaken ? "✓" : ""}</span>
-                <span style="font-size:12px;font-weight:800;color:${wcfg.advTaken ? "#fde68a" : "#cbd5e1"};">
-                  💵 Аванс за седмица ${wIdx + 1}
-                </span>
-              </div>
-              <div style="display:flex;align-items:center;gap:5px;">
-                <input type="number" class="advance-amt-input" data-adv-amt="${wIdx}" value="${wcfg.advAmount}" step="100" />
-                <span style="font-size:11px;color:var(--muted);">Kč</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- CLEAN SIDE-BY-SIDE BORDERED ROWS FOR EACH DAY -->
-          <div class="week-rows-list">
-            ${wk.map(it => {
-              const isOk = it.rec && it.rec.status === "ok";
-              const isOff = it.rec && it.rec.status === "off";
-              const cls = isOk ? "status-ok" : (isOff ? "status-off" : (it.isWk ? "" : "weekend"));
-              const pill = isOk ? "ОК" : (isOff ? "✕ ПОЧИВЕН" : (it.isWk ? "Свободен" : "Уикенд"));
-              const checkSymbol = isOk ? "✓" : (isOff ? "✕" : "");
-              const sc = it.rec ? (it.rec.shift || wcfg.shift) : wcfg.shift;
-              const h = it.rec ? (it.rec.hours || person.hours) : person.hours;
-              const dept = it.rec ? (it.rec.dept || wcfg.dept) : wcfg.dept;
-              const place = it.rec ? (it.rec.place || person.workplace) : person.workplace;
-
-              return `
-                <div class="day-row-card ${cls}" data-day="${it.dateStr}" data-widx="${wIdx}">
-                  <div class="day-row-left">
-                    <span class="day-checkbox">${checkSymbol}</span>
-                    <div>
-                      <div class="day-row-title">${it.d}.${String(m).padStart(2, "0")} (${dayNames[it.dow]}) • ${shiftLbl(sc)}</div>
-                      <div class="day-row-sub">🧩 ${escapeHtml(dept)} • 🏭 ${escapeHtml(place)} (${h}ч)</div>
-                    </div>
-                  </div>
-                  <div class="day-row-right">
-                    <div>
-                      ${isOk
-                        ? `<div class="day-row-money">+${formatMoney(h * person.rate)}</div>`
-                        : (isOff ? `<div style="font-size:11px;font-weight:700;color:#fca5a5;">Почивен</div>` : `<div style="font-size:11px;color:var(--muted);">0 Kč</div>`)}
-                      <span class="day-status-badge">${pill}</span>
-                    </div>
-                    <button type="button" class="row-ed-btn" data-ed-day="${it.dateStr}">✏️</button>
-                  </div>
-                </div>
-              `;
-            }).join("")}
+      <div class="card">
+        <div class="card-title"><span>📅 График по седмици — падащо меню за Смяна и Отдел</span></div>
+        <div class="ym-selector-bar">
+          <div class="field"><label>📆 Избери Година</label><select id="shiftYearSelect"></select></div>
+          <div class="field">
+            <label>🗓️ Избери Месец</label>
+            <select id="shiftMonthSelect">
+              <option value="01">Януари (01)</option><option value="02">Февруари (02)</option>
+              <option value="03">Март (03)</option><option value="04">Април (04)</option>
+              <option value="05">Май (05)</option><option value="06">Юни (06)</option>
+              <option value="07">Юли (07)</option><option value="08">Август (08)</option>
+              <option value="09">Септември (09)</option><option value="10">Октомври (10)</option>
+              <option value="11">Ноември (11)</option><option value="12">Декември (12)</option>
+            </select>
           </div>
         </div>
-      `;
-    }).join("");
-
-    document.getElementById("monthClosingCard").innerHTML = `
-      <div style="font-size:13.5px;font-weight:800;color:#93c5fd;margin-bottom:6px;">
-        📊 Обобщение за ${String(m).padStart(2, "0")}.${y} • ${escapeHtml(person.name)}
+        <div class="kpi-grid" id="shiftKpiGrid"></div>
+        <div id="weeklyShiftsContainer"></div>
+        <div class="summary-box" id="monthClosingCard"></div>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-blue" id="btnTransferMonthToForecast">📤 Прехвърли месечните данни в Прогнози</button>
+        </div>
       </div>
-      <div class="summary-line"><span>Работни дни (${met.hrsTotal.toFixed(1)} ч):</span><strong style="color:#34d399;">${met.workedDays} дни • ${formatMoney(met.workNetTotal)}</strong></div>
-      <div class="summary-line"><span>Неработни дни (Пн–Пт):</span><strong style="color:#f87171;">${met.nonWorkingDays} дни</strong></div>
-      <div class="summary-line"><span>🚗 Екстра кола (месечно):</span><strong style="color:#fbbf24;">+${formatMoney(met.carExtraTotal)}</strong></div>
-      <div class="summary-line"><span>💵 Аванси (${met.advancesTakenCount} седм.):</span><strong style="color:#f59e0b;">-${formatMoney(met.advancesTotal)}</strong></div>
-      <div class="summary-line"><span>💰 <b>Чисто за получаване:</b></span><strong style="color:#34d399;">${formatMoney(met.netRemainingAfterAdvances)}</strong></div>
-    `;
+    </div>
 
-    window._wks = met.weeks;
-  }
+    <!-- TAB 2: TRANSACTIONS -->
+    <div id="tab-money" class="tab-pane hidden">
+      <div class="card">
+        <div class="card-title"><span>💸 Приходи, разходи, спестявания и прогнози</span></div>
+        <div class="grid-3" style="margin-bottom:8px;">
+          <div class="field"><label>Статус</label><select id="txStatus"><option value="actual">✅ Реално</option><option value="forecast">🔮 Прогнозно</option></select></div>
+          <div class="field"><label>Тип</label><select id="txType"><option value="income">💰 Приход (+)</option><option value="expense">💸 Разход (-)</option><option value="saving">💎 Спестяване</option></select></div>
+          <div class="field"><label>На кого е</label><select id="txOwner"></select></div>
+        </div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <div class="field"><label>Сума</label><input type="number" id="txAmount" placeholder="12000" /></div>
+          <div class="field"><label>Описание</label><input type="text" id="txNote" placeholder="Наем / Храна / Ток / Заплата" /></div>
+        </div>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div class="field"><label>Дата</label><input type="date" id="txDate" /></div>
+          <div class="field" style="display:flex;align-items:flex-end;"><button type="button" class="btn btn-green" style="width:100%;" id="btnAddTx">+ Запиши движение</button></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">
+          <span>📜 Реални и прогнозни движения</span>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <select id="txFilterStatus" class="pill-select" style="font-size:11.5px;"><option value="ALL">Всички</option><option value="actual">✅ Реални</option><option value="forecast">🔮 Прогнозни</option></select>
+            <select id="txFilterOwner" class="pill-select" style="font-size:11.5px;"><option value="ALL">Всички хора</option></select>
+          </div>
+        </div>
+        <div class="kpi-grid" id="moneyKpiGrid"></div>
+        <div class="item-list" id="txListContainer"></div>
+      </div>
+    </div>
 
-  document.getElementById("weeklyShiftsContainer").addEventListener("change", e => {
-    const person = getActivePerson();
-    const ymStr = `${state.selectedYear}-${String(state.selectedMonth).padStart(2, "0")}`;
+    <!-- TAB 3: SHOP -->
+    <div id="tab-shop" class="tab-pane hidden">
+      <div class="card">
+        <div class="card-title"><span>🛒 Каталог „Пазар“</span></div>
+        <div class="field" style="margin-bottom:9px;"><input type="text" id="shopSearchInput" placeholder="Търси продукт..." /></div>
+        <div class="cat-grid" id="shopCategoryButtons"></div>
+        <div class="prod-catalog" id="shopProductCatalog"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">
+          <span>📋 Списъци</span>
+          <div style="display:flex;gap:4px;">
+            <button type="button" class="btn btn-blue btn-sm" data-shoplist="cart">🛒 Пазар</button>
+            <button type="button" class="btn btn-amber btn-sm" data-shoplist="missing">⚠️ Липсва</button>
+            <button type="button" class="btn btn-dark btn-sm" data-shoplist="fridge">❄️ Хладилник</button>
+          </div>
+        </div>
+        <div class="item-list" id="activeShopListContainer"></div>
+      </div>
+    </div>
 
-    const sel = e.target.closest("[data-wk-shift-sel]");
-    if (sel) {
-      const wIdx = Number(sel.dataset.wkShiftSel);
-      const k = `${person.id}|${ymStr}|w${wIdx}`;
-      const cur = getWeekConfig(person, ymStr, wIdx);
-      cur.shift = sel.value;
-      state.weekConfigs[k] = cur;
-      (window._wks[wIdx] || []).forEach(it => {
-        if (state.shifts[it.key] && state.shifts[it.key].status === "ok") state.shifts[it.key].shift = sel.value;
-      });
-      saveEncryptedVault();
-      renderAll();
-      return;
-    }
+    <!-- TAB 4: CALCULATOR -->
+    <div id="tab-calc" class="tab-pane hidden">
+      <div class="card">
+        <div class="card-title"><span>🧮 Бърз калкулатор</span></div>
+        <div class="calc-pad-wrap">
+          <div class="calc-display" id="handheldCalcDisplay">0</div>
+          <div class="calc-keys" id="handheldCalcKeys">
+            <button type="button" class="calc-key clr" data-ck="C">C</button><button type="button" class="calc-key op" data-ck="DEL">⌫</button><button type="button" class="calc-key op" data-ck="%">%</button><button type="button" class="calc-key op" data-ck="/">÷</button>
+            <button type="button" class="calc-key" data-ck="7">7</button><button type="button" class="calc-key" data-ck="8">8</button><button type="button" class="calc-key" data-ck="9">9</button><button type="button" class="calc-key op" data-ck="*">×</button>
+            <button type="button" class="calc-key" data-ck="4">4</button><button type="button" class="calc-key" data-ck="5">5</button><button type="button" class="calc-key" data-ck="6">6</button><button type="button" class="calc-key op" data-ck="-">−</button>
+            <button type="button" class="calc-key" data-ck="1">1</button><button type="button" class="calc-key" data-ck="2">2</button><button type="button" class="calc-key" data-ck="3">3</button><button type="button" class="calc-key op" data-ck="+">+</button>
+            <button type="button" class="calc-key" data-ck="0">0</button><button type="button" class="calc-key" data-ck="00">00</button><button type="button" class="calc-key" data-ck=".">.</button><button type="button" class="calc-key eq" data-ck="=">=</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>⏱️ Калкулатор Нето заплата + Екстра кола</span></div>
+        <div class="grid-3" style="margin-bottom:10px;">
+          <div class="field"><label>Часове</label><input type="number" id="calcHours" value="165" /></div>
+          <div class="field"><label>Нето ставка</label><input type="number" id="calcRate" value="165" /></div>
+          <div class="field"><label>🚗 Екстра кола / мес.</label><input type="number" id="calcBonus" value="1000" /></div>
+        </div>
+        <button type="button" class="btn btn-blue" style="width:100%;margin-bottom:10px;" id="btnRecalcSalary">Изчисли заплата</button>
+        <div id="salaryCalcOutput" class="kpi-grid"></div>
+      </div>
+    </div>
 
-    const deptInp = e.target.closest("[data-wk-dept-inp]");
-    if (deptInp) {
-      const wIdx = Number(deptInp.dataset.wkDeptInp);
-      const k = `${person.id}|${ymStr}|w${wIdx}`;
-      const cur = getWeekConfig(person, ymStr, wIdx);
-      cur.dept = deptInp.value.trim() || person.dept;
-      state.weekConfigs[k] = cur;
-      (window._wks[wIdx] || []).forEach(it => {
-        if (state.shifts[it.key] && state.shifts[it.key].status === "ok") state.shifts[it.key].dept = cur.dept;
-      });
-      saveEncryptedVault();
-      renderAll();
-      return;
-    }
+    <!-- TAB 5: FORECAST & ANALYTICS -->
+    <div id="tab-forecast" class="tab-pane hidden">
+      <div class="card">
+        <div class="card-title"><span>📊 Справки, приходи, разходи и графика</span></div>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div class="field"><label>💎 Спестовен дял (%)</label><input type="number" id="savingsSharePct" value="30" min="0" max="100" step="5" /></div>
+          <div class="field"><label>📅 Избран месец</label><div style="background:#090e1a;border:1px solid var(--border);border-radius:10px;padding:8px 10px;font-weight:800;color:#93c5fd;" id="analyticsYmLabel"></div></div>
+        </div>
+        <div class="kpi-grid" id="overviewFourCards"></div>
+        <div id="interactivePeopleBreakdown"></div>
+        <div class="summary-box" id="householdBudgetCard" style="margin-bottom:12px;"></div>
+        <div style="background:#090e1a;border:1px solid var(--border);border-radius:12px;padding:10px;margin-bottom:8px;">
+          <canvas id="monthlyAnalyticsCanvas" width="600" height="225" style="width:100%;height:205px;display:block;"></canvas>
+        </div>
+        <div id="monthlyAnalyticsLegend" style="font-size:11.5px;color:#cbd5e1;line-height:1.6;"></div>
+      </div>
 
-    const advAmtInp = e.target.closest("[data-adv-amt]");
-    if (advAmtInp) {
-      const wIdx = Number(advAmtInp.dataset.advAmt);
-      const k = `${person.id}|${ymStr}|w${wIdx}`;
-      const cur = getWeekConfig(person, ymStr, wIdx);
-      cur.advAmount = parseFloat(advAmtInp.value) || 0;
-      state.weekConfigs[k] = cur;
-      saveEncryptedVault();
-      renderAll();
-    }
-  });
+      <div class="card">
+        <div class="card-title"><span>📈 Дългосрочна прогноза 2026 – 2050 г.</span></div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <div class="field"><label>Начален капитал</label><input type="number" id="fcStartCapital" value="50000" /></div>
+          <div class="field"><label>Мес. приходи / бюджет</label><input type="number" id="fcMonthlyIncome" value="62000" /></div>
+        </div>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div class="field"><label>Мес. похарчено / разходи</label><input type="number" id="fcMonthlyExpense" value="35000" /></div>
+          <div class="field" style="display:flex;align-items:flex-end;"><button type="button" class="btn btn-blue" style="width:100%;" id="btnSyncForecastFromMonth">🔄 Зареди от Смени и Движения</button></div>
+        </div>
+        <button type="button" class="btn btn-green" style="width:100%;margin-bottom:10px;" id="btnUpdateForecast">Обнови прогноза 2050</button>
+        <div style="background:#090e1a;border:1px solid var(--border);border-radius:12px;padding:8px;">
+          <canvas id="forecastCanvas" width="600" height="205" style="width:100%;height:185px;display:block;"></canvas>
+        </div>
+        <div class="table-wrap" style="max-height:250px;">
+          <table>
+            <thead><tr><th>Година</th><th>Приходи</th><th>Похарчено</th><th>Чисто</th><th>Спестени</th><th>Натрупано</th></tr></thead>
+            <tbody id="forecastTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
 
-  document.getElementById("weeklyShiftsContainer").addEventListener("click", e => {
-    if (e.target.closest("[data-adv-amt]") || e.target.closest("[data-wk-dept-inp]") || e.target.closest("[data-wk-shift-sel]")) {
-      e.stopPropagation();
-      return;
-    }
+    <!-- TAB 6: GOALS -->
+    <div id="tab-goals" class="tab-pane hidden">
+      <div class="card">
+        <div class="card-title"><span>💎 Спестовни цели</span></div>
+        <div class="grid-3" style="margin-bottom:9px;">
+          <div class="field"><label>Цел</label><input type="text" id="goalTitle" placeholder="7-местен SUV" /></div>
+          <div class="field"><label>Сума</label><input type="number" id="goalTarget" placeholder="220000" /></div>
+          <div class="field"><label>Събрани</label><input type="number" id="goalSaved" placeholder="55000" /></div>
+        </div>
+        <button type="button" class="btn btn-green" style="width:100%;margin-bottom:10px;" id="btnAddGoal">+ Добави цел</button>
+        <div class="item-list" id="goalsListContainer"></div>
+      </div>
+    </div>
 
-    const person = getActivePerson();
-    const ymStr = `${state.selectedYear}-${String(state.selectedMonth).padStart(2, "0")}`;
+    <!-- TAB 7: BUY APP / LICENSE -->
+    <div id="tab-buy" class="tab-pane hidden">
+      <div class="card">
+        <div class="card-title"><span>🛒 Покупка и лицензиране на ShiftPay Pro</span></div>
+        <div class="license-box">
+          <div style="font-size:14px;font-weight:800;color:#6ee7b7;margin-bottom:4px;">⭐ Пълна версия ShiftPay Pro v23 (Еднократен лиценз)</div>
+          <div style="font-size:12px;color:#cbd5e1;margin-bottom:10px;">
+            Включва неограничени смени и отдели по седмици, калкулатор за заплати и екстра за кола, приходи/разходи, прогнози до 2050 г., AES-256 криптиране и роли Администратор / Потребител.
+          </div>
+          <div class="grid-3" style="margin-bottom:10px;">
+            <div class="kpi-box"><div class="kpi-lbl">Личен пакет (1 потребител)</div><div class="kpi-val" style="color:#34d399;">19 € / 480 Kč</div></div>
+            <div class="kpi-box"><div class="kpi-lbl">Семеен / Екипен пакет</div><div class="kpi-val" style="color:#60a5fa;">39 € / 980 Kč</div></div>
+            <div class="kpi-box"><div class="kpi-lbl">Фирмен / Персонализиран</div><div class="kpi-val" style="color:#c4b5fd;">По запитване</div></div>
+          </div>
+          <div class="field" style="margin-bottom:8px;">
+            <label>Въведи лицензен ключ за активация (пример: <code>SHIFTPAY-PRO-2026</code>)</label>
+            <input type="text" id="inpLicenseKey" placeholder="SHIFTPAY-PRO-2026" />
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-green" id="btnActivateLicense">✓ Активирай лиценз</button>
+            <button type="button" class="btn btn-purple" id="btnRequestPurchase">📩 Заявка за покупка</button>
+          </div>
+          <div id="licenseStatusText" style="margin-top:8px;font-size:12px;color:#93c5fd;font-weight:700;"></div>
+        </div>
+      </div>
+    </div>
 
-    const advBox = e.target.closest("[data-adv-toggle]");
-    if (advBox) {
-      e.stopPropagation();
-      const wIdx = Number(advBox.dataset.advToggle);
-      const k = `${person.id}|${ymStr}|w${wIdx}`;
-      const cur = getWeekConfig(person, ymStr, wIdx);
-      cur.advTaken = !cur.advTaken;
-      state.weekConfigs[k] = cur;
-      saveEncryptedVault();
-      renderAll();
-      showToast(cur.advTaken ? `💵 Аванс ${formatMoney(cur.advAmount)} отбелязан` : "Авансът е изключен");
-      return;
-    }
+    <!-- TAB 8: CREATOR & CONTACTS PAGE -->
+    <div id="tab-contact" class="tab-pane hidden">
+      <div class="card">
+        <div class="card-title"><span>📩 Създател и Контакти</span></div>
+        <div class="creator-card" style="margin-bottom:12px;">
+          <div style="font-size:15px;font-weight:900;color:#34d399;margin-bottom:4px;">👨‍💻 Създател: Венелин Николаев Колев (Венко)</div>
+          <div>📍 Локация: <b>Bílovec, Чехия</b> (родом от България)</div>
+          <div>📞 Телефон: <b><a href="tel:+359885363640" style="color:#93c5fd;text-decoration:none;">+359 885 363 640</a></b></div>
+          <div>✉️ Имейл: <b><a href="mailto:venelinkolev7@gmail.com" style="color:#93c5fd;text-decoration:none;">venelinkolev7@gmail.com</a></b></div>
+          <div>🛡️ Сигурност: Локално AES-256-GCM криптиране в браузъра, без външен сървър за личните записи.</div>
+        </div>
 
-    const fw = e.target.closest("[data-fill-wk]");
-    if (fw) {
-      const idx = Number(fw.dataset.fillWk);
-      const wcfg = getWeekConfig(person, ymStr, idx);
-      (window._wks[idx] || []).forEach(it => {
-        if (it.isWk) state.shifts[it.key] = { status: "ok", shift: wcfg.shift, dept: wcfg.dept, hours: person.hours, place: person.workplace };
-      });
-      saveEncryptedVault();
-      renderAll();
-      showToast(`Попълнена Седмица ${idx + 1}`);
-      return;
-    }
+        <div class="card-title"><span>✉️ Бързо съобщение / заявка</span></div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <div class="field"><label>Твоето име</label><input type="text" id="contactName" placeholder="Име и фамилия" /></div>
+          <div class="field"><label>Имейл или телефон за връзка</label><input type="text" id="contactReplyTo" placeholder="name@example.com / +420..." /></div>
+        </div>
+        <div class="field" style="margin-bottom:10px;">
+          <label>Съобщение (покупка, въпрос, идея или поддръжка)</label>
+          <textarea id="contactMessage" rows="3" placeholder="Напиши съобщение до Венелин Николаев Колев..."></textarea>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-green" id="btnSendContactMail">📤 Изпрати по имейл</button>
+          <button type="button" class="btn btn-dark" id="btnSaveContactNote">💾 Запази в архива</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-    const cw = e.target.closest("[data-clr-wk]");
-    if (cw) {
-      const idx = Number(cw.dataset.clrWk);
-      (window._wks[idx] || []).forEach(it => delete state.shifts[it.key]);
-      saveEncryptedVault();
-      renderAll();
-      return;
-    }
+  <!-- MODALS -->
+  <div class="modal-backdrop" id="quickCalcModal">
+    <div class="modal-card">
+      <div class="card-title"><span>🧮 Бърз калкулатор</span><button type="button" class="btn btn-dark btn-sm" id="btnCloseQuickCalc">✕</button></div>
+      <div class="calc-pad-wrap">
+        <div class="calc-display" id="modalCalcDisplay">0</div>
+        <div class="calc-keys" id="modalCalcKeys">
+          <button type="button" class="calc-key clr" data-mck="C">C</button><button type="button" class="calc-key op" data-mck="DEL">⌫</button><button type="button" class="calc-key op" data-mck="%">%</button><button type="button" class="calc-key op" data-mck="/">÷</button>
+          <button type="button" class="calc-key" data-mck="7">7</button><button type="button" class="calc-key" data-mck="8">8</button><button type="button" class="calc-key" data-mck="9">9</button><button type="button" class="calc-key op" data-mck="*">×</button>
+          <button type="button" class="calc-key" data-mck="4">4</button><button type="button" class="calc-key" data-mck="5">5</button><button type="button" class="calc-key" data-mck="6">6</button><button type="button" class="calc-key op" data-mck="-">−</button>
+          <button type="button" class="calc-key" data-mck="1">1</button><button type="button" class="calc-key" data-mck="2">2</button><button type="button" class="calc-key" data-mck="3">3</button><button type="button" class="calc-key op" data-mck="+">+</button>
+          <button type="button" class="calc-key" data-mck="0">0</button><button type="button" class="calc-key" data-mck="00">00</button><button type="button" class="calc-key" data-mck=".">.</button><button type="button" class="calc-key eq" data-mck="=">=</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-    const ed = e.target.closest("[data-ed-day]");
-    if (ed) {
-      e.stopPropagation();
-      const key = `${person.id}|${ed.dataset.edDay}`;
-      const rec = state.shifts[key] || {};
-      const dt = new Date(ed.dataset.edDay + "T00:00:00");
-      const firstOfMonth = new Date(dt.getFullYear(), dt.getMonth(), 1);
-      const wIdx = Math.floor((dt.getDate() + ((firstOfMonth.getDay() + 6) % 7) - 1) / 7);
-      const wcfg = getWeekConfig(person, ymStr, Math.max(0, wIdx));
+  <div class="modal-backdrop" id="editDayModal">
+    <div class="modal-card">
+      <div class="card-title"><span id="editDayTitle">📅 Ден</span><button type="button" class="btn btn-dark btn-sm" id="btnCloseEditDay">✕</button></div>
+      <input type="hidden" id="editDayKey" />
+      <div class="grid-2" style="margin-bottom:8px;">
+        <div class="field"><label>Статус</label><select id="editDayStatus"><option value="ok">☑️ Работен (ОК)</option><option value="off">❌ Почивен (Х)</option></select></div>
+        <div class="field"><label>Смяна</label><select id="editDayShift"><option value="1">1-ва Първа ☀️</option><option value="2">2-ра Втора 🌆</option><option value="3">3-та Нощна 🌙</option></select></div>
+      </div>
+      <div class="grid-2" style="margin-bottom:8px;">
+        <div class="field"><label>Часове</label><input type="number" id="editDayHours" step="0.5" /></div>
+        <div class="field"><label>Отдел</label><select id="editDayDeptSelect"></select></div>
+      </div>
+      <div class="field" style="margin-bottom:10px;"><label>Фирма / Обект</label><input type="text" id="editDayPlace" placeholder="Plakor Czech s.r.o." /></div>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn btn-green" style="flex:1;" id="btnSaveDayShift">✓ Запази</button>
+        <button type="button" class="btn btn-dark" id="btnClearDayShift">Изчисти</button>
+      </div>
+    </div>
+  </div>
 
-      document.getElementById("editDayKey").value = key;
-      document.getElementById("editDayTitle").textContent = `📅 ${ed.dataset.edDay} (${person.name})`;
-      document.getElementById("editDayStatus").value = rec.status || "ok";
-      document.getElementById("editDayShift").value = rec.shift || wcfg.shift;
-      document.getElementById("editDayHours").value = rec.hours || person.hours;
-      document.getElementById("editDayDept").value = rec.dept || wcfg.dept;
-      document.getElementById("editDayPlace").value = rec.place || person.workplace;
-      document.getElementById("editDayModal").classList.add("open");
-      return;
-    }
+  <div class="modal-backdrop" id="vaultModal">
+    <div class="modal-card">
+      <div class="card-title"><span>🛡️ AES-256 Криптиран архив</span><button type="button" class="btn btn-dark btn-sm" id="btnCloseVaultModal">✕</button></div>
+      <button type="button" class="btn btn-green" style="width:100%;margin-bottom:10px;" id="btnExportEncrypted">⬇️ Изтегли криптиран .enc.json</button>
+      <div class="field"><label>Възстанови от .enc.json</label><input type="file" id="inpImportEncrypted" accept=".json" /></div>
+    </div>
+  </div>
 
-    const rowCard = e.target.closest("[data-day]");
-    if (rowCard) {
-      const ds = rowCard.dataset.day;
-      const wIdx = Number(rowCard.dataset.widx);
-      clearTimeout(clickTimer);
-      clickTimer = setTimeout(() => {
-        const wcfg = getWeekConfig(person, ymStr, wIdx);
-        const key = `${person.id}|${ds}`;
-        const prev = state.shifts[key] || {};
-        state.shifts[key] = {
-          status: "ok",
-          shift: wcfg.shift,
-          dept: prev.dept || wcfg.dept,
-          hours: prev.hours || person.hours,
-          place: prev.place || person.workplace
+  <div class="toast" id="toastBox">Готово!</div>
+
+  <script>
+    (function() {
+      "use strict";
+      const VAULT_KEY = "shiftpay_pro_v23_vault";
+      const EUR_RATE = 25.2;
+      const DEFAULT_ADVANCE = 1500;
+      const DEPARTMENTS = [
+        "Injection Shop",
+        "Paint Shop",
+        "Assembly",
+        "Headlamp Housing",
+        "Logistics",
+        "Quality Control",
+        "Maintenance",
+        "Warehouse"
+      ];
+
+      let activePassword = null;
+      let clickTimer = null;
+      let expandedPersonAnalyticsId = null;
+
+      const defaultState = {
+        role: "admin", // "admin" sees all users; "user" sees only their own isolated records
+        licenseActive: true,
+        licenseKey: "SHIFTPAY-PRO-2026",
+        currency: "CZK",
+        selectedPersonId: "p_venko",
+        editingPersonId: null,
+        selectedYear: new Date().getFullYear(),
+        selectedMonth: String(new Date().getMonth() + 1).padStart(2, "0"),
+        savingsSharePct: 30,
+        weekConfigs: {},
+        people: [
+          { id: "p_venko", name: "Венко", workplace: "Plakor Czech s.r.o.", hours: 7.5, rate: 165, carBonusMonthly: 1000, dept: "Injection Shop" },
+          { id: "p_emi", name: "Еми", workplace: "Plakor Czech s.r.o.", hours: 7.5, rate: 155, carBonusMonthly: 1000, dept: "Assembly" }
+        ],
+        shifts: {},
+        transactions: [],
+        shopLists: { cart: [], missing: [], fridge: [] },
+        activeShopView: "cart",
+        activeCategoryIdx: 0,
+        goals: [],
+        messages: []
+      };
+
+      let state = JSON.parse(JSON.stringify(defaultState));
+
+      function showToast(msg) {
+        const el = document.getElementById("toastBox");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(window._toastT);
+        window._toastT = setTimeout(() => el.classList.remove("show"), 2000);
+      }
+
+      function escapeHtml(s) {
+        return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+      }
+
+      function formatMoney(v) {
+        const n = Number(v) || 0;
+        return state.currency === "EUR" ? (n / EUR_RATE).toFixed(2) + " €" : Math.round(n).toLocaleString("bg-BG") + " Kč";
+      }
+
+      function getActivePerson() {
+        return state.people.find(p => p.id === state.selectedPersonId) || state.people[0];
+      }
+
+      function getWeekConfig(person, ymStr, wIdx) {
+        const k = `${person.id}|${ymStr}|w${wIdx}`;
+        const existing = state.weekConfigs[k] || {};
+        return {
+          shift: existing.shift || "1",
+          dept: existing.dept || person.dept || "Injection Shop",
+          place: existing.place || person.workplace || "Plakor Czech s.r.o.",
+          advTaken: !!existing.advTaken,
+          advAmount: existing.advAmount !== undefined ? Number(existing.advAmount) : DEFAULT_ADVANCE
         };
+      }
+
+      function deptDropdownHtml(selectedDept, attrs) {
+        const set = new Set(DEPARTMENTS);
+        if (selectedDept) set.add(selectedDept);
+        return `<select ${attrs}>` + Array.from(set).map(d => `<option value="${escapeHtml(d)}" ${d === selectedDept ? "selected" : ""}>${escapeHtml(d)}</option>`).join("") + `</select>`;
+      }
+
+      // AES-256-GCM
+      const enc = new TextEncoder(), dec = new TextDecoder();
+      function b64e(b) { return btoa(String.fromCharCode(...new Uint8Array(b))); }
+      function b64d(s) { return Uint8Array.from(atob(s), c => c.charCodeAt(0)); }
+      async function deriveKey(pass, salt) {
+        const km = await crypto.subtle.importKey("raw", enc.encode(pass), "PBKDF2", false, ["deriveKey"]);
+        return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: 120000, hash: "SHA-256" }, km, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+      }
+      async function encryptObj(obj, pass) {
+        const salt = crypto.getRandomValues(new Uint8Array(16));
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const key = await deriveKey(pass, salt);
+        const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, enc.encode(JSON.stringify(obj)));
+        return JSON.stringify({ v: 23, alg: "AES-256-GCM", salt: b64e(salt), iv: b64e(iv), data: b64e(ct) });
+      }
+      async function decryptObj(str, pass) {
+        const p = JSON.parse(str);
+        const key = await deriveKey(pass, b64d(p.salt));
+        const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64d(p.iv) }, key, b64d(p.data));
+        return JSON.parse(dec.decode(pt));
+      }
+      async function saveEncryptedVault() {
+        if (!activePassword) return;
+        localStorage.setItem(VAULT_KEY, await encryptObj(state, activePassword));
+      }
+
+      function initLockUI() {
+        const hasVault = !!localStorage.getItem(VAULT_KEY);
+        document.getElementById("passConfirmWrap").classList.toggle("hidden", hasVault);
+        document.getElementById("passLabel1").textContent = hasVault ? "Крипто парола за отключване" : "Създай крипто парола (AES-256)";
+      }
+
+      document.getElementById("btnUnlockApp").addEventListener("click", async () => {
+        const p1 = document.getElementById("lockPassInput").value;
+        const p2 = document.getElementById("lockPassConfirm").value;
+        const err = document.getElementById("lockError");
+        err.textContent = "";
+        if (!p1 || p1.length < 4) { err.textContent = "Минимум 4 символа за крипто парола."; return; }
+        const existing = localStorage.getItem(VAULT_KEY);
+        if (!existing) {
+          if (p1 !== p2) { err.textContent = "Паролите не съвпадат."; return; }
+          activePassword = p1;
+          await saveEncryptedVault();
+        } else {
+          try {
+            const loaded = await decryptObj(existing, p1);
+            state = Object.assign(JSON.parse(JSON.stringify(defaultState)), loaded);
+            state.people.forEach(p => { if (p.carBonusMonthly === undefined) p.carBonusMonthly = 1000; });
+            activePassword = p1;
+          } catch (e) {
+            err.textContent = "Грешна крипто парола!";
+            return;
+          }
+        }
+        document.getElementById("lockScreen").classList.add("hidden");
+        document.getElementById("mainAppContainer").classList.remove("hidden");
+        document.getElementById("savingsSharePct").value = state.savingsSharePct ?? 30;
+        populateYearSelect();
+        renderAll();
+      });
+
+      document.getElementById("btnLockNow").addEventListener("click", () => {
+        activePassword = null;
+        document.getElementById("lockPassInput").value = "";
+        document.getElementById("mainAppContainer").classList.add("hidden");
+        document.getElementById("lockScreen").classList.remove("hidden");
+        initLockUI();
+      });
+
+      document.getElementById("btnResetVault").addEventListener("click", () => {
+        if (confirm("Изтриване на всички криптирани данни?")) {
+          localStorage.removeItem(VAULT_KEY);
+          initLockUI();
+        }
+      });
+
+      document.getElementById("btnLockBuyInfo").addEventListener("click", () => {
+        document.getElementById("lockError").innerHTML = "<span style='color:#6ee7b7;'>Лицензи: 19 € (1 потребител) • 39 € (Екип). Отключете и вижте раздел „Купи“.</span>";
+      });
+      document.getElementById("btnLockContactInfo").addEventListener("click", () => {
+        document.getElementById("lockError").innerHTML = "<span style='color:#93c5fd;'>Автор: Венелин Николаев Колев • +359885363640 • venelinkolev7@gmail.com</span>";
+      });
+
+      function populateYearSelect() {
+        const ySel = document.getElementById("shiftYearSelect");
+        let opts = "";
+        for (let y = 2024; y <= 2050; y++) opts += `<option value="${y}">${y} г.</option>`;
+        ySel.innerHTML = opts;
+        ySel.value = String(state.selectedYear || new Date().getFullYear());
+        document.getElementById("shiftMonthSelect").value = String(state.selectedMonth || "01").padStart(2, "0");
+      }
+
+      document.getElementById("shiftYearSelect").addEventListener("change", e => { state.selectedYear = Number(e.target.value); saveEncryptedVault(); renderAll(); });
+      document.getElementById("shiftMonthSelect").addEventListener("change", e => { state.selectedMonth = e.target.value; saveEncryptedVault(); renderAll(); });
+
+      function switchTab(tab) {
+        document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+        document.querySelectorAll(".tab-pane").forEach(p => p.classList.toggle("hidden", p.id !== "tab-" + tab));
+        if (tab === "forecast") { renderMonthlyAnalytics(); renderForecast(); }
+        if (tab === "money") renderTransactions();
+        if (tab === "shop") renderShopping();
+      }
+      document.getElementById("navTabs").addEventListener("click", e => {
+        const b = e.target.closest(".nav-tab");
+        if (b) { e.preventDefault(); switchTab(b.dataset.tab); }
+      });
+
+      // Role toggle: Admin sees all users; User sees only their own personal view
+      document.getElementById("btnToggleRole").addEventListener("click", () => {
+        state.role = state.role === "admin" ? "user" : "admin";
         saveEncryptedVault();
         renderAll();
-      }, 220);
-    }
-  });
+        showToast(state.role === "admin" ? "👑 Режим Администратор (виждаш всички)" : "👤 Личен изглед (само избраният потребител)");
+      });
 
-  document.getElementById("weeklyShiftsContainer").addEventListener("dblclick", e => {
-    const rowCard = e.target.closest("[data-day]");
-    if (!rowCard) return;
-    clearTimeout(clickTimer);
-    const p = getActivePerson();
-    state.shifts[`${p.id}|${rowCard.dataset.day}`] = { status: "off" };
-    saveEncryptedVault();
-    renderAll();
-    showToast(`✕ ${rowCard.dataset.day} отбелязан като почивен`);
-  });
+      document.getElementById("currSelect").addEventListener("change", e => { state.currency = e.target.value; saveEncryptedVault(); renderAll(); });
+      document.getElementById("btnQuickIncome").addEventListener("click", () => { switchTab("money"); document.getElementById("txStatus").value = "actual"; document.getElementById("txType").value = "income"; });
+      document.getElementById("btnQuickExpense").addEventListener("click", () => { switchTab("money"); document.getElementById("txStatus").value = "actual"; document.getElementById("txType").value = "expense"; });
+      document.getElementById("btnQuickForecast").addEventListener("click", () => { switchTab("forecast"); });
 
-  document.getElementById("btnCloseEditDay").addEventListener("click", () => document.getElementById("editDayModal").classList.remove("open"));
-  document.getElementById("btnSaveDayShift").addEventListener("click", () => {
-    const key = document.getElementById("editDayKey").value;
-    state.shifts[key] = {
-      status: document.getElementById("editDayStatus").value,
-      shift: document.getElementById("editDayShift").value,
-      hours: parseFloat(document.getElementById("editDayHours").value) || 7.5,
-      dept: document.getElementById("editDayDept").value,
-      place: document.getElementById("editDayPlace").value
-    };
-    saveEncryptedVault();
-    document.getElementById("editDayModal").classList.remove("open");
-    renderAll();
-  });
-  document.getElementById("btnClearDayShift").addEventListener("click", () => {
-    delete state.shifts[document.getElementById("editDayKey").value];
-    saveEncryptedVault();
-    document.getElementById("editDayModal").classList.remove("open");
-    renderAll();
-  });
+      // Calculators
+      function wireCalculator(displayId, keysId, attrName) {
+        let expr = "";
+        const disp = document.getElementById(displayId);
+        document.getElementById(keysId).addEventListener("click", e => {
+          const btn = e.target.closest(`[${attrName}]`);
+          if (!btn) return;
+          const k = btn.getAttribute(attrName);
+          if (k === "C") { expr = ""; disp.textContent = "0"; }
+          else if (k === "DEL") { expr = expr.slice(0, -1); disp.textContent = expr || "0"; }
+          else if (k === "=") {
+            try {
+              const s = expr.replace(/%/g, "/100");
+              if (!/^[0-9+\-*/().\s]+$/.test(s)) return;
+              const r = Function('"use strict";return (' + s + ')')();
+              expr = Number.isFinite(r) ? String(Math.round(r * 10000) / 10000) : "0";
+              disp.textContent = expr;
+            } catch (err) { disp.textContent = "Грешка"; expr = ""; }
+          } else { expr += k; disp.textContent = expr; }
+        });
+      }
+      wireCalculator("handheldCalcDisplay", "handheldCalcKeys", "data-ck");
+      wireCalculator("modalCalcDisplay", "modalCalcKeys", "data-mck");
+      document.getElementById("btnOpenCalcModal").addEventListener("click", () => document.getElementById("quickCalcModal").classList.add("open"));
+      document.getElementById("btnCloseQuickCalc").addEventListener("click", () => document.getElementById("quickCalcModal").classList.remove("open"));
 
-  document.getElementById("btnTransferMonthToForecast").addEventListener("click", () => {
-    const hh = computeHouseholdMonthSummary();
-    document.getElementById("fcMonthlyIncome").value = Math.round(hh.totalIncome);
-    document.getElementById("fcMonthlyExpense").value = Math.round(hh.monthExpenses);
-    renderForecast();
-    showToast("Месечните данни са прехвърлени в Прогнози!");
-  });
+      function renderRoleAndScope() {
+        const btn = document.getElementById("btnToggleRole");
+        const activeP = getActivePerson();
+        const isAdmin = state.role === "admin";
+        btn.className = "role-pill " + (isAdmin ? "admin" : "user");
+        btn.textContent = isAdmin ? "👑 Админ" : `👤 ${activeP.name}`;
+        document.getElementById("adminPeopleCard").classList.toggle("hidden", !isAdmin);
+        document.getElementById("viewScopeHint").textContent = isAdmin
+          ? "👑 Администратор: пълен достъп до всички потребители"
+          : `🔒 Личен изглед: виждаш само данните на ${activeP.name}`;
+      }
 
-  // Transactions
-  document.getElementById("txDate").value = new Date().toISOString().slice(0, 10);
-  document.getElementById("btnAddTx").addEventListener("click", () => {
-    const status = document.getElementById("txStatus").value;
-    const type = document.getElementById("txType").value;
-    const owner = document.getElementById("txOwner").value;
-    let amount = parseFloat(document.getElementById("txAmount").value);
-    const note = document.getElementById("txNote").value.trim() || "Движение";
-    const date = document.getElementById("txDate").value || new Date().toISOString().slice(0, 10);
-    if (!amount || amount <= 0) return;
-    if (state.currency === "EUR") amount *= EUR_RATE;
-    state.transactions.unshift({ id: "tx_" + Date.now(), status, type, owner, amount, note, date });
-    document.getElementById("txAmount").value = "";
-    document.getElementById("txNote").value = "";
-    saveEncryptedVault();
-    renderAll();
-    showToast("Записано!");
-  });
+      // Clicking a user pill switches to that user AND switches to personal user view so they only see their own items
+      function renderPersonPills() {
+        document.getElementById("globalPersonPills").innerHTML = state.people.map(p =>
+          `<button type="button" class="person-pill ${p.id === state.selectedPersonId ? "active" : ""}" data-sel-p="${p.id}">👤 ${escapeHtml(p.name)}</button>`
+        ).join("");
+        const activeP = getActivePerson();
+        const opts = (state.role === "admin" ? state.people : [activeP]).map(p => `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)}</option>`).join("")
+          + (state.role === "admin" ? `<option value="Общо">Общо</option>` : "");
+        document.getElementById("txOwner").innerHTML = opts;
+        document.getElementById("txFilterOwner").innerHTML = (state.role === "admin" ? `<option value="ALL">Всички хора</option>` : "") + opts;
+      }
 
-  document.getElementById("txFilterStatus").addEventListener("change", renderTransactions);
-  document.getElementById("txFilterOwner").addEventListener("change", renderTransactions);
+      document.getElementById("globalPersonPills").addEventListener("click", e => {
+        const b = e.target.closest("[data-sel-p]");
+        if (!b) return;
+        state.selectedPersonId = b.dataset.selP;
+        // When clicking a user, switch to their personal view unless toggled back to Admin
+        state.role = "user";
+        const chosen = getActivePerson();
+        saveEncryptedVault();
+        renderAll();
+        showToast(`👤 Избран ${chosen.name} — личен изглед`);
+      });
 
-  function renderTransactions() {
-    const sf = document.getElementById("txFilterStatus").value;
-    const of = document.getElementById("txFilterOwner").value;
-    const list = state.transactions.filter(t => (sf === "ALL" || t.status === sf) && (of === "ALL" || t.owner === of));
-    let rInc = 0, rExp = 0, fInc = 0, fExp = 0, fSav = 0;
-    list.forEach(t => {
-      if (t.type === "income") t.status === "forecast" ? (fInc += t.amount) : (rInc += t.amount);
-      else if (t.type === "saving") fSav += t.amount;
-      else t.status === "forecast" ? (fExp += t.amount) : (rExp += t.amount);
-    });
-    document.getElementById("moneyKpiGrid").innerHTML = `
-      <div class="kpi-box"><div class="kpi-lbl">✅ Реален баланс</div><div class="kpi-val" style="color:#34d399;">${formatMoney(rInc - rExp)}</div></div>
-      <div class="kpi-box"><div class="kpi-lbl">🔮 Прогнозен баланс</div><div class="kpi-val" style="color:#c4b5fd;">${formatMoney((rInc + fInc) - (rExp + fExp))}</div></div>
-      <div class="kpi-box"><div class="kpi-lbl">💎 Спестявания</div><div class="kpi-val" style="color:#60a5fa;">${formatMoney(fSav)}</div></div>
-      <div class="kpi-box"><div class="kpi-lbl">💸 Разходи</div><div class="kpi-val" style="color:#f87171;">-${formatMoney(rExp + fExp)}</div></div>
-    `;
-    document.getElementById("txListContainer").innerHTML = list.length ? list.map(t => {
-      const isFc = t.status === "forecast";
-      const col = t.type === "income" ? "#34d399" : (t.type === "saving" ? "#60a5fa" : "#f87171");
-      return `
-        <div class="list-row" style="${isFc ? "border-style:dashed;border-color:#8b5cf6;" : ""}">
-          <div>
-            <strong>${escapeHtml(t.note)}</strong>
-            <span class="owner-badge ${t.owner === "Еми" ? "emi" : (t.owner === "Общо" ? "shared" : "")}">${escapeHtml(t.owner)}</span>
-            ${isFc ? `<span class="forecast-tag">🔮 Прогнозно</span>` : ""}
-            <div style="font-size:11px;color:var(--muted);">${escapeHtml(t.date)}</div>
-          </div>
-          <div style="display:flex;align-items:center;gap:6px;">
-            <strong style="color:${col};">${t.type === "expense" ? "-" : "+"}${formatMoney(t.amount)}</strong>
-            ${isFc ? `<button type="button" class="mini-add" data-ok-tx="${t.id}">✅</button>` : ""}
-            <button type="button" class="mini-add" data-del-tx="${t.id}">✕</button>
-          </div>
-        </div>
-      `;
-    }).join("") : `<div style="color:var(--muted);font-size:12px;text-align:center;padding:12px;">Няма записи.</div>`;
-  }
-
-  document.getElementById("txListContainer").addEventListener("click", e => {
-    const okBtn = e.target.closest("[data-ok-tx]");
-    if (okBtn) {
-      const tx = state.transactions.find(x => x.id === okBtn.dataset.okTx);
-      if (tx) { tx.status = "actual"; saveEncryptedVault(); renderAll(); showToast("Потвърдено като реално!"); }
-      return;
-    }
-    const delBtn = e.target.closest("[data-del-tx]");
-    if (delBtn) {
-      state.transactions = state.transactions.filter(x => x.id !== delBtn.dataset.delTx);
-      saveEncryptedVault();
-      renderAll();
-    }
-  });
-
-  // Shopping (8 x 210)
-  const SHOP_CATS = [
-    { name: "Млечни и яйца", icon: "🥛", base: ["Прясно мляко 3.5%", "Прясно мляко 1.5%", "Кисело мляко 3.6%", "Бяло саламурено сирене", "Кашкавал Едам", "Кашкавал Гауда", "Извара", "Крема сирене", "Краве масло", "Яйца размер L", "Моцарела", "Сметана за готвене", "Заквасена сметана", "Айрян", "Кефир"] },
-    { name: "Плодове и зеленчуци", icon: "🥦", base: ["Домати", "Чери домати", "Краставици", "Червени чушки", "Зелени чушки", "Картофи", "Стар лук", "Чесън", "Моркови", "Зеле", "Маруля", "Ябълки", "Банани", "Портокали", "Лимони"] },
-    { name: "Месо и риба", icon: "🥩", base: ["Пилешко филе", "Пилешки бутчета", "Свински врат", "Свински котлет", "Телешко месо", "Кайма смес", "Луканка", "Суджук", "Шунка", "Бекон", "Наденица", "Филе сьомга", "Скумрия", "Пъстърва", "Риба тон"] },
-    { name: "Хляб и печива", icon: "🍞", base: ["Хляб Добруджа", "Пълнозърнест хляб", "Ръжен хляб", "Багета", "Питка", "Земел", "Кроасан", "Баница", "Кифла", "Тортила", "Тостер хляб", "Сухар", "Геврек", "Милинка", "Козунак"] },
-    { name: "Варива и консерви", icon: "🍝", base: ["Ориз Басмати", "Бял ориз", "Спагети", "Макарони", "Фузили", "Леща", "Бял боб", "Нахут", "Овесени ядки", "Брашно", "Захар", "Сол", "Олио", "Зехтин", "Лютеница"] },
-    { name: "Напитки и кафе", icon: "☕", base: ["Минерална вода", "Изворна вода", "Газирана вода", "Кафе на зърна", "Мляно кафе", "Капсули Dolce Gusto", "Черен чай", "Зелен чай", "Портокалов сок", "Ябълков сок", "Кока-Кола", "Бира", "Бяло вино", "Червено вино", "Уиски Jameson"] },
-    { name: "Сладки и ядки", icon: "🍫", base: ["Млечен шоколад", "Черен шоколад", "Бисквити", "Вафли", "Меденки", "Пчелен мед", "Сладко ягоди", "Течен шоколад", "Сурови бадеми", "Печени лешници", "Орехи", "Кашу", "Фъстъци", "Слънчогледови семки", "Стафиди"] },
-    { name: "Дом и кучета", icon: "🐕", base: ["Тоалетна хартия", "Кухненска ролка", "Мокри кърпички", "Течен сапун", "Шампоан", "Паста за зъби", "Капсули за пране", "Омекотител", "Препарат за съдове", "Торби за смет", "Суха храна малки кучета", "Пауч за куче", "Лакомства за кучета", "Хигиенни пелени", "Шампоан за кучета"] }
-  ];
-  const VARIANTS = ["", " (2 бр.)", " (голяма опаковка)", " (био)", " (промо)", " (семейна)", " (премиум)", " (XXL)", " (500 г)", " (1 кг)", " (250 г)", " (без лактоза)", " (натурално)", " (домашно)"];
-  const EXPANDED_CATS = SHOP_CATS.map(c => {
-    const items = [];
-    VARIANTS.forEach(v => c.base.forEach(b => items.push(`${c.icon} ${b}${v}`)));
-    return { name: c.name, icon: c.icon, items: items.slice(0, 210) };
-  });
-
-  function renderShopping() {
-    document.getElementById("shopCategoryButtons").innerHTML = EXPANDED_CATS.map((c, i) => `
-      <button type="button" class="cat-btn ${state.activeCategoryIdx === i ? "active" : ""}" data-cat="${i}">${c.icon} ${c.name} (${c.items.length})</button>
-    `).join("");
-    const q = document.getElementById("shopSearchInput").value.trim().toLowerCase();
-    const list = q ? EXPANDED_CATS.flatMap(c => c.items).filter(x => x.toLowerCase().includes(q)).slice(0, 120) : EXPANDED_CATS[state.activeCategoryIdx].items;
-    document.getElementById("shopProductCatalog").innerHTML = list.map(it => `
-      <div class="list-row">
-        <span style="font-size:12.5px;">${escapeHtml(it)}</span>
-        <div style="display:flex;gap:4px;">
-          <button type="button" class="mini-add" data-add="cart" data-it="${escapeHtml(it)}">🛒</button>
-          <button type="button" class="mini-add" data-add="missing" data-it="${escapeHtml(it)}">⚠️</button>
-          <button type="button" class="mini-add" data-add="fridge" data-it="${escapeHtml(it)}">❄️</button>
-        </div>
-      </div>
-    `).join("");
-    const items = state.shopLists[state.activeShopView] || [];
-    document.getElementById("activeShopListContainer").innerHTML = items.length ? items.map((it, idx) => `
-      <div class="list-row"><span>${escapeHtml(it)}</span><button type="button" class="mini-add" data-del-it="${idx}">✕</button></div>
-    `).join("") : `<div style="color:var(--muted);font-size:12px;text-align:center;padding:10px;">Списъкът е празен.</div>`;
-  }
-
-  document.getElementById("shopCategoryButtons").addEventListener("click", e => {
-    const b = e.target.closest("[data-cat]");
-    if (b) { state.activeCategoryIdx = Number(b.dataset.cat); renderShopping(); }
-  });
-  document.getElementById("shopSearchInput").addEventListener("input", renderShopping);
-  document.getElementById("shopProductCatalog").addEventListener("click", e => {
-    const b = e.target.closest("[data-add]");
-    if (!b) return;
-    state.shopLists[b.dataset.add].unshift(b.dataset.it);
-    saveEncryptedVault();
-    renderShopping();
-    showToast("Добавено!");
-  });
-  document.querySelectorAll("[data-shoplist]").forEach(b => b.addEventListener("click", () => { state.activeShopView = b.dataset.shoplist; renderShopping(); }));
-  document.getElementById("activeShopListContainer").addEventListener("click", e => {
-    const b = e.target.closest("[data-del-it]");
-    if (b) { state.shopLists[state.activeShopView].splice(Number(b.dataset.delIt), 1); saveEncryptedVault(); renderShopping(); }
-  });
-
-  // Salary Calc
-  function renderCalc() {
-    const h = parseFloat(document.getElementById("calcHours").value) || 0;
-    const r = parseFloat(document.getElementById("calcRate").value) || 0;
-    const b = parseFloat(document.getElementById("calcBonus").value) || 0;
-    const net = h * r + b;
-    document.getElementById("salaryCalcOutput").innerHTML = `
-      <div class="kpi-box"><div class="kpi-lbl">Чисто Нето + Екстра кола</div><div class="kpi-val" style="color:#34d399;">${formatMoney(net)}</div></div>
-      <div class="kpi-box"><div class="kpi-lbl">В Евро (€)</div><div class="kpi-val" style="color:#fbbf24;">${(net / EUR_RATE).toFixed(2)} €</div></div>
-    `;
-  }
-  document.getElementById("btnRecalcSalary").addEventListener("click", renderCalc);
-
-  document.getElementById("savingsSharePct").addEventListener("input", e => {
-    state.savingsSharePct = Math.max(0, Math.min(100, Number(e.target.value) || 0));
-    saveEncryptedVault();
-    renderTopSummaryStrip();
-    renderMonthlyAnalytics();
-    renderForecast();
-  });
-
-  function renderMonthlyAnalytics() {
-    const hh = computeHouseholdMonthSummary();
-    document.getElementById("analyticsYmLabel").textContent = `${String(hh.m).padStart(2, "0")}.${hh.y} г.`;
-
-    document.getElementById("overviewFourCards").innerHTML = `
-      <div class="kpi-box"><div class="kpi-lbl">💰 Приходи (с кола)</div><div class="kpi-val" style="color:#60a5fa;">${formatMoney(hh.totalIncome)}</div></div>
-      <div class="kpi-box"><div class="kpi-lbl">💸 Похарчено</div><div class="kpi-val" style="color:#f87171;">${formatMoney(hh.monthExpenses)}</div></div>
-      <div class="kpi-box"><div class="kpi-lbl">💎 Спестени (${hh.savPct}%)</div><div class="kpi-val" style="color:#c4b5fd;">${formatMoney(hh.totalSavedCombined)}</div></div>
-      <div class="kpi-box"><div class="kpi-lbl">💵 Чисто след разходи</div><div class="kpi-val" style="color:#34d399;">${formatMoney(hh.netAfterExpenses)}</div></div>
-    `;
-
-    document.getElementById("interactivePeopleBreakdown").innerHTML = hh.perPerson.map(({ person, metrics }) => {
-      const isExp = expandedPersonAnalyticsId === person.id;
-      return `
-        <div class="list-row" style="flex-direction:column;align-items:stretch;margin-bottom:7px;cursor:pointer;" data-toggle-pcard="${person.id}">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+      function renderPeopleList() {
+        document.getElementById("peopleListContainer").innerHTML = state.people.map(p =>
+          `<div class="person-row ${p.id === state.editingPersonId ? "editing" : ""}" data-ed-p="${p.id}">
             <div>
-              <strong style="font-size:13.5px;">👤 ${escapeHtml(person.name)}</strong>
-              <span style="font-size:11px;color:var(--muted);"> (${metrics.workedDays} раб. / ${metrics.nonWorkingDays} нераб.)</span>
+              <div style="font-weight:800;font-size:13.5px;">${escapeHtml(p.name)} <span style="color:#34d399;">(${p.rate} Kč/ч)</span> <span style="color:#fbbf24;font-size:12px;">• 🚗 +${Number(p.carBonusMonthly ?? 1000)} Kč/мес.</span></div>
+              <div style="font-size:11.5px;color:var(--muted);">🏭 ${escapeHtml(p.workplace)} • 🧩 ${escapeHtml(p.dept)} • ${p.hours}ч</div>
             </div>
-            <div style="text-align:right;">
-              <strong style="color:#34d399;">${formatMoney(metrics.netRemainingAfterAdvances)}</strong>
-              <div style="font-size:10px;color:#93c5fd;">${isExp ? "▲ Скрий" : "▼ Детайли"}</div>
+            <div style="display:flex;gap:5px;">
+              <button type="button" class="circle-btn" data-ed-p="${p.id}">✏️</button>
+              ${state.people.length > 1 ? `<button type="button" class="circle-btn" data-del-p="${p.id}">🗑️</button>` : ""}
             </div>
-          </div>
-          ${isExp ? `
-            <div style="margin-top:6px;padding-top:6px;border-top:1px dashed #22304d;font-size:11.5px;line-height:1.6;">
+          </div>`
+        ).join("");
+      }
+
+      document.getElementById("peopleListContainer").addEventListener("click", e => {
+        const delBtn = e.target.closest("[data-del-p]");
+        if (delBtn) {
+          e.stopPropagation();
+          const id = delBtn.dataset.delP;
+          state.people = state.people.filter(p => p.id !== id);
+          if (state.selectedPersonId === id) state.selectedPersonId = state.people[0].id;
+          saveEncryptedVault(); renderAll(); return;
+        }
+        const row = e.target.closest("[data-ed-p]");
+        if (!row) return;
+        const p = state.people.find(x => x.id === row.dataset.edP);
+        if (!p) return;
+        state.editingPersonId = p.id;
+        document.getElementById("inpPersonName").value = p.name;
+        document.getElementById("inpPersonWorkplace").value = p.workplace;
+        document.getElementById("inpPersonRate").value = p.rate;
+        document.getElementById("inpPersonHours").value = p.hours;
+        document.getElementById("inpPersonCarBonus").value = p.carBonusMonthly ?? 1000;
+        document.getElementById("inpPersonDept").value = p.dept;
+        document.getElementById("btnCancelEditPerson").classList.remove("hidden");
+        renderPeopleList();
+      });
+
+      document.getElementById("btnSavePerson").addEventListener("click", () => {
+        const name = document.getElementById("inpPersonName").value.trim();
+        const workplace = document.getElementById("inpPersonWorkplace").value.trim() || "Plakor Czech s.r.o.";
+        const rate = parseFloat(document.getElementById("inpPersonRate").value) || 160;
+        const hours = parseFloat(document.getElementById("inpPersonHours").value) || 7.5;
+        const carBonusMonthly = parseFloat(document.getElementById("inpPersonCarBonus").value) ?? 1000;
+        const dept = document.getElementById("inpPersonDept").value.trim() || "Injection Shop";
+        if (!name) return;
+        if (state.editingPersonId) {
+          const idx = state.people.findIndex(p => p.id === state.editingPersonId);
+          if (idx !== -1) state.people[idx] = { id: state.editingPersonId, name, workplace, rate, hours, carBonusMonthly, dept };
+          state.editingPersonId = null;
+          document.getElementById("btnCancelEditPerson").classList.add("hidden");
+        } else {
+          const id = "p_" + Date.now();
+          state.people.push({ id, name, workplace, rate, hours, carBonusMonthly, dept });
+          state.selectedPersonId = id;
+        }
+        document.getElementById("inpPersonName").value = "";
+        saveEncryptedVault(); renderAll(); showToast("Профилът е запазен!");
+      });
+
+      document.getElementById("btnCancelEditPerson").addEventListener("click", () => {
+        state.editingPersonId = null;
+        document.getElementById("inpPersonName").value = "";
+        document.getElementById("btnCancelEditPerson").classList.add("hidden");
+        renderPeopleList();
+      });
+
+      function computeMonthShiftMetrics(person, y, m) {
+        const ymStr = `${y}-${String(m).padStart(2, "0")}`;
+        const daysInMonth = new Date(y, m, 0).getDate();
+        const weeks = [];
+        let cur = [], calMonFri = 0, workedDays = 0, workedMonFri = 0, explicitOffDays = 0, hrsTotal = 0, workNetTotal = 0;
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dt = new Date(y, m - 1, d), dow = dt.getDay(), isWk = dow >= 1 && dow <= 5;
+          if (isWk) calMonFri++;
+          const dateStr = `${ymStr}-${String(d).padStart(2, "0")}`;
+          const key = `${person.id}|${dateStr}`;
+          const rec = state.shifts[key];
+          if (rec && rec.status === "ok") {
+            workedDays++; if (isWk) workedMonFri++;
+            const h = Number(rec.hours || person.hours);
+            hrsTotal += h; workNetTotal += h * Number(person.rate);
+          } else if (rec && rec.status === "off") { explicitOffDays++; }
+          cur.push({ d, dow, isWk, dateStr, key, rec });
+          if (dow === 0 || d === daysInMonth) { weeks.push(cur); cur = []; }
+        }
+        let advancesTakenCount = 0, advancesTotal = 0;
+        weeks.forEach((_, wIdx) => {
+          const wcfg = getWeekConfig(person, ymStr, wIdx);
+          if (wcfg.advTaken) { advancesTakenCount++; advancesTotal += Number(wcfg.advAmount || 0); }
+        });
+        const carExtraTotal = Number(person.carBonusMonthly ?? 1000);
+        const nonWorkingDays = Math.max(0, calMonFri - workedMonFri);
+        const grossEarnedWithCar = workNetTotal + carExtraTotal;
+        const netRemainingAfterAdvances = grossEarnedWithCar - advancesTotal;
+        return { ymStr, weeks, calMonFri, workedDays, workedMonFri, explicitOffDays, nonWorkingDays, hrsTotal, workNetTotal, carExtraTotal, advancesTakenCount, advancesTotal, grossEarnedWithCar, netRemainingAfterAdvances };
+      }
+
+      function getScopedPeople() {
+        return state.role === "admin" ? state.people : [getActivePerson()];
+      }
+
+      function computeHouseholdMonthSummary() {
+        const y = Number(state.selectedYear), m = Number(state.selectedMonth), ymStr = `${y}-${String(m).padStart(2, "0")}`;
+        const scopedPeople = getScopedPeople();
+        const perPerson = scopedPeople.map(p => ({ person: p, metrics: computeMonthShiftMetrics(p, y, m) }));
+        const totalWorkNet = perPerson.reduce((s, x) => s + x.metrics.workNetTotal, 0);
+        const totalCarExtra = perPerson.reduce((s, x) => s + x.metrics.carExtraTotal, 0);
+        const totalAdvances = perPerson.reduce((s, x) => s + x.metrics.advancesTotal, 0);
+        const totalNetToReceive = perPerson.reduce((s, x) => s + x.metrics.netRemainingAfterAdvances, 0);
+        const totalGrossFromShifts = totalWorkNet + totalCarExtra;
+
+        let monthExpenses = 0, monthExtraIncome = 0, monthLoggedSavings = 0;
+        const allowedNames = new Set(scopedPeople.map(p => p.name));
+        state.transactions.forEach(t => {
+          const ownerMatches = state.role === "admin" ? true : (t.owner === getActivePerson().name);
+          if (ownerMatches && (t.date || "").startsWith(ymStr)) {
+            if (t.type === "expense") monthExpenses += Number(t.amount || 0);
+            if (t.type === "income") monthExtraIncome += Number(t.amount || 0);
+            if (t.type === "saving") monthLoggedSavings += Number(t.amount || 0);
+          }
+        });
+        const totalIncome = totalGrossFromShifts + monthExtraIncome;
+        const netAfterExpenses = totalIncome - monthExpenses;
+        const savPct = Math.max(0, Math.min(100, Number(state.savingsSharePct ?? 30)));
+        const plannedSavingsShare = Math.max(0, netAfterExpenses * (savPct / 100));
+        const totalSavedCombined = plannedSavingsShare + monthLoggedSavings;
+        return { y, m, ymStr, perPerson, totalWorkNet, totalCarExtra, totalAdvances, totalNetToReceive, totalIncome, monthExpenses, netAfterExpenses, savPct, plannedSavingsShare, monthLoggedSavings, totalSavedCombined };
+      }
+
+      function shiftLbl(c) { return c === "2" ? "2-ра Втора 🌆" : (c === "3" ? "3-та Нощна 🌙" : "1-ва Първа ☀️"); }
+
+      function renderWeeklyShifts() {
+        const person = getActivePerson(), y = Number(state.selectedYear), m = Number(state.selectedMonth);
+        const dayNames = ["Нд", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
+        const met = computeMonthShiftMetrics(person, y, m);
+
+        document.getElementById("shiftKpiGrid").innerHTML = `
+          <div class="kpi-box"><div class="kpi-lbl">☑️ Работни дни</div><div class="kpi-val" style="color:#34d399;">${met.workedDays} дни (${met.hrsTotal.toFixed(1)} ч)</div></div>
+          <div class="kpi-box"><div class="kpi-lbl">❌ Неработни (Пн–Пт)</div><div class="kpi-val" style="color:#f87171;">${met.nonWorkingDays} дни</div></div>
+          <div class="kpi-box"><div class="kpi-lbl">🚗 Екстра кола / мес.</div><div class="kpi-val" style="color:#fbbf24;">+${formatMoney(met.carExtraTotal)}</div></div>
+          <div class="kpi-box"><div class="kpi-lbl">💵 Взети аванси</div><div class="kpi-val" style="color:#f59e0b;">-${formatMoney(met.advancesTotal)}</div></div>
+          <div class="kpi-box"><div class="kpi-lbl">💼 Общо с кола</div><div class="kpi-val" style="color:#60a5fa;">${formatMoney(met.grossEarnedWithCar)}</div></div>
+          <div class="kpi-box"><div class="kpi-lbl">💰 Чисто за получаване</div><div class="kpi-val" style="color:#34d399;">${formatMoney(met.netRemainingAfterAdvances)}</div></div>
+        `;
+
+        document.getElementById("weeklyShiftsContainer").innerHTML = met.weeks.map((wk, wIdx) => {
+          const wcfg = getWeekConfig(person, met.ymStr, wIdx);
+          return `
+            <div class="week-block">
+              <div class="week-header">
+                <div class="week-title">📆 Седмица ${wIdx + 1} (${wk[0].d} – ${wk[wk.length - 1].d}.${String(m).padStart(2, "0")}.${y})</div>
+                <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-green btn-sm" data-fill-wk="${wIdx}">⚡ Попълни Пн–Пт</button>
+                  <button type="button" class="btn btn-dark btn-sm" data-clr-wk="${wIdx}">Изчисти</button>
+                </div>
+              </div>
+              <div class="week-controls-box">
+                <div class="week-select-row">
+                  <div class="w-mini-field">
+                    <label>🔄 Смяна за седмица ${wIdx + 1}</label>
+                    <select data-wk-shift-sel="${wIdx}">
+                      <option value="1" ${wcfg.shift === "1" ? "selected" : ""}>1-ва Първа ☀️</option>
+                      <option value="2" ${wcfg.shift === "2" ? "selected" : ""}>2-ра Втора 🌆</option>
+                      <option value="3" ${wcfg.shift === "3" ? "selected" : ""}>3-та Нощна 🌙</option>
+                    </select>
+                  </div>
+                  <div class="w-mini-field">
+                    <label>🧩 Отдел за седмица ${wIdx + 1}</label>
+                    ${deptDropdownHtml(wcfg.dept, `data-wk-dept-sel="${wIdx}"`)}
+                  </div>
+                </div>
+                <div class="advance-row-pill ${wcfg.advTaken ? "taken" : ""}" data-adv-toggle="${wIdx}">
+                  <div style="display:flex;align-items:center;gap:7px;">
+                    <span class="advance-check">${wcfg.advTaken ? "✓" : ""}</span>
+                    <span style="font-size:12px;font-weight:800;color:${wcfg.advTaken ? "#fde68a" : "#cbd5e1"};">💵 Аванс за седмица ${wIdx + 1}</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:5px;">
+                    <input type="number" class="advance-amt-input" data-adv-amt="${wIdx}" value="${wcfg.advAmount}" step="100" />
+                    <span style="font-size:11px;color:var(--muted);">Kč</span>
+                  </div>
+                </div>
+              </div>
+              <div class="week-rows-list">
+                ${wk.map(it => {
+                  const isOk = it.rec && it.rec.status === "ok", isOff = it.rec && it.rec.status === "off";
+                  const cls = isOk ? "status-ok" : (isOff ? "status-off" : (it.isWk ? "" : "weekend"));
+                  const pill = isOk ? "ОК" : (isOff ? "✕ ПОЧИВЕН" : (it.isWk ? "Свободен" : "Уикенд"));
+                  const checkSymbol = isOk ? "✓" : (isOff ? "✕" : "");
+                  const sc = it.rec ? (it.rec.shift || wcfg.shift) : wcfg.shift;
+                  const h = it.rec ? (it.rec.hours || person.hours) : person.hours;
+                  const dept = it.rec ? (it.rec.dept || wcfg.dept) : wcfg.dept;
+                  const place = it.rec ? (it.rec.place || person.workplace) : person.workplace;
+                  return `<div class="day-row-card ${cls}" data-day="${it.dateStr}" data-widx="${wIdx}">
+                    <div class="day-row-left">
+                      <span class="day-checkbox">${checkSymbol}</span>
+                      <div>
+                        <div class="day-row-title">${it.d}.${String(m).padStart(2, "0")} (${dayNames[it.dow]}) • ${shiftLbl(sc)}</div>
+                        <div class="day-row-sub">🧩 ${escapeHtml(dept)} • 🏭 ${escapeHtml(place)} (${h}ч)</div>
+                      </div>
+                    </div>
+                    <div class="day-row-right">
+                      <div>${isOk ? `<div class="day-row-money">+${formatMoney(h * person.rate)}</div>` : (isOff ? `<div style="font-size:11px;font-weight:700;color:#fca5a5;">Почивен</div>` : `<div style="font-size:11px;color:var(--muted);">0 Kč</div>`)}<span class="day-status-badge">${pill}</span></div>
+                      <button type="button" class="row-ed-btn" data-ed-day="${it.dateStr}">✏️</button>
+                    </div>
+                  </div>`;
+                }).join("")}
+              </div>
+            </div>`;
+        }).join("");
+
+        document.getElementById("monthClosingCard").innerHTML = `
+          <div style="font-size:13.5px;font-weight:800;color:#93c5fd;margin-bottom:6px;">📊 Обобщение за ${String(m).padStart(2, "0")}.${y} • ${escapeHtml(person.name)}</div>
+          <div class="summary-line"><span>Работни дни (${met.hrsTotal.toFixed(1)} ч):</span><strong style="color:#34d399;">${met.workedDays} дни • ${formatMoney(met.workNetTotal)}</strong></div>
+          <div class="summary-line"><span>Неработни дни (Пн–Пт):</span><strong style="color:#f87171;">${met.nonWorkingDays} дни</strong></div>
+          <div class="summary-line"><span>🚗 Екстра кола (месечно):</span><strong style="color:#fbbf24;">+${formatMoney(met.carExtraTotal)}</strong></div>
+          <div class="summary-line"><span>💵 Аванси (${met.advancesTakenCount} седм.):</span><strong style="color:#f59e0b;">-${formatMoney(met.advancesTotal)}</strong></div>
+          <div class="summary-line"><span>💰 <b>Чисто за получаване:</b></span><strong style="color:#34d399;">${formatMoney(met.netRemainingAfterAdvances)}</strong></div>
+        `;
+        window._wks = met.weeks;
+      }
+
+      document.getElementById("weeklyShiftsContainer").addEventListener("change", e => {
+        const person = getActivePerson(), ymStr = `${state.selectedYear}-${String(state.selectedMonth).padStart(2, "0")}`;
+        const sel = e.target.closest("[data-wk-shift-sel]");
+        if (sel) {
+          const wIdx = Number(sel.dataset.wkShiftSel), k = `${person.id}|${ymStr}|w${wIdx}`, cur = getWeekConfig(person, ymStr, wIdx);
+          cur.shift = sel.value; state.weekConfigs[k] = cur;
+          (window._wks[wIdx] || []).forEach(it => { if (state.shifts[it.key] && state.shifts[it.key].status === "ok") state.shifts[it.key].shift = sel.value; });
+          saveEncryptedVault(); renderAll(); return;
+        }
+        const deptSel = e.target.closest("[data-wk-dept-sel]");
+        if (deptSel) {
+          const wIdx = Number(deptSel.dataset.wkDeptSel), k = `${person.id}|${ymStr}|w${wIdx}`, cur = getWeekConfig(person, ymStr, wIdx);
+          cur.dept = deptSel.value || person.dept; state.weekConfigs[k] = cur;
+          (window._wks[wIdx] || []).forEach(it => { if (state.shifts[it.key] && state.shifts[it.key].status === "ok") state.shifts[it.key].dept = cur.dept; });
+          saveEncryptedVault(); renderAll(); return;
+        }
+        const advAmtInp = e.target.closest("[data-adv-amt]");
+        if (advAmtInp) {
+          const wIdx = Number(advAmtInp.dataset.advAmt), k = `${person.id}|${ymStr}|w${wIdx}`, cur = getWeekConfig(person, ymStr, wIdx);
+          cur.advAmount = parseFloat(advAmtInp.value) || 0; state.weekConfigs[k] = cur;
+          saveEncryptedVault(); renderAll();
+        }
+      });
+
+      document.getElementById("weeklyShiftsContainer").addEventListener("click", e => {
+        if (e.target.closest("[data-adv-amt]") || e.target.closest("[data-wk-dept-sel]") || e.target.closest("[data-wk-shift-sel]")) { e.stopPropagation(); return; }
+        const person = getActivePerson(), ymStr = `${state.selectedYear}-${String(state.selectedMonth).padStart(2, "0")}`;
+        const advBox = e.target.closest("[data-adv-toggle]");
+        if (advBox) {
+          e.stopPropagation();
+          const wIdx = Number(advBox.dataset.advToggle), k = `${person.id}|${ymStr}|w${wIdx}`, cur = getWeekConfig(person, ymStr, wIdx);
+          cur.advTaken = !cur.advTaken; state.weekConfigs[k] = cur;
+          saveEncryptedVault(); renderAll();
+          showToast(cur.advTaken ? `💵 Аванс ${formatMoney(cur.advAmount)} отбелязан` : "Авансът е изключен");
+          return;
+        }
+        const fw = e.target.closest("[data-fill-wk]");
+        if (fw) {
+          const idx = Number(fw.dataset.fillWk), wcfg = getWeekConfig(person, ymStr, idx);
+          (window._wks[idx] || []).forEach(it => { if (it.isWk) state.shifts[it.key] = { status: "ok", shift: wcfg.shift, dept: wcfg.dept, hours: person.hours, place: person.workplace }; });
+          saveEncryptedVault(); renderAll(); showToast(`Попълнена Седмица ${idx + 1}`); return;
+        }
+        const cw = e.target.closest("[data-clr-wk]");
+        if (cw) {
+          const idx = Number(cw.dataset.clrWk);
+          (window._wks[idx] || []).forEach(it => delete state.shifts[it.key]);
+          saveEncryptedVault(); renderAll(); return;
+        }
+        const ed = e.target.closest("[data-ed-day]");
+        if (ed) {
+          e.stopPropagation();
+          const key = `${person.id}|${ed.dataset.edDay}`, rec = state.shifts[key] || {};
+          const dt = new Date(ed.dataset.edDay + "T00:00:00"), firstOfMonth = new Date(dt.getFullYear(), dt.getMonth(), 1);
+          const wIdx = Math.floor((dt.getDate() + ((firstOfMonth.getDay() + 6) % 7) - 1) / 7);
+          const wcfg = getWeekConfig(person, ymStr, Math.max(0, wIdx));
+          const curDept = rec.dept || wcfg.dept;
+          const deptSelect = document.getElementById("editDayDeptSelect");
+          const allDepts = Array.from(new Set([...DEPARTMENTS, curDept].filter(Boolean)));
+          deptSelect.innerHTML = allDepts.map(d => `<option value="${escapeHtml(d)}" ${d === curDept ? "selected" : ""}>${escapeHtml(d)}</option>`).join("");
+          document.getElementById("editDayKey").value = key;
+          document.getElementById("editDayTitle").textContent = `📅 ${ed.dataset.edDay} (${person.name})`;
+          document.getElementById("editDayStatus").value = rec.status || "ok";
+          document.getElementById("editDayShift").value = rec.shift || wcfg.shift;
+          document.getElementById("editDayHours").value = rec.hours || person.hours;
+          document.getElementById("editDayPlace").value = rec.place || person.workplace;
+          document.getElementById("editDayModal").classList.add("open");
+          return;
+        }
+        const rowCard = e.target.closest("[data-day]");
+        if (rowCard) {
+          const ds = rowCard.dataset.day, wIdx = Number(rowCard.dataset.widx);
+          clearTimeout(clickTimer);
+          clickTimer = setTimeout(() => {
+            const wcfg = getWeekConfig(person, ymStr, wIdx), key = `${person.id}|${ds}`, prev = state.shifts[key] || {};
+            state.shifts[key] = { status: "ok", shift: wcfg.shift, dept: prev.dept || wcfg.dept, hours: prev.hours || person.hours, place: prev.place || person.workplace };
+            saveEncryptedVault(); renderAll();
+          }, 220);
+        }
+      });
+
+      document.getElementById("weeklyShiftsContainer").addEventListener("dblclick", e => {
+        const rowCard = e.target.closest("[data-day]");
+        if (!rowCard) return;
+        clearTimeout(clickTimer);
+        const p = getActivePerson();
+        state.shifts[`${p.id}|${rowCard.dataset.day}`] = { status: "off" };
+        saveEncryptedVault(); renderAll();
+        showToast(`✕ ${rowCard.dataset.day} отбелязан като почивен`);
+      });
+
+      document.getElementById("btnCloseEditDay").addEventListener("click", () => document.getElementById("editDayModal").classList.remove("open"));
+      document.getElementById("btnSaveDayShift").addEventListener("click", () => {
+        const key = document.getElementById("editDayKey").value;
+        state.shifts[key] = {
+          status: document.getElementById("editDayStatus").value,
+          shift: document.getElementById("editDayShift").value,
+          hours: parseFloat(document.getElementById("editDayHours").value) || 7.5,
+          dept: document.getElementById("editDayDeptSelect").value,
+          place: document.getElementById("editDayPlace").value
+        };
+        saveEncryptedVault(); document.getElementById("editDayModal").classList.remove("open"); renderAll();
+      });
+      document.getElementById("btnClearDayShift").addEventListener("click", () => {
+        delete state.shifts[document.getElementById("editDayKey").value];
+        saveEncryptedVault(); document.getElementById("editDayModal").classList.remove("open"); renderAll();
+      });
+
+      document.getElementById("btnTransferMonthToForecast").addEventListener("click", () => {
+        const hh = computeHouseholdMonthSummary();
+        document.getElementById("fcMonthlyIncome").value = Math.round(hh.totalIncome);
+        document.getElementById("fcMonthlyExpense").value = Math.round(hh.monthExpenses);
+        renderForecast();
+        showToast("Месечните данни са прехвърлени в Прогнози!");
+      });
+
+      // Transactions (scoped by role)
+      document.getElementById("txDate").value = new Date().toISOString().slice(0, 10);
+      document.getElementById("btnAddTx").addEventListener("click", () => {
+        const status = document.getElementById("txStatus").value;
+        const type = document.getElementById("txType").value;
+        const owner = document.getElementById("txOwner").value;
+        let amount = parseFloat(document.getElementById("txAmount").value);
+        const note = document.getElementById("txNote").value.trim() || "Движение";
+        const date = document.getElementById("txDate").value || new Date().toISOString().slice(0, 10);
+        if (!amount || amount <= 0) return;
+        if (state.currency === "EUR") amount *= EUR_RATE;
+        state.transactions.unshift({ id: "tx_" + Date.now(), status, type, owner, amount, note, date });
+        document.getElementById("txAmount").value = "";
+        document.getElementById("txNote").value = "";
+        saveEncryptedVault(); renderAll(); showToast("Записано!");
+      });
+
+      document.getElementById("txFilterStatus").addEventListener("change", renderTransactions);
+      document.getElementById("txFilterOwner").addEventListener("change", renderTransactions);
+
+      function renderTransactions() {
+        const sf = document.getElementById("txFilterStatus").value;
+        const of = document.getElementById("txFilterOwner").value;
+        const activeName = getActivePerson().name;
+        const list = state.transactions.filter(t => {
+          const roleOk = state.role === "admin" ? true : (t.owner === activeName);
+          return roleOk && (sf === "ALL" || t.status === sf) && (of === "ALL" || t.owner === of);
+        });
+        let rInc = 0, rExp = 0, fInc = 0, fExp = 0, fSav = 0;
+        list.forEach(t => {
+          if (t.type === "income") t.status === "forecast" ? (fInc += t.amount) : (rInc += t.amount);
+          else if (t.type === "saving") fSav += t.amount;
+          else t.status === "forecast" ? (fExp += t.amount) : (rExp += t.amount);
+        });
+        document.getElementById("moneyKpiGrid").innerHTML = `
+          <div class="kpi-box"><div class="kpi-lbl">✅ Реален баланс</div><div class="kpi-val" style="color:#34d399;">${formatMoney(rInc - rExp)}</div></div>
+          <div class="kpi-box"><div class="kpi-lbl">🔮 Прогнозен баланс</div><div class="kpi-val" style="color:#c4b5fd;">${formatMoney((rInc + fInc) - (rExp + fExp))}</div></div>
+          <div class="kpi-box"><div class="kpi-lbl">💎 Спестявания</div><div class="kpi-val" style="color:#60a5fa;">${formatMoney(fSav)}</div></div>
+          <div class="kpi-box"><div class="kpi-lbl">💸 Разходи</div><div class="kpi-val" style="color:#f87171;">-${formatMoney(rExp + fExp)}</div></div>
+        `;
+        document.getElementById("txListContainer").innerHTML = list.length ? list.map(t => {
+          const isFc = t.status === "forecast", col = t.type === "income" ? "#34d399" : (t.type === "saving" ? "#60a5fa" : "#f87171");
+          return `<div class="list-row" style="${isFc ? "border-style:dashed;border-color:#8b5cf6;" : ""}">
+            <div>
+              <strong>${escapeHtml(t.note)}</strong>
+              <span class="owner-badge ${t.owner === "Еми" ? "emi" : (t.owner === "Общо" ? "shared" : "")}">${escapeHtml(t.owner)}</span>
+              ${isFc ? `<span class="forecast-tag">🔮 Прогнозно</span>` : ""}
+              <div style="font-size:11px;color:var(--muted);">${escapeHtml(t.date)}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <strong style="color:${col};">${t.type === "expense" ? "-" : "+"}${formatMoney(t.amount)}</strong>
+              ${isFc ? `<button type="button" class="mini-add" data-ok-tx="${t.id}">✅</button>` : ""}
+              <button type="button" class="mini-add" data-del-tx="${t.id}">✕</button>
+            </div>
+          </div>`;
+        }).join("") : `<div style="color:var(--muted);font-size:12px;text-align:center;padding:12px;">Няма записи.</div>`;
+      }
+
+      document.getElementById("txListContainer").addEventListener("click", e => {
+        const okBtn = e.target.closest("[data-ok-tx]");
+        if (okBtn) { const tx = state.transactions.find(x => x.id === okBtn.dataset.okTx); if (tx) { tx.status = "actual"; saveEncryptedVault(); renderAll(); showToast("Потвърдено като реално!"); } return; }
+        const delBtn = e.target.closest("[data-del-tx]");
+        if (delBtn) { state.transactions = state.transactions.filter(x => x.id !== delBtn.dataset.delTx); saveEncryptedVault(); renderAll(); }
+      });
+
+      // Shopping
+      const SHOP_CATS = [
+        { name: "Млечни и яйца", icon: "🥛", base: ["Прясно мляко", "Кисело мляко", "Сирене", "Кашкавал", "Яйца"] },
+        { name: "Плодове и зеленчуци", icon: "🥦", base: ["Домати", "Краставици", "Картофи", "Ябълки", "Банани"] }
+      ];
+      function renderShopping() {
+        document.getElementById("shopCategoryButtons").innerHTML = SHOP_CATS.map((c, i) => `<button type="button" class="cat-btn ${state.activeCategoryIdx === i ? "active" : ""}" data-cat="${i}">${c.icon} ${c.name}</button>`).join("");
+        const q = document.getElementById("shopSearchInput").value.trim().toLowerCase();
+        const list = q ? SHOP_CATS.flatMap(c => c.base).filter(x => x.toLowerCase().includes(q)) : SHOP_CATS[state.activeCategoryIdx].base;
+        document.getElementById("shopProductCatalog").innerHTML = list.map(it => `<div class="list-row"><span style="font-size:12.5px;">${escapeHtml(it)}</span><div style="display:flex;gap:4px;"><button type="button" class="mini-add" data-add="cart" data-it="${escapeHtml(it)}">🛒</button><button type="button" class="mini-add" data-add="missing" data-it="${escapeHtml(it)}">⚠️</button><button type="button" class="mini-add" data-add="fridge" data-it="${escapeHtml(it)}">❄️</button></div></div>`).join("");
+        const items = state.shopLists[state.activeShopView] || [];
+        document.getElementById("activeShopListContainer").innerHTML = items.length ? items.map((it, idx) => `<div class="list-row"><span>${escapeHtml(it)}</span><button type="button" class="mini-add" data-del-it="${idx}">✕</button></div>`).join("") : `<div style="color:var(--muted);font-size:12px;text-align:center;padding:10px;">Списъкът е празен.</div>`;
+      }
+      document.getElementById("shopCategoryButtons").addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if (b) { state.activeCategoryIdx = Number(b.dataset.cat); renderShopping(); } });
+      document.getElementById("shopSearchInput").addEventListener("input", renderShopping);
+      document.getElementById("shopProductCatalog").addEventListener("click", e => { const b = e.target.closest("[data-add]"); if (!b) return; state.shopLists[b.dataset.add].unshift(b.dataset.it); saveEncryptedVault(); renderShopping(); showToast("Добавено!"); });
+      document.querySelectorAll("[data-shoplist]").forEach(b => b.addEventListener("click", () => { state.activeShopView = b.dataset.shoplist; renderShopping(); }));
+      document.getElementById("activeShopListContainer").addEventListener("click", e => { const b = e.target.closest("[data-del-it]"); if (b) { state.shopLists[state.activeShopView].splice(Number(b.dataset.delIt), 1); saveEncryptedVault(); renderShopping(); } });
+
+      function renderCalc() {
+        const h = parseFloat(document.getElementById("calcHours").value) || 0;
+        const r = parseFloat(document.getElementById("calcRate").value) || 0;
+        const b = parseFloat(document.getElementById("calcBonus").value) || 0;
+        const net = h * r + b;
+        document.getElementById("salaryCalcOutput").innerHTML = `
+          <div class="kpi-box"><div class="kpi-lbl">Чисто Нето + Екстра кола</div><div class="kpi-val" style="color:#34d399;">${formatMoney(net)}</div></div>
+          <div class="kpi-box"><div class="kpi-lbl">В Евро (€)</div><div class="kpi-val" style="color:#fbbf24;">${(net / EUR_RATE).toFixed(2)} €</div></div>
+        `;
+      }
+      document.getElementById("btnRecalcSalary").addEventListener("click", renderCalc);
+
+      document.getElementById("savingsSharePct").addEventListener("input", e => {
+        state.savingsSharePct = Math.max(0, Math.min(100, Number(e.target.value) || 0));
+        saveEncryptedVault(); renderMonthlyAnalytics(); renderForecast();
+      });
+
+      function renderMonthlyAnalytics() {
+        const hh = computeHouseholdMonthSummary();
+        document.getElementById("analyticsYmLabel").textContent = `${String(hh.m).padStart(2, "0")}.${hh.y} г.`;
+        document.getElementById("overviewFourCards").innerHTML = `
+          <div class="kpi-box"><div class="kpi-lbl">💰 Приходи (с кола)</div><div class="kpi-val" style="color:#60a5fa;">${formatMoney(hh.totalIncome)}</div></div>
+          <div class="kpi-box"><div class="kpi-lbl">💸 Похарчено</div><div class="kpi-val" style="color:#f87171;">${formatMoney(hh.monthExpenses)}</div></div>
+          <div class="kpi-box"><div class="kpi-lbl">💎 Спестени (${hh.savPct}%)</div><div class="kpi-val" style="color:#c4b5fd;">${formatMoney(hh.totalSavedCombined)}</div></div>
+          <div class="kpi-box"><div class="kpi-lbl">💵 Чисто след разходи</div><div class="kpi-val" style="color:#34d399;">${formatMoney(hh.netAfterExpenses)}</div></div>
+        `;
+        document.getElementById("interactivePeopleBreakdown").innerHTML = hh.perPerson.map(({ person, metrics }) => {
+          const isExp = expandedPersonAnalyticsId === person.id;
+          return `<div class="list-row" style="flex-direction:column;align-items:stretch;margin-bottom:7px;cursor:pointer;" data-toggle-pcard="${person.id}">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <div><strong style="font-size:13.5px;">👤 ${escapeHtml(person.name)}</strong><span style="font-size:11px;color:var(--muted);"> (${metrics.workedDays} раб. / ${metrics.nonWorkingDays} нераб.)</span></div>
+              <div style="text-align:right;"><strong style="color:#34d399;">${formatMoney(metrics.netRemainingAfterAdvances)}</strong><div style="font-size:10px;color:#93c5fd;">${isExp ? "▲ Скрий" : "▼ Детайли"}</div></div>
+            </div>
+            ${isExp ? `<div style="margin-top:6px;padding-top:6px;border-top:1px dashed #22304d;font-size:11.5px;line-height:1.6;">
               • Заработка (${metrics.hrsTotal.toFixed(1)} ч × ${person.rate} Kč): <b>${formatMoney(metrics.workNetTotal)}</b><br/>
               • Екстра за кола: <b style="color:#fbbf24;">+${formatMoney(metrics.carExtraTotal)}</b><br/>
               • Аванси (${metrics.advancesTakenCount} седм.): <b style="color:#f59e0b;">-${formatMoney(metrics.advancesTotal)}</b><br/>
               • Чисто за получаване: <b style="color:#34d399;">${formatMoney(metrics.netRemainingAfterAdvances)}</b>
-            </div>
-          ` : ""}
-        </div>
-      `;
-    }).join("");
+            </div>` : ""}
+          </div>`;
+        }).join("");
 
-    document.getElementById("householdBudgetCard").innerHTML = `
-      <div class="summary-line"><span>💼 Заплати (${state.people.map(p => escapeHtml(p.name)).join(" + ")}):</span><strong style="color:#60a5fa;">${formatMoney(hh.totalWorkNet)}</strong></div>
-      <div class="summary-line"><span>🚗 Екстра кола общо:</span><strong style="color:#fbbf24;">+${formatMoney(hh.totalCarExtra)}</strong></div>
-      <div class="summary-line"><span>💸 Похарчено за месеца:</span><strong style="color:#f87171;">-${formatMoney(hh.monthExpenses)}</strong></div>
-      <div class="summary-line"><span>💎 Спестовен дял (${hh.savPct}%):</span><strong style="color:#c4b5fd;">${formatMoney(hh.plannedSavingsShare)}</strong></div>
-      <div class="summary-line"><span>💵 Остатък чисто след разходи:</span><strong style="color:#34d399;">${formatMoney(hh.netAfterExpenses)}</strong></div>
-    `;
+        document.getElementById("householdBudgetCard").innerHTML = `
+          <div class="summary-line"><span>💼 Заплати (${hh.perPerson.map(x => escapeHtml(x.person.name)).join(" + ")}):</span><strong style="color:#60a5fa;">${formatMoney(hh.totalWorkNet)}</strong></div>
+          <div class="summary-line"><span>🚗 Екстра кола:</span><strong style="color:#fbbf24;">+${formatMoney(hh.totalCarExtra)}</strong></div>
+          <div class="summary-line"><span>💸 Похарчено за месеца:</span><strong style="color:#f87171;">-${formatMoney(hh.monthExpenses)}</strong></div>
+          <div class="summary-line"><span>💎 Спестовен дял (${hh.savPct}%):</span><strong style="color:#c4b5fd;">${formatMoney(hh.plannedSavingsShare)}</strong></div>
+          <div class="summary-line"><span>💵 Остатък чисто след разходи:</span><strong style="color:#34d399;">${formatMoney(hh.netAfterExpenses)}</strong></div>
+        `;
 
-    const c = document.getElementById("monthlyAnalyticsCanvas");
-    const ctx = c.getContext("2d");
-    ctx.clearRect(0, 0, c.width, c.height);
+        const c = document.getElementById("monthlyAnalyticsCanvas"), ctx = c.getContext("2d");
+        ctx.clearRect(0, 0, c.width, c.height);
+        const bars = [
+          { label: "Приходи", val: hh.totalIncome, col: "#3b82f6" },
+          { label: "Похарчено", val: hh.monthExpenses, col: "#ef4444" },
+          { label: "Спестени", val: hh.totalSavedCombined, col: "#8b5cf6" },
+          { label: "Чисто", val: Math.max(0, hh.netAfterExpenses), col: "#10b981" }
+        ];
+        const maxVal = Math.max(...bars.map(b => b.val), 1000), padL = 50, padB = 32, padT = 22, chartH = c.height - padB - padT, slotW = (c.width - padL - 20) / bars.length;
+        ctx.strokeStyle = "#263554"; ctx.lineWidth = 1;
+        for (let i = 0; i <= 4; i++) { const yy = padT + (chartH / 4) * i; ctx.beginPath(); ctx.moveTo(padL, yy); ctx.lineTo(c.width - 12, yy); ctx.stroke(); }
+        bars.forEach((b, i) => {
+          const bw = Math.min(62, slotW * 0.55), bh = (b.val / maxVal) * chartH, x = padL + i * slotW + (slotW - bw) / 2, yPos = padT + chartH - bh;
+          ctx.fillStyle = b.col; ctx.fillRect(x, yPos, bw, bh);
+          ctx.fillStyle = "#f8fafc"; ctx.font = "bold 11px sans-serif"; ctx.textAlign = "center"; ctx.fillText(Math.round(b.val).toLocaleString("bg-BG"), x + bw / 2, yPos - 5);
+          ctx.fillStyle = "#cbd5e1"; ctx.font = "11px sans-serif"; ctx.fillText(b.label, x + bw / 2, c.height - 11);
+        });
+        document.getElementById("monthlyAnalyticsLegend").innerHTML = `💵 Аванси: <b style="color:#f59e0b;">-${formatMoney(hh.totalAdvances)}</b> • Чисто за получаване след аванси: <b style="color:#34d399;">${formatMoney(hh.totalNetToReceive)}</b>`;
+      }
 
-    const bars = [
-      { label: "Приходи", val: hh.totalIncome, col: "#3b82f6" },
-      { label: "Похарчено", val: hh.monthExpenses, col: "#ef4444" },
-      { label: "Спестени", val: hh.totalSavedCombined, col: "#8b5cf6" },
-      { label: "Чисто", val: Math.max(0, hh.netAfterExpenses), col: "#10b981" }
-    ];
+      document.getElementById("interactivePeopleBreakdown").addEventListener("click", e => {
+        const card = e.target.closest("[data-toggle-pcard]");
+        if (!card) return;
+        const id = card.dataset.togglePcard;
+        expandedPersonAnalyticsId = expandedPersonAnalyticsId === id ? null : id;
+        renderMonthlyAnalytics();
+      });
 
-    const maxVal = Math.max(...bars.map(b => b.val), 1000);
-    const padL = 50, padB = 32, padT = 22, chartH = c.height - padB - padT;
-    const slotW = (c.width - padL - 20) / bars.length;
+      document.getElementById("btnSyncForecastFromMonth").addEventListener("click", () => {
+        const hh = computeHouseholdMonthSummary();
+        document.getElementById("fcMonthlyIncome").value = Math.round(hh.totalIncome);
+        document.getElementById("fcMonthlyExpense").value = Math.round(hh.monthExpenses);
+        renderForecast();
+        showToast("Заредено от текущия месец!");
+      });
 
-    ctx.strokeStyle = "#263554";
-    ctx.lineWidth = 1;
-    for (let i = 0; i <= 4; i++) {
-      const yy = padT + (chartH / 4) * i;
-      ctx.beginPath(); ctx.moveTo(padL, yy); ctx.lineTo(c.width - 12, yy); ctx.stroke();
-    }
+      function renderForecast() {
+        const cap = parseFloat(document.getElementById("fcStartCapital").value) || 0;
+        const inc = parseFloat(document.getElementById("fcMonthlyIncome").value) || 0;
+        const exp = parseFloat(document.getElementById("fcMonthlyExpense").value) || 0;
+        const savPct = Math.max(0, Math.min(100, Number(state.savingsSharePct ?? 30))) / 100;
+        let cumSavings = cap; const rows = [];
+        for (let yr = 2026; yr <= 2050; yr++) {
+          const n = yr - 2026, aInc = inc * 12 * Math.pow(1.045, n), aExp = exp * 12 * Math.pow(1.03, n), net = aInc - aExp, savPart = Math.max(0, net * savPct);
+          cumSavings += savPart; rows.push({ yr, aInc, aExp, net, savPart, cumSavings });
+        }
+        document.getElementById("forecastTableBody").innerHTML = rows.map(r => `<tr><td>${r.yr}</td><td style="color:#60a5fa;">${formatMoney(r.aInc)}</td><td style="color:#f87171;">${formatMoney(r.aExp)}</td><td style="color:#34d399;">${formatMoney(r.net)}</td><td style="color:#c4b5fd;">${formatMoney(r.savPart)}</td><td style="color:#fbbf24;">${formatMoney(r.cumSavings)}</td></tr>`).join("");
+        const c = document.getElementById("forecastCanvas"), ctx = c.getContext("2d"); ctx.clearRect(0, 0, c.width, c.height);
+        const maxV = Math.max(...rows.map(r => r.aInc), 1);
+        const toX = i => 40 + (i / (rows.length - 1)) * (c.width - 55), toY = v => c.height - 20 - (v / maxV) * (c.height - 35);
+        [["aInc", "#3b82f6"], ["aExp", "#ef4444"], ["net", "#10b981"], ["savPart", "#8b5cf6"]].forEach(([k, col]) => {
+          ctx.strokeStyle = col; ctx.lineWidth = 2.4; ctx.beginPath();
+          rows.forEach((r, i) => i === 0 ? ctx.moveTo(toX(i), toY(r[k])) : ctx.lineTo(toX(i), toY(r[k])));
+          ctx.stroke();
+        });
+      }
+      document.getElementById("btnUpdateForecast").addEventListener("click", renderForecast);
 
-    bars.forEach((b, i) => {
-      const bw = Math.min(62, slotW * 0.55);
-      const bh = (b.val / maxVal) * chartH;
-      const x = padL + i * slotW + (slotW - bw) / 2;
-      const yPos = padT + chartH - bh;
-      ctx.fillStyle = b.col;
-      ctx.fillRect(x, yPos, bw, bh);
+      function renderGoals() {
+        document.getElementById("goalsListContainer").innerHTML = state.goals.map(g => {
+          const pct = Math.min(100, Math.round((g.saved / g.target) * 100));
+          return `<div class="list-row" style="flex-direction:column;align-items:stretch;"><div><strong>💎 ${escapeHtml(g.title)}</strong> (${formatMoney(g.saved)} / ${formatMoney(g.target)} • ${pct}%)</div><div style="height:7px;background:#1e293b;border-radius:999px;margin-top:5px;"><div style="width:${pct}%;height:100%;background:#10b981;border-radius:999px;"></div></div></div>`;
+        }).join("");
+      }
+      document.getElementById("btnAddGoal").addEventListener("click", () => {
+        const title = document.getElementById("goalTitle").value.trim(), target = parseFloat(document.getElementById("goalTarget").value) || 0, saved = parseFloat(document.getElementById("goalSaved").value) || 0;
+        if (!title || target <= 0) return;
+        state.goals.push({ id: "g_" + Date.now(), title, target, saved });
+        saveEncryptedVault(); renderGoals();
+      });
 
-      ctx.fillStyle = "#f8fafc";
-      ctx.font = "bold 11px sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText(Math.round(b.val).toLocaleString("bg-BG"), x + bw / 2, yPos - 5);
+      // Buy / License & Contact
+      function renderLicenseBadge() {
+        document.getElementById("inpLicenseKey").value = state.licenseKey || "SHIFTPAY-PRO-2026";
+        document.getElementById("licenseBadgeTop").textContent = state.licenseActive ? `⭐ Лиценз: ${state.licenseKey || "PRO"}` : "🔓 Демо режим";
+        document.getElementById("licenseStatusText").textContent = state.licenseActive
+          ? `✅ Активиран лиценз (${state.licenseKey}) — пълна функционалност отключена.`
+          : "ℹ️ Демо режим. Въведи лицензен ключ или изпрати заявка за покупка.";
+      }
 
-      ctx.fillStyle = "#cbd5e1";
-      ctx.font = "11px sans-serif";
-      ctx.fillText(b.label, x + bw / 2, c.height - 11);
-    });
+      document.getElementById("btnActivateLicense").addEventListener("click", () => {
+        const key = document.getElementById("inpLicenseKey").value.trim().toUpperCase();
+        if (key.length < 6) { showToast("Въведи валиден лицензен ключ!"); return; }
+        state.licenseActive = true;
+        state.licenseKey = key;
+        saveEncryptedVault(); renderLicenseBadge(); showToast("⭐ Лицензът е активиран!");
+      });
 
-    document.getElementById("monthlyAnalyticsLegend").innerHTML = `
-      💵 Аванси общо: <b style="color:#f59e0b;">-${formatMoney(hh.totalAdvances)}</b> •
-      Чисто за получаване след аванси: <b style="color:#34d399;">${formatMoney(hh.totalNetToReceive)}</b>
-    `;
-  }
+      document.getElementById("btnRequestPurchase").addEventListener("click", () => {
+        switchTab("contact");
+        document.getElementById("contactMessage").value = "Здравей Венко, желая да закупя лиценз за ShiftPay Pro v23.";
+        showToast("Отворена форма за заявка към Венелин Колев");
+      });
 
-  document.getElementById("interactivePeopleBreakdown").addEventListener("click", e => {
-    const card = e.target.closest("[data-toggle-pcard]");
-    if (!card) return;
-    const id = card.dataset.togglePcard;
-    expandedPersonAnalyticsId = expandedPersonAnalyticsId === id ? null : id;
-    renderMonthlyAnalytics();
-  });
+      document.getElementById("btnSendContactMail").addEventListener("click", () => {
+        const nm = document.getElementById("contactName").value.trim() || "Клиент";
+        const rep = document.getElementById("contactReplyTo").value.trim();
+        const msg = document.getElementById("contactMessage").value.trim() || "Запитване за ShiftPay Pro";
+        const subject = encodeURIComponent(`ShiftPay Pro v23 — съобщение от ${nm}`);
+        const body = encodeURIComponent(`Име: ${nm}\nОбратна връзка: ${rep}\n\nСъобщение:\n${msg}`);
+        window.location.href = `mailto:venelinkolev7@gmail.com?subject=${subject}&body=${body}`;
+      });
 
-  document.getElementById("btnSyncForecastFromMonth").addEventListener("click", () => {
-    const hh = computeHouseholdMonthSummary();
-    document.getElementById("fcMonthlyIncome").value = Math.round(hh.totalIncome);
-    document.getElementById("fcMonthlyExpense").value = Math.round(hh.monthExpenses);
-    renderForecast();
-    showToast("Заредено от текущия месец!");
-  });
+      document.getElementById("btnSaveContactNote").addEventListener("click", () => {
+        const nm = document.getElementById("contactName").value.trim() || "Клиент";
+        const msg = document.getElementById("contactMessage").value.trim();
+        if (!msg) return;
+        state.messages.unshift({ id: "m_" + Date.now(), from: nm, msg, date: new Date().toISOString().slice(0, 10) });
+        document.getElementById("contactMessage").value = "";
+        saveEncryptedVault(); showToast("Съобщението е запазено в архива!");
+      });
 
-  function renderForecast() {
-    const cap = parseFloat(document.getElementById("fcStartCapital").value) || 0;
-    const inc = parseFloat(document.getElementById("fcMonthlyIncome").value) || 0;
-    const exp = parseFloat(document.getElementById("fcMonthlyExpense").value) || 0;
-    const savPct = Math.max(0, Math.min(100, Number(state.savingsSharePct ?? 30))) / 100;
-    let cumSavings = cap;
-    const rows = [];
-    for (let yr = 2026; yr <= 2050; yr++) {
-      const n = yr - 2026;
-      const aInc = inc * 12 * Math.pow(1.045, n);
-      const aExp = exp * 12 * Math.pow(1.03, n);
-      const net = aInc - aExp;
-      const savPart = Math.max(0, net * savPct);
-      cumSavings += savPart;
-      rows.push({ yr, aInc, aExp, net, savPart, cumSavings });
-    }
-    document.getElementById("forecastTableBody").innerHTML = rows.map(r => `
-      <tr>
-        <td>${r.yr}</td>
-        <td style="color:#60a5fa;">${formatMoney(r.aInc)}</td>
-        <td style="color:#f87171;">${formatMoney(r.aExp)}</td>
-        <td style="color:#34d399;">${formatMoney(r.net)}</td>
-        <td style="color:#c4b5fd;">${formatMoney(r.savPart)}</td>
-        <td style="color:#fbbf24;">${formatMoney(r.cumSavings)}</td>
-      </tr>
-    `).join("");
-    const c = document.getElementById("forecastCanvas"), ctx = c.getContext("2d");
-    ctx.clearRect(0, 0, c.width, c.height);
-    const maxV = Math.max(...rows.map(r => r.aInc), 1);
-    const toX = i => 40 + (i / (rows.length - 1)) * (c.width - 55);
-    const toY = v => c.height - 20 - (v / maxV) * (c.height - 35);
-    [["aInc", "#3b82f6"], ["aExp", "#ef4444"], ["net", "#10b981"], ["savPart", "#8b5cf6"]].forEach(([k, col]) => {
-      ctx.strokeStyle = col; ctx.lineWidth = 2.4; ctx.beginPath();
-      rows.forEach((r, i) => i === 0 ? ctx.moveTo(toX(i), toY(r[k])) : ctx.lineTo(toX(i), toY(r[k])));
-      ctx.stroke();
-    });
-  }
-  document.getElementById("btnUpdateForecast").addEventListener("click", renderForecast);
+      // Encrypted vault modal
+      document.getElementById("btnOpenVaultModal").addEventListener("click", () => document.getElementById("vaultModal").classList.add("open"));
+      document.getElementById("btnCloseVaultModal").addEventListener("click", () => document.getElementById("vaultModal").classList.remove("open"));
+      document.getElementById("btnExportEncrypted").addEventListener("click", async () => {
+        const encStr = await encryptObj(state, activePassword);
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([encStr], { type: "application/json" }));
+        a.download = `ShiftPay_v23_${new Date().toISOString().slice(0,10)}.enc.json`;
+        a.click();
+      });
+      document.getElementById("inpImportEncrypted").addEventListener("change", async e => {
+        const f = e.target.files[0]; if (!f) return;
+        try {
+          const loaded = await decryptObj(await f.text(), activePassword);
+          state = Object.assign(JSON.parse(JSON.stringify(defaultState)), loaded);
+          await saveEncryptedVault(); populateYearSelect(); renderAll();
+          document.getElementById("vaultModal").classList.remove("open"); showToast("Възстановено!");
+        } catch (err) { alert("Неуспешно декриптиране."); }
+      });
 
-  function renderGoals() {
-    document.getElementById("goalsListContainer").innerHTML = state.goals.map(g => {
-      const pct = Math.min(100, Math.round((g.saved / g.target) * 100));
-      return `<div class="list-row" style="flex-direction:column;align-items:stretch;">
-        <div><strong>💎 ${escapeHtml(g.title)}</strong> (${formatMoney(g.saved)} / ${formatMoney(g.target)} • ${pct}%)</div>
-        <div style="height:7px;background:#1e293b;border-radius:999px;margin-top:5px;"><div style="width:${pct}%;height:100%;background:#10b981;border-radius:999px;"></div></div>
-      </div>`;
-    }).join("");
-  }
-  document.getElementById("btnAddGoal").addEventListener("click", () => {
-    const title = document.getElementById("goalTitle").value.trim();
-    const target = parseFloat(document.getElementById("goalTarget").value) || 0;
-    const saved = parseFloat(document.getElementById("goalSaved").value) || 0;
-    if (!title || target <= 0) return;
-    state.goals.push({ id: "g_" + Date.now(), title, target, saved });
-    saveEncryptedVault();
-    renderGoals();
-  });
+      document.getElementById("aiSendBtn").addEventListener("click", () => {
+        const inp = document.getElementById("aiInput"), txt = inp.value.trim(); if (!txt) return;
+        const low = txt.toLowerCase(), m = txt.match(/(\d+(?:[.,]\d+)?)/);
+        if (m) {
+          const isFc = low.includes("прогноза"), type = low.includes("приход") || low.includes("заплата") ? "income" : "expense";
+          const owner = low.includes("еми") ? "Еми" : (low.includes("общо") ? "Общо" : "Венко");
+          state.transactions.unshift({ id: "tx_" + Date.now(), status: isFc ? "forecast" : "actual", type, owner, amount: parseFloat(m[1]), note: txt, date: new Date().toISOString().slice(0, 10) });
+          saveEncryptedVault(); renderAll();
+          document.getElementById("aiStatus").textContent = `✅ AI записа (${isFc ? "Прогнозно" : "Реално"}) за ${owner}!`;
+        }
+        inp.value = "";
+      });
 
-  document.getElementById("btnOpenVaultModal").addEventListener("click", () => document.getElementById("vaultModal").classList.add("open"));
-  document.getElementById("btnCloseVaultModal").addEventListener("click", () => document.getElementById("vaultModal").classList.remove("open"));
-  document.getElementById("btnExportEncrypted").addEventListener("click", async () => {
-    const encStr = await encryptObj(state, activePassword);
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([encStr], { type: "application/json" }));
-    a.download = `ShiftPay_v22_${new Date().toISOString().slice(0,10)}.enc.json`;
-    a.click();
-  });
-  document.getElementById("inpImportEncrypted").addEventListener("change", async e => {
-    const f = e.target.files[0];
-    if (!f) return;
-    try {
-      const loaded = await decryptObj(await f.text(), activePassword);
-      state = Object.assign(JSON.parse(JSON.stringify(defaultState)), loaded);
-      await saveEncryptedVault();
-      populateYearSelect();
-      renderAll();
-      document.getElementById("vaultModal").classList.remove("open");
-      showToast("Възстановено!");
-    } catch (err) {
-      alert("Неуспешно декриптиране.");
-    }
-  });
+      function renderAll() {
+        renderRoleAndScope();
+        renderPersonPills();
+        renderPeopleList();
+        renderWeeklyShifts();
+        renderTransactions();
+        renderShopping();
+        renderCalc();
+        renderMonthlyAnalytics();
+        renderForecast();
+        renderGoals();
+        renderLicenseBadge();
+      }
 
-  document.getElementById("aiSendBtn").addEventListener("click", () => {
-    const inp = document.getElementById("aiInput");
-    const txt = inp.value.trim();
-    if (!txt) return;
-    const low = txt.toLowerCase();
-    const m = txt.match(/(\d+(?:[.,]\d+)?)/);
-    if (m) {
-      const isFc = low.includes("прогноза");
-      const type = low.includes("приход") || low.includes("заплата") ? "income" : "expense";
-      const owner = low.includes("еми") ? "Еми" : (low.includes("общо") ? "Общо" : "Венко");
-      state.transactions.unshift({ id: "tx_" + Date.now(), status: isFc ? "forecast" : "actual", type, owner, amount: parseFloat(m[1]), note: txt, date: new Date().toISOString().slice(0, 10) });
-      saveEncryptedVault();
-      renderAll();
-      document.getElementById("aiStatus").textContent = `✅ AI записа (${isFc ? "Прогнозно" : "Реално"}) за ${owner}!`;
-    }
-    inp.value = "";
-  });
-
-  function renderAll() {
-    renderTopSummaryStrip();
-    renderPersonPills();
-    renderPeopleList();
-    renderWeeklyShifts();
-    renderTransactions();
-    renderShopping();
-    renderCalc();
-    renderMonthlyAnalytics();
-    renderForecast();
-    renderGoals();
-  }
-
-  initLockUI();
-})();
-</script>
+      initLockUI();
+    })();
+  </script>
 </body>
 </html>
